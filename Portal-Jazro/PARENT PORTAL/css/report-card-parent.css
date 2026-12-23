@@ -1,0 +1,184 @@
+/* JAZRO Parent Portal - official report card presentation */
+#publishedReportView{width:100%;}
+.published-report-toolbar{max-width:1040px;margin:16px auto 12px;}
+.jazro-report{
+  width:100%;max-width:1040px;margin:0 auto;padding:22px 24px 18px;
+  background:#fff;border:1px solid #d8deea;color:#17233f;
+  font-family:Arial,Helvetica,sans-serif;font-weight:700;
+  box-shadow:0 10px 28px rgba(13,39,95,.08);
+  print-color-adjust:exact;-webkit-print-color-adjust:exact;
+}
+.report-banner{
+  display:grid;grid-template-columns:135px minmax(0,1fr) 160px;
+  align-items:center;gap:18px;min-height:116px;padding:12px 18px;
+  background:#09275f;color:#fff;border-radius:0;
+}
+.report-brand-mark{display:flex;align-items:center;justify-content:center;min-width:0;}
+.report-brand-mark img{
+  display:block;width:92px;height:92px;max-width:100%;object-fit:contain;
+  background:transparent;border:0;border-radius:0;padding:0;
+}
+.report-banner-title{text-align:center;min-width:0;}
+.report-banner-title h2{
+  margin:0 0 5px;font-size:clamp(22px,2.8vw,31px);line-height:1.1;
+  font-weight:900;letter-spacing:.5px;color:#fff;
+}
+.report-banner-title p{
+  margin:4px 0;font-size:clamp(15px,1.9vw,21px);line-height:1.2;
+  font-weight:900;color:#fff;text-transform:uppercase;
+}
+.report-banner-title span{
+  display:block;margin-top:5px;font-size:clamp(13px,1.55vw,18px);
+  line-height:1.2;font-weight:900;color:#fff;text-transform:uppercase;
+}
+.report-banner-right{
+  align-self:stretch;display:flex;flex-direction:column;align-items:stretch;
+  justify-content:space-between;gap:8px;min-width:0;
+}
+.report-mdec-logo{
+  display:block;width:100%;height:53px;object-fit:contain;
+  object-position:center;background:transparent;
+}
+.report-date{
+  min-height:42px;display:grid;place-items:center;padding:8px 6px;
+  background:#e9edf3;color:#1c2a46;text-align:center;
+  font-size:14px;font-weight:900;
+}
+.report-meta-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px;margin:17px 0 10px;}
+.report-meta-box{min-width:0;border:1px solid #91aaca;display:flex;flex-direction:column;min-height:72px;}
+.report-meta-box>span,.report-portal-score>span,.report-teacher-comment>span{
+  display:block;background:#0879bf;color:#fff;padding:7px 10px;
+  font-size:12px;font-weight:900;letter-spacing:.2px;
+}
+.report-meta-box>strong{
+  display:flex;align-items:center;justify-content:center;flex:1;
+  padding:9px 10px;text-align:center;font-size:15px;line-height:1.25;
+  font-weight:900;color:#17233f;
+}
+.report-overall-box .overall-score-content{
+  display:grid;grid-template-columns:54px minmax(0,1fr);align-items:center;
+  justify-items:stretch;gap:12px;flex:1;padding:9px 12px;
+}
+.report-overall-box .overall-score-content strong{
+  display:grid;place-items:center;min-height:43px;padding:4px 8px;
+  background:#0879bf;color:#fff;font-size:25px;font-weight:900;line-height:1;
+}
+.report-overall-box .overall-score-content b{
+  display:block;text-align:center;color:#17233f;font-size:clamp(22px,2.4vw,29px);
+  font-weight:900;line-height:1.1;
+}
+.report-attendance{
+  display:flex;align-items:center;justify-content:space-between;width:min(390px,48%);
+  min-height:39px;margin:0 0 11px;border:1px solid #91aaca;font-size:12px;
+}
+.report-attendance strong{padding:10px 12px;background:#0879bf;color:#fff;font-size:11px;font-weight:900;}
+.report-attendance span{padding:8px 13px;font-weight:900;font-size:14px;color:#17233f;}
+.report-table-wrap{width:100%;overflow:visible;}
+.jazro-report-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;font-weight:700;}
+.jazro-report-table th{
+  padding:8px 10px;background:#f07832;color:#fff;text-align:left;
+  font-size:11px;font-weight:900;letter-spacing:.2px;
+}
+.jazro-report-table th:first-child,.jazro-report-table td:first-child{width:8%;text-align:center;}
+.jazro-report-table th:last-child,.jazro-report-table td:last-child{width:23%;text-align:center;}
+.jazro-report-table td{
+  padding:7px 10px;border:1px solid #e6a06e;color:#202a3b;
+  vertical-align:middle;line-height:1.35;font-weight:700;overflow-wrap:anywhere;
+}
+.achievement-stars{
+  display:inline-block;white-space:nowrap;color:#ed8736;font-family:Arial,sans-serif;
+  font-size:18px;font-weight:900;letter-spacing:1px;line-height:1;
+}
+.report-average{
+  display:flex;align-items:center;justify-content:flex-end;gap:12px;
+  padding:8px 0 10px;text-align:right;font-size:12px;font-weight:900;color:#17233f;
+}
+.report-average strong{
+  display:inline-flex;align-items:center;justify-content:center;min-width:23%;
+  padding:6px 9px;border:1px solid #e6a06e;color:#ed8736;
+  font-size:18px;font-weight:900;letter-spacing:1px;white-space:nowrap;
+}
+.report-soft-heading{margin:9px 0 5px;}
+.report-soft-title{
+  display:inline-block;padding:7px 18px;background:#0879bf;color:#fff;
+  font-size:11px;font-weight:900;letter-spacing:.2px;
+}
+.soft-table th{background:#ed8736;}
+.report-bottom-grid{display:grid;grid-template-columns:22% minmax(0,1fr);gap:13px;margin-top:16px;}
+.report-portal-score,.report-teacher-comment{
+  min-width:0;min-height:86px;border:1px solid #91aaca;display:flex;flex-direction:column;
+}
+.report-portal-score strong{
+  display:grid;place-items:center;flex:1;padding:10px 5px;
+  font-size:27px;font-weight:900;color:#17233f;
+}
+.report-teacher-comment p{
+  flex:1;display:flex;align-items:center;justify-content:center;margin:0;
+  padding:12px 15px;text-align:center;font-size:12px;line-height:1.5;
+  font-weight:800;color:#17233f;overflow-wrap:anywhere;
+}
+.report-thanks{margin-top:17px;text-align:center;font-size:11px;font-weight:900;letter-spacing:.25px;color:#17233f;}
+.report-empty-row{text-align:center!important;color:#69758a!important;font-style:italic;font-weight:700!important;}
+.report-card-status{margin:18px 0;padding:18px 20px;border:1px solid #dce6f4;border-radius:16px;background:linear-gradient(135deg,#f4f8ff,#f4fff8);color:#30416d;line-height:1.6;}
+.report-card-list{display:grid;gap:14px;margin:18px 0;}
+.report-card-list-item{display:flex;align-items:center;gap:16px;padding:18px;border:1px solid #dce5f2;border-radius:18px;background:#fff;box-shadow:0 8px 22px rgba(17,22,172,.07);}
+.report-card-list-icon{display:grid;place-items:center;width:54px;height:54px;flex:0 0 54px;border-radius:15px;background:linear-gradient(145deg,#e8f2ff,#dff8ec);font-size:27px;}
+.report-card-list-info{flex:1;min-width:0;}
+.report-card-list-info h4{margin:0 0 5px;color:#1116ac;font-size:1rem;font-weight:900;}
+.report-card-list-info p{margin:0 0 4px;color:#52617e;font-weight:700;}
+.report-card-list-info small{color:#16804d;font-weight:800;}
+@media(max-width:700px){
+  .jazro-report{padding:12px;}
+  .report-banner{grid-template-columns:76px minmax(0,1fr) 96px;gap:7px;padding:9px;min-height:88px;}
+  .report-brand-mark img{width:70px;height:70px;}
+  .report-mdec-logo{height:37px;}
+  .report-date{min-height:31px;font-size:10px;}
+  .report-banner-title h2{font-size:17px;}
+  .report-banner-title p{font-size:10px;}
+  .report-meta-grid{grid-template-columns:1.25fr .8fr 1fr;gap:5px;margin-top:10px;}
+  .report-meta-box{min-height:57px;}
+  .report-meta-box>span{padding:5px;font-size:8px;}
+  .report-meta-box>strong{padding:6px 3px;font-size:10px;}
+  .report-overall-box .overall-score-content{grid-template-columns:28px minmax(0,1fr);gap:5px;padding:5px 4px;}
+  .report-overall-box .overall-score-content strong{min-height:29px;font-size:16px;}
+  .report-overall-box .overall-score-content b{font-size:15px;}
+  .report-attendance{width:62%;}
+  .jazro-report-table{font-size:9px;}
+  .jazro-report-table th{padding:6px 4px;font-size:8px;}
+  .jazro-report-table td{padding:5px 4px;}
+  .jazro-report-table th:last-child,.jazro-report-table td:last-child{width:25%;}
+  .achievement-stars{font-size:13px;letter-spacing:0;}
+  .report-average{font-size:9px;gap:5px;}
+  .report-average strong{min-width:25%;font-size:13px;padding:5px 3px;}
+  .report-bottom-grid{grid-template-columns:28% minmax(0,1fr);gap:7px;}
+  .report-portal-score>span,.report-teacher-comment>span{font-size:8px;padding:5px;}
+  .report-portal-score strong{font-size:19px;}
+  .report-teacher-comment p{font-size:9px;padding:8px;}
+}
+@media print{
+  @page{size:A4 portrait;margin:9mm;}
+  body.print-report{background:#fff!important;}
+  body.print-report #reportCardList,body.print-report #reportCardStatus,body.print-report .published-report-toolbar{display:none!important;}
+  body.print-report #publishedReportView{display:block!important;}
+  body.print-report .jazro-report{width:100%!important;max-width:none!important;margin:0!important;padding:5mm!important;border:0!important;box-shadow:none!important;}
+  body.print-report .report-banner{min-height:25mm;}
+  body.print-report .report-table-wrap{overflow:visible!important;}
+  body.print-report .jazro-report-table{font-size:9pt;}
+  body.print-report .jazro-report-table th,body.print-report .jazro-report-table td{padding:5px 7px;}
+  body.print-report .achievement-stars{font-size:14pt;}
+  body.print-report .report-bottom-grid{break-inside:avoid;}
+}
+/* Soft skills average row mirrors the Class Topics average row. */
+.report-soft-average{margin-top:0;padding-top:7px;}
+.report-soft-average strong{font-weight:900;}
+@media print{body.print-report .report-soft-average{break-inside:avoid;}}
+
+
+/* Premium collection state alignment */
+.report-card-status{font-family:Nunito,Arial,sans-serif}
+.report-card-list-item{font-family:Nunito,Arial,sans-serif}
+@media print{
+  body.print-report .achievement-hero,body.print-report .student-mini-card,
+  body.print-report .achievement-section-grid,body.print-report .app-footer,
+  body.print-report .top-header,body.print-report .sidebar{display:none!important}
+}
