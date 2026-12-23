@@ -1,0 +1,4488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Class Notes | JAZRO Parent Portal</title>
+
+  <!-- GOOGLE FONT: SAME AS STUDENT PROGRESS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  >
+  <!-- EMBEDDED JAZRO PORTAL + CLASS NOTES STYLES -->
+  <style>
+/* ===== GLOBAL JAZRO PARENT PORTAL CSS ===== */
+
+/* ========================================
+   JAZRO PARENT PORTAL
+   GLOBAL / SHARED DESIGN SYSTEM
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --royal-blue: #0800a4;
+  --deep-blue: #060071;
+  --bright-blue: #29a9df;
+  --lime: #c7fb00;
+  --white: #ffffff;
+  --soft-bg: #f8fafc;
+  --dark-text: #1e293b;
+  --muted-text: #64748b;
+  --border: #e2e8f0;
+
+  --sidebar-width: 245px;
+  --header-height: 85px;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: "Nunito", Arial, sans-serif;
+  background: var(--white);
+  color: var(--dark-text);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ========================================
+   APPLICATION LAYOUT
+   ======================================== */
+
+.app-layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.app-main {
+  min-width: 0;
+  flex: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--white);
+}
+
+/* ========================================
+   SIDEBAR
+   ======================================== */
+
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  height: 100dvh;
+  flex-shrink: 0;
+
+  position: sticky;
+  top: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 25px 16px 20px;
+
+  background:
+    linear-gradient(
+      155deg,
+      #0800a4 0%,
+      #09018a 55%,
+      #060065 100%
+    );
+
+  color: var(--white);
+}
+
+
+/* ======================================
+   JAZRO NEW SIDEBAR LOGO
+   ====================================== */
+
+.sidebar-brand {
+  width: 100%;
+  min-height: 105px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 4px;
+}
+
+/* NEW FULL PORTAL LOGO */
+
+.sidebar-logo {
+  display: block;
+
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  max-height: 300px;
+
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+
+.sidebar-brand-name {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  color: var(--white);
+}
+
+.sidebar-brand-name small {
+  color: var(--lime);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.sidebar-divider {
+  width: 100%;
+  height: 1px;
+
+  margin: 17px 0;
+
+  background: rgba(255,255,255,0.18);
+}
+
+/* SIDEBAR NAVIGATION */
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-section-label {
+  padding: 7px 15px 9px;
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+
+  color: #a5b0ea;
+}
+
+.nav-item {
+  position: relative;
+
+  width: 100%;
+  min-height: 48px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 12px 15px;
+
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+
+  text-align: left;
+  color: #d7ddff;
+
+  font-size: 13px;
+  font-weight: 800;
+
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.nav-item:hover {
+  background: rgba(255,255,255,0.12);
+  color: var(--white);
+}
+
+.nav-item.active {
+  background: rgba(255,255,255,0.17);
+  color: var(--white);
+}
+
+.nav-item.active::before {
+  content: "";
+
+  position: absolute;
+  left: 0;
+
+  width: 4px;
+  height: 28px;
+
+  border-radius: 0 4px 4px 0;
+  background: var(--lime);
+}
+
+.nav-icon {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+}
+
+.nav-icon img {
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+}
+
+.nav-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* BOTTOM SIDEBAR */
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.logout-item {
+  color: #f2f4ff;
+}
+
+.sidebar-footer {
+  margin-top: 16px;
+  padding-left: 15px;
+
+  color: #9ba5de;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* ========================================
+   TOP HEADER
+   ======================================== */
+
+.top-header {
+  position: relative;
+  z-index: 5;
+
+  width: 100%;
+  height: var(--header-height);
+  min-height: var(--header-height);
+
+  padding: 0 clamp(20px, 3vw, 45px);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+.top-header::after {
+  content: "";
+
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 3px;
+
+  background: linear-gradient(
+    90deg,
+    var(--royal-blue),
+    var(--bright-blue),
+    var(--lime)
+  );
+}
+
+.header-left,
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.header-page-title h1 {
+  color: var(--royal-blue);
+  font-size: 23px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.header-page-title span {
+  display: block;
+  margin-top: 4px;
+
+  color: var(--muted-text);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ========================================
+   NOTIFICATION BUTTON
+   ======================================== */
+
+.notification-wrapper {
+  position: relative;
+}
+
+.notification-btn {
+  width: 43px;
+  height: 43px;
+
+  display: grid;
+  place-items: center;
+
+  background: #eef6ff;
+  color: var(--royal-blue);
+
+  border: 1px solid #dbeaff;
+  border-radius: 12px;
+
+  transition: 0.2s;
+}
+
+.notification-btn:hover {
+  background: #e0f0ff;
+}
+
+.notification-btn svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* NOTIFICATION PANEL */
+
+.notification-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 15px);
+
+  width: 290px;
+
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+
+  box-shadow: 0 12px 35px rgba(23, 48, 90, 0.15);
+
+  overflow: hidden;
+}
+
+.notification-heading {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  color: var(--royal-blue);
+  font-size: 14px;
+}
+
+.notification-empty {
+  text-align: center;
+  padding: 28px 15px;
+}
+
+.notification-empty > span {
+  display: block;
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.notification-empty p {
+  font-size: 13px;
+  font-weight: 900;
+  margin-bottom: 5px;
+}
+
+.notification-empty small {
+  color: var(--muted-text);
+  font-size: 11px;
+}
+
+/* ========================================
+   PARENT PROFILE
+   ======================================== */
+
+.header-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  padding-left: 17px;
+  border-left: 1px solid var(--border);
+}
+
+.profile-avatar {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  color: white;
+  background: linear-gradient(
+    135deg,
+    var(--bright-blue),
+    var(--royal-blue)
+  );
+
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.profile-info span {
+  color: var(--muted-text);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.profile-info strong {
+  font-size: 13px;
+  color: var(--dark-text);
+  font-weight: 900;
+}
+
+/* ========================================
+   SHARED FOOTER
+   ======================================== */
+
+.app-footer {
+  margin-top: auto;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+
+  padding: 14px 35px;
+
+  border-top: 1px solid var(--border);
+
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* ========================================
+   MOBILE NAVIGATION
+   ======================================== */
+
+.mobile-menu-btn {
+  display: none;
+
+  width: 40px;
+  height: 40px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: #f3f8ff;
+  color: var(--royal-blue);
+}
+
+.mobile-menu-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+
+  border: none;
+  background: rgba(9, 20, 45, 0.45);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 950px) {
+
+  :root {
+    --sidebar-width: 205px;
+  }
+
+  .sidebar {
+    padding: 20px 12px;
+  }
+
+
+  .sidebar-brand-name {
+    font-size: 16px;
+  }
+
+  .nav-item {
+    gap: 10px;
+    font-size: 12px;
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  :root {
+    --sidebar-width: 245px;
+    --header-height: 73px;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 20;
+
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+
+    box-shadow: 10px 0 30px rgba(0,0,0,0.15);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .mobile-menu-btn {
+    display: grid;
+    place-items: center;
+  }
+
+  .top-header {
+    padding: 0 17px;
+  }
+
+  .header-page-title h1 {
+    font-size: 19px;
+  }
+
+  .header-page-title span {
+    font-size: 10px;
+  }
+
+  .header-left,
+  .header-right {
+    gap: 9px;
+  }
+
+  .header-profile {
+    padding-left: 9px;
+  }
+
+  .profile-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+
+  .profile-info {
+    display: none;
+  }
+
+  .notification-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .app-footer {
+    flex-direction: column;
+    text-align: center;
+    padding: 13px;
+  }
+
+}
+
+/* ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--bright-blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===== CLASS NOTES PAGE CSS ===== */
+
+/* =========================================
+   JAZRO PARENT PORTAL
+   CLASS NOTES PAGE
+   Designed to match child-dashboard.css
+========================================= */
+
+/* PAGE CONTENT */
+
+.class-notes-content {
+  gap: 19px;
+}
+
+/* =========================================
+   PAGE INTRODUCTION
+========================================= */
+
+.class-notes-content .progress-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.class-notes-content .intro-text {
+  min-width: 0;
+}
+
+.class-notes-content .page-badge {
+  display: inline-block;
+  padding: 6px 13px;
+  margin-bottom: 8px;
+  background: #eaf6ff;
+  border: 1px solid #cfebff;
+  border-radius: 30px;
+  color: #087dbd;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.class-notes-content .progress-intro h2 {
+  margin: 0;
+  color: var(--royal-blue);
+  font-size: clamp(24px, 2.7vw, 35px);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.class-notes-content .progress-intro p {
+  margin-top: 6px;
+  color: var(--muted-text);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* BACK BUTTON */
+
+.class-notes-content .back-button {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 14px;
+  border: 1px solid #d1e5fc;
+  border-radius: 11px;
+  background: #eef7ff;
+  color: var(--royal-blue);
+  font-size: 11px;
+  font-weight: 900;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.class-notes-content .back-button svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.class-notes-content .back-button:hover {
+  background: #dcefff;
+  transform: translateX(-2px);
+}
+
+/* =========================================
+   STUDENT PROFILE CARD
+   SAME ROYAL BLUE STYLE AS PROGRESS PAGE
+========================================= */
+
+.notes-student-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 155px minmax(0, 1fr) 115px;
+  align-items: center;
+  gap: 25px;
+  padding: 22px 27px;
+  min-height: 205px;
+  border: 1px solid #1915ad;
+  border-radius: 21px;
+  background:
+    radial-gradient(
+      circle at 80% 25%,
+      rgba(41, 169, 223, 0.33),
+      transparent 37%
+    ),
+    linear-gradient(
+      115deg,
+      #0800a4 0%,
+      #1116ac 65%,
+      #0753bf 100%
+    );
+  box-shadow: 0 9px 25px rgba(8, 0, 164, 0.12);
+  color: #ffffff;
+}
+
+.notes-student-card .student-photo-frame {
+  width: 155px;
+  height: 155px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 4px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 17px rgba(0, 0, 0, 0.13);
+}
+
+.notes-student-card .student-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.notes-student-card .student-info {
+  min-width: 0;
+}
+
+.notes-student-card .student-eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--lime);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.1px;
+}
+
+.notes-student-card .student-name-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.notes-student-card .student-name-line h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(19px, 2.2vw, 27px);
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.notes-student-card .class-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.notes-student-card .class-badge.online {
+  color: #17254b;
+  background: var(--lime);
+}
+
+.notes-student-card .student-age {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 7px 0 12px;
+  color: #e3eaff;
+  font-size: 12px;
+}
+
+.notes-student-card .student-age span {
+  color: #b8d1ff;
+  font-weight: 700;
+}
+
+.notes-student-card .student-age strong {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.notes-student-card .student-detail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 9px;
+}
+
+.notes-student-card .student-detail-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.notes-student-card .student-detail-icon img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.notes-student-card .student-detail-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.notes-student-card .student-detail-text span {
+  color: #bfd0ff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.notes-student-card .student-detail-text strong {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   CSS-DRAWN ROBOT
+   NO EXTRA IMAGE FILE NEEDED
+========================================= */
+
+.notes-robot-decoration {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.notes-robot-decoration::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 50%;
+  width: 103px;
+  height: 103px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  transform: translateX(-50%);
+}
+
+.notes-robot {
+  position: relative;
+  width: 100px;
+  height: 113px;
+  margin: 0 auto 9px;
+}
+
+.notes-robot-antenna {
+  position: absolute;
+  top: 0;
+  left: 47px;
+  width: 6px;
+  height: 16px;
+  border-radius: 6px;
+  background: var(--lime);
+}
+
+.notes-robot-antenna span {
+  position: absolute;
+  top: -5px;
+  left: -4px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+.notes-robot-head {
+  position: absolute;
+  top: 13px;
+  left: 17px;
+  width: 66px;
+  height: 51px;
+  border: 3px solid #dce8ff;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #ffffff, #dfeaff);
+  box-shadow: 0 5px 0 rgba(15, 46, 133, 0.22);
+}
+
+.notes-robot-ear {
+  position: absolute;
+  top: 14px;
+  width: 8px;
+  height: 19px;
+  border-radius: 5px;
+  background: var(--lime);
+}
+
+.notes-robot-ear.left {
+  left: -9px;
+}
+
+.notes-robot-ear.right {
+  right: -9px;
+}
+
+.notes-robot-face {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  width: 40px;
+  height: 28px;
+  border-radius: 10px;
+  background: #2049bd;
+}
+
+.notes-robot-eye {
+  width: 6px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+.notes-robot-smile {
+  position: absolute;
+  bottom: 4px;
+  left: 14px;
+  width: 13px;
+  height: 6px;
+  border-bottom: 2px solid #ffffff;
+  border-radius: 0 0 10px 10px;
+}
+
+.notes-robot-neck {
+  position: absolute;
+  top: 64px;
+  left: 44px;
+  width: 12px;
+  height: 8px;
+  background: #b6cbff;
+}
+
+.notes-robot-body {
+  position: absolute;
+  top: 70px;
+  left: 26px;
+  width: 48px;
+  height: 35px;
+  border: 3px solid #dce8ff;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #ffffff, #cddcff);
+  box-shadow: 0 4px 0 rgba(15, 46, 133, 0.2);
+}
+
+.notes-robot-body span {
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background: #2454d7;
+  color: var(--lime);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.notes-robot-arm {
+  position: absolute;
+  top: 75px;
+  width: 12px;
+  height: 25px;
+  border-radius: 8px;
+  background: var(--lime);
+}
+
+.notes-robot-arm.left {
+  left: 14px;
+  transform: rotate(18deg);
+}
+
+.notes-robot-arm.right {
+  right: 14px;
+  transform: rotate(-24deg);
+}
+
+.notes-robot-leg {
+  position: absolute;
+  top: 103px;
+  width: 12px;
+  height: 10px;
+  border-radius: 5px;
+  background: #dce8ff;
+}
+
+.notes-robot-leg.left {
+  left: 35px;
+}
+
+.notes-robot-leg.right {
+  right: 35px;
+}
+
+.notes-robot-decoration p {
+  margin: 0;
+  color: #e2edff;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+/* =========================================
+   LEARNING SECTION
+========================================= */
+
+.notes-library-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.notes-library-section .learning-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.notes-library-section .learning-heading h2 {
+  margin: 0 0 4px;
+  color: var(--royal-blue);
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.notes-library-section .learning-heading p {
+  margin: 0;
+  color: var(--muted-text);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.notes-library-section .module-count {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: 30px;
+  border: 1px solid #d5e9ff;
+  background: #eaf5ff;
+  color: #0800a4;
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* =========================================
+   LIBRARY CONTAINER
+========================================= */
+
+.notes-library-card {
+  overflow: hidden;
+  border: 1px solid #dfe7f1;
+  border-radius: 17px;
+  background: #ffffff;
+  box-shadow: 0 5px 17px rgba(20, 55, 105, 0.05);
+}
+
+.notes-library-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 54px;
+  padding: 12px 19px;
+  border-bottom: 1px solid #e5ebf4;
+  background: #fbfdff;
+}
+
+.notes-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.notes-toolbar-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #eaf5ff;
+  color: #0800a4;
+  font-size: 16px;
+}
+
+.notes-toolbar-left strong {
+  color: #263653;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.notes-library-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #7a879c;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.notes-library-label span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a7dc00;
+}
+
+.notes-library-body {
+  padding: 20px;
+}
+
+/* =========================================
+   LEVEL FOLDERS
+========================================= */
+
+.folder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.folder-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 155px;
+  padding: 16px;
+  border: 1px solid #dfe7f1;
+  border-left: 4px solid #29a9df;
+  border-radius: 15px;
+  background: #ffffff;
+  color: #263653;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.folder-card:nth-child(2) {
+  border-left-color: #0800a4;
+}
+
+.folder-card:nth-child(3) {
+  border-left-color: #a7dc00;
+}
+
+.folder-card:nth-child(4) {
+  border-left-color: #29a9df;
+}
+
+.folder-card:nth-child(5) {
+  border-left-color: #6c7ff2;
+}
+
+.folder-card:hover {
+  transform: translateY(-3px);
+  border-color: #b8d7ff;
+  box-shadow: 0 11px 25px rgba(20, 55, 105, 0.1);
+}
+
+.folder-card:focus-visible,
+.notes-back-folders:focus-visible,
+.file-button:focus-visible {
+  outline: 3px solid #91b8ff;
+  outline-offset: 3px;
+}
+
+.folder-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 13px;
+}
+
+.folder-icon {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 43px;
+  border-radius: 12px;
+  background: #edf5ff;
+  font-size: 24px;
+}
+
+.folder-open-arrow {
+  color: #8e9bb0;
+  font-size: 19px;
+  font-weight: 900;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.folder-card:hover .folder-open-arrow {
+  color: #0800a4;
+  transform: translate(2px, -2px);
+}
+
+.folder-card h3 {
+  margin: 0;
+  color: #0800a4;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.folder-card p {
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.folder-file-status {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 12px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: #f1f4f8;
+  color: #8490a4;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.folder-file-status.has-files {
+  background: #eff8d9;
+  color: #56761a;
+}
+
+/* =========================================
+   OPENED FOLDER
+========================================= */
+
+.notes-back-folders {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid #d1e5fc;
+  border-radius: 10px;
+  background: #eef7ff;
+  color: #0800a4;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.notes-back-folders:hover {
+  background: #dcefff;
+}
+
+.opened-folder-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 20px 0 16px;
+}
+
+.opened-folder-symbol {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #d5e9ff;
+  border-radius: 13px;
+  background: #eaf5ff;
+  font-size: 25px;
+}
+
+.opened-folder-heading h3 {
+  margin: 0;
+  color: #0800a4;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.opened-folder-heading p {
+  margin: 5px 0 0;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =========================================
+   PDF FILE ROW
+========================================= */
+
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  border: 1px solid #dfe7f1;
+  border-radius: 13px;
+  background: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.file-row:hover {
+  border-color: #b8d7ff;
+  box-shadow: 0 5px 15px rgba(20, 55, 105, 0.05);
+}
+
+.pdf-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 45px;
+  height: 48px;
+  border: 1px solid #ffdada;
+  border-radius: 10px;
+  background: #fff0f0;
+  color: #d74a4a;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.file-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.file-info strong {
+  display: block;
+  color: #263653;
+  font-size: 12px;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.file-info span {
+  display: block;
+  margin-top: 5px;
+  color: #8490a4;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.file-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.file-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 35px;
+  padding: 8px 13px;
+  border: 1px solid #0800a4;
+  border-radius: 9px;
+  background: #0800a4;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 900;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.file-button:hover {
+  border-color: #1116ac;
+  background: #1116ac;
+}
+
+.file-button.download {
+  border-color: #d1e5fc;
+  background: #eef7ff;
+  color: #0800a4;
+}
+
+.file-button.download:hover {
+  background: #dcefff;
+}
+
+/* =========================================
+   EMPTY FOLDER
+========================================= */
+
+.empty-state {
+  padding: 28px 15px 20px;
+  text-align: center;
+}
+
+.empty-folder-icon {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 14px;
+  border-radius: 19px;
+  background: #eef5ff;
+  font-size: 32px;
+}
+
+.empty-state h3 {
+  margin: 0 0 7px;
+  color: #0800a4;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.empty-state p {
+  margin: 0 0 17px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* =========================================
+   LEARNING TIP
+========================================= */
+
+.notes-learning-tip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 17px;
+  overflow: hidden;
+  border: 1px solid #e1edb8;
+  border-radius: 13px;
+  background: #fbfdec;
+}
+
+.notes-tip-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #edf7cf;
+  color: #6c8b1f;
+  font-size: 20px;
+}
+
+.notes-learning-tip strong {
+  color: #566b25;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.notes-learning-tip p {
+  margin: 4px 0 0;
+  color: #7b865d;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.notes-learning-tip b {
+  color: #566b25;
+}
+
+.notes-tip-decoration {
+  margin-left: auto;
+  padding-right: 5px;
+  color: #c6d88d;
+  font-size: 28px;
+}
+
+/* =========================================
+   HIDDEN ELEMENTS
+========================================= */
+
+.class-notes-content [hidden],
+#recordingSidebar[hidden] {
+  display: none !important;
+}
+
+/* =========================================
+   SHORT LAPTOP SCREENS
+========================================= */
+
+@media (min-width: 1001px) and (max-height: 820px) {
+
+  .class-notes-content {
+    gap: 12px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .class-notes-content .page-badge {
+    margin-bottom: 5px;
+    padding: 5px 11px;
+  }
+
+  .class-notes-content .progress-intro h2 {
+    font-size: 27px;
+  }
+
+  .notes-student-card {
+    min-height: 175px;
+    grid-template-columns: 125px minmax(0, 1fr) 90px;
+    gap: 18px;
+    padding: 13px 20px;
+  }
+
+  .notes-student-card .student-photo-frame {
+    width: 125px;
+    height: 125px;
+  }
+
+  .notes-robot-decoration::before {
+    width: 80px;
+    height: 80px;
+  }
+
+  .notes-robot {
+    transform: scale(0.82);
+    transform-origin: top center;
+    margin-bottom: -8px;
+  }
+
+  .notes-library-section {
+    gap: 10px;
+  }
+
+  .notes-library-body {
+    padding: 15px;
+  }
+
+  .folder-grid {
+    gap: 11px;
+  }
+
+  .folder-card {
+    min-height: 137px;
+    padding: 12px 14px;
+  }
+
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1050px) {
+
+  .notes-student-card {
+    grid-template-columns: 125px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .notes-student-card .student-photo-frame {
+    width: 125px;
+    height: 135px;
+  }
+
+  .notes-robot-decoration {
+    display: none;
+  }
+
+  .folder-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+  .class-notes-content {
+    padding: 18px 16px;
+    gap: 20px;
+  }
+
+  .class-notes-content .progress-intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .class-notes-content .progress-intro h2 {
+    font-size: 27px;
+  }
+
+  .class-notes-content .back-button {
+    padding: 9px 12px;
+  }
+
+  .notes-student-card {
+    grid-template-columns: 1fr;
+    gap: 17px;
+    padding: 20px;
+  }
+
+  .notes-student-card .student-photo-frame {
+    width: 132px;
+    height: 132px;
+  }
+
+  .notes-student-card .student-name-line h3 {
+    font-size: 23px;
+  }
+
+  .notes-library-section .learning-heading h2 {
+    font-size: 20px;
+  }
+
+  .notes-library-section .learning-heading p {
+    font-size: 11px;
+  }
+
+  .notes-library-body {
+    padding: 13px;
+  }
+
+  .folder-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .folder-card {
+    min-height: 130px;
+  }
+
+  .notes-library-toolbar {
+    padding: 11px 13px;
+  }
+
+  .notes-library-label {
+    font-size: 9px;
+  }
+
+  .file-row {
+    flex-wrap: wrap;
+  }
+
+  .file-info {
+    flex: 1 1 calc(100% - 60px);
+  }
+
+  .file-actions {
+    width: 100%;
+    padding-left: 58px;
+  }
+
+  .notes-learning-tip {
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  .notes-tip-decoration {
+    display: none;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+  .notes-library-section .learning-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .notes-student-card .student-name-line h3 {
+    font-size: 20px;
+  }
+
+  .notes-library-label {
+    display: none;
+  }
+
+  .file-actions {
+    padding-left: 0;
+  }
+
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .class-notes-content *,
+  .notes-library-section * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+
+}
+
+ 
+
+/* DATABASE-DRIVEN CLASS NOTES STATES */
+.notes-loading,
+.notes-error {
+  padding: 24px 16px;
+  border-radius: 12px;
+  background: #f5f9ff;
+  color: #52627b;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.notes-error {
+  border: 1px solid #ffd7d7;
+  background: #fff5f5;
+  color: #b42318;
+}
+
+.notes-student-card .class-badge.physical {
+  color: #ffffff;
+  background: #29a9df;
+}
+
+.file-unavailable {
+  color: #b42318;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+@media (max-width: 650px) {
+  .notes-student-card {
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 13px;
+    padding: 15px;
+  }
+
+  .notes-student-card .student-photo-frame {
+    width: 82px;
+    height: 82px;
+  }
+
+  .notes-robot-decoration {
+    display: none;
+  }
+
+  .folder-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .file-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .file-actions {
+    width: 100%;
+    padding-left: 58px;
+  }
+}
+
+@media (max-width: 420px) {
+  .folder-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== CLASS NOTES PREMIUM OVERRIDES ===== */
+/* =========================================================
+   JAZRO CLASS NOTES - PREMIUM VISUAL OVERRIDES
+   Add after class-notes.css
+========================================================= */
+
+.notes-library-card {
+  border: 1px solid rgba(8, 0, 164, 0.10);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #ffffff 0%, #f7fbff 100%);
+  box-shadow: 0 16px 42px rgba(15, 42, 100, 0.09);
+}
+
+.notes-library-toolbar {
+  min-height: 66px;
+  padding: 14px 22px;
+  border-bottom: 1px solid #e7eefb;
+  background:
+    radial-gradient(circle at 95% 0%, rgba(41, 169, 223, 0.13), transparent 35%),
+    linear-gradient(110deg, #ffffff, #f3f8ff);
+}
+
+.notes-toolbar-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: #ffffff;
+  background: linear-gradient(145deg, #35c4f4, #0800a4 78%);
+  box-shadow: 0 6px 13px rgba(8, 0, 164, 0.22), inset 0 1px 1px rgba(255,255,255,.45);
+}
+
+.notes-toolbar-left strong {
+  color: #101b55;
+  font-size: 13px;
+}
+
+.notes-library-body {
+  padding: 24px;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(41, 169, 223, .06), transparent 28%),
+    #fbfdff;
+}
+
+/* Premium folder cards */
+.folder-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.folder-card.premium-folder-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 205px;
+  padding: 20px;
+  border: 1px solid #dce8fa;
+  border-left: 1px solid #dce8fa;
+  border-radius: 20px;
+  background: linear-gradient(150deg, #ffffff 0%, #f5f9ff 100%);
+  box-shadow: 0 7px 18px rgba(14, 43, 105, .07), inset 0 1px 0 #ffffff;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.folder-card.premium-folder-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 150px;
+  height: 150px;
+  top: -78px;
+  right: -58px;
+  border-radius: 50%;
+  background: var(--folder-glow, rgba(41,169,223,.17));
+  filter: blur(2px);
+}
+
+.folder-card.premium-folder-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--folder-gradient, linear-gradient(90deg,#29a9df,#0800a4));
+  opacity: .9;
+}
+
+.folder-card.premium-folder-card:hover {
+  transform: translateY(-7px);
+  border-color: #a9c9f5;
+  box-shadow: 0 18px 32px rgba(8, 0, 164, .14), 0 4px 9px rgba(41,169,223,.10);
+}
+
+.folder-card.premium-folder-card:active {
+  transform: translateY(-2px) scale(.99);
+}
+
+.folder-tone-1 { --folder-glow: rgba(41,169,223,.19); --folder-gradient: linear-gradient(90deg,#55d5f5,#1688e8,#0800a4); }
+.folder-tone-2 { --folder-glow: rgba(8,0,164,.14); --folder-gradient: linear-gradient(90deg,#6378ff,#0800a4); }
+.folder-tone-3 { --folder-glow: rgba(167,220,0,.20); --folder-gradient: linear-gradient(90deg,#c7fb00,#56b96b); }
+.folder-tone-4 { --folder-glow: rgba(108,127,242,.17); --folder-gradient: linear-gradient(90deg,#9aa9ff,#5367dc); }
+.folder-tone-5 { --folder-glow: rgba(41,169,223,.16); --folder-gradient: linear-gradient(90deg,#29a9df,#46c4aa); }
+
+.folder-card-top.premium-folder-top {
+  align-items: center;
+  margin-bottom: 17px;
+}
+
+.folder-image-wrap {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 72px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 19px;
+  background: linear-gradient(145deg, #ffffff, #eaf3ff);
+  box-shadow: 0 8px 16px rgba(20, 55, 105, .12), inset 0 2px 4px rgba(255,255,255,.95);
+  transition: transform .25s ease;
+}
+
+.folder-card:hover .folder-image-wrap {
+  transform: translateY(-3px) rotate(-3deg) scale(1.04);
+}
+
+.folder-image {
+  display: block;
+  width: 64px;
+  height: 58px;
+  object-fit: contain;
+  border-radius: 10px;
+  filter: drop-shadow(0 5px 5px rgba(18, 45, 90, .16));
+}
+
+.folder-open-arrow {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: rgba(232,241,255,.9);
+  color: #0800a4;
+  font-size: 17px;
+}
+
+.folder-card.premium-folder-card h3 {
+  color: #101b55;
+  font-size: 14px;
+  letter-spacing: .25px;
+}
+
+.folder-card.premium-folder-card p {
+  color: #71809a;
+  font-size: 11px;
+}
+
+.folder-card .folder-file-status {
+  margin-top: auto;
+  padding: 7px 10px;
+  border: 1px solid #e3eaf4;
+  border-radius: 9px;
+  background: #f1f5fb;
+  color: #71809a;
+  font-size: 10px;
+}
+
+.folder-card .folder-file-status.has-files {
+  border-color: #d9edaa;
+  background: linear-gradient(135deg, #f4fbdc, #e9f7c5);
+  color: #54751a;
+}
+
+/* Opened folder heading */
+.opened-folder-heading {
+  padding: 17px;
+  border: 1px solid #dce9fb;
+  border-radius: 17px;
+  background: linear-gradient(110deg, #f2f8ff, #ffffff);
+}
+
+.opened-folder-symbol {
+  width: 58px;
+  height: 58px;
+  border: 1px solid #d8e8ff;
+  background: linear-gradient(145deg, #ffffff, #e5f1ff);
+  box-shadow: 0 7px 14px rgba(8,0,164,.09);
+}
+
+/* Premium PDF rows */
+.file-list {
+  gap: 13px;
+}
+
+.file-row.premium-file-row {
+  position: relative;
+  padding: 15px 17px;
+  border: 1px solid #e1e9f5;
+  border-radius: 17px;
+  background: linear-gradient(110deg, #ffffff, #f9fbff);
+  box-shadow: 0 4px 12px rgba(15, 42, 100, .035);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.file-row.premium-file-row:hover {
+  transform: translateY(-2px);
+  border-color: #b7d4fa;
+  box-shadow: 0 11px 23px rgba(8, 0, 164, .09);
+}
+
+.pdf-image-wrap {
+  display: grid;
+  place-items: center;
+  flex: 0 0 66px;
+  width: 66px;
+  height: 70px;
+  border: 1px solid #f4dada;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fffafa, #ffecec);
+  box-shadow: 0 7px 13px rgba(170, 45, 45, .09), inset 0 1px 0 #ffffff;
+}
+
+.pdf-image {
+  display: block;
+  width: 54px;
+  height: 58px;
+  object-fit: contain;
+  border-radius: 8px;
+  filter: drop-shadow(0 5px 5px rgba(120, 30, 30, .15));
+}
+
+.file-info strong {
+  color: #18264a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.file-info span {
+  color: #8290a7;
+  line-height: 1.5;
+}
+
+.file-actions {
+  gap: 9px;
+}
+
+.file-button.premium-action-button {
+  position: relative;
+  overflow: hidden;
+  min-height: 39px;
+  padding: 9px 15px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .15px;
+  box-shadow: 0 5px 0 rgba(8, 0, 90, .18), 0 8px 15px rgba(8, 0, 164, .13), inset 0 1px 0 rgba(255,255,255,.35);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+
+.file-button.premium-action-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.27), transparent);
+  transition: left .45s ease;
+}
+
+.file-button.premium-action-button:hover::before {
+  left: 150%;
+}
+
+.file-button.premium-action-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 7px 0 rgba(8, 0, 90, .14), 0 12px 20px rgba(8, 0, 164, .17), inset 0 1px 0 rgba(255,255,255,.4);
+}
+
+.file-button.premium-action-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 rgba(8, 0, 90, .2), 0 4px 8px rgba(8, 0, 164, .12);
+}
+
+.file-button.view-button {
+  border-color: #1116ac;
+  background: linear-gradient(135deg, #29b7ed 0%, #1766d6 42%, #0800a4 100%);
+  color: #ffffff;
+}
+
+.file-button.download-button {
+  border-color: #b8d4fa;
+  background: linear-gradient(135deg, #ffffff 0%, #e7f2ff 48%, #cfe4ff 100%);
+  color: #0800a4;
+  box-shadow: 0 5px 0 rgba(8, 0, 164, .10), 0 8px 14px rgba(8, 0, 164, .08), inset 0 1px 0 #ffffff;
+}
+
+.file-button.download-button:hover {
+  background: linear-gradient(135deg, #ffffff 0%, #dcecff 55%, #bcd9ff 100%);
+}
+
+.notes-back-folders {
+  border: 1px solid #b9d5fa;
+  background: linear-gradient(135deg, #ffffff, #e6f2ff);
+  box-shadow: 0 4px 0 rgba(8,0,164,.07), 0 7px 13px rgba(8,0,164,.07);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.notes-back-folders:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #ffffff, #d9ebff);
+  box-shadow: 0 6px 0 rgba(8,0,164,.07), 0 10px 16px rgba(8,0,164,.10);
+}
+
+/* Loading and empty states */
+.notes-loading,
+.notes-error,
+.empty-state {
+  border-radius: 18px;
+}
+
+.empty-folder-icon {
+  background: linear-gradient(145deg, #ffffff, #e7f2ff);
+  border: 1px solid #d6e7fb;
+  box-shadow: 0 9px 18px rgba(8,0,164,.08);
+}
+
+/* Responsive */
+@media (max-width: 1050px) {
+  .folder-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .notes-library-body {
+    padding: 15px;
+  }
+
+  .folder-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .folder-card.premium-folder-card {
+    min-height: 185px;
+    padding: 14px;
+  }
+
+  .folder-image-wrap {
+    width: 62px;
+    height: 60px;
+  }
+
+  .folder-image {
+    width: 52px;
+    height: 50px;
+  }
+
+  .file-row.premium-file-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 11px;
+  }
+
+  .pdf-image-wrap {
+    flex-basis: 58px;
+    width: 58px;
+    height: 62px;
+  }
+
+  .pdf-image {
+    width: 47px;
+    height: 51px;
+  }
+
+  .file-info {
+    flex: 1 1 calc(100% - 75px);
+  }
+
+  .file-actions {
+    width: 100%;
+    padding-left: 69px;
+  }
+}
+
+@media (max-width: 420px) {
+  .folder-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .folder-card.premium-folder-card {
+    min-height: 165px;
+  }
+
+  .file-actions {
+    padding-left: 0;
+  }
+
+  .file-button.premium-action-button {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folder-card.premium-folder-card,
+  .folder-image-wrap,
+  .file-row.premium-file-row,
+  .file-button.premium-action-button,
+  .notes-back-folders {
+    transition: none !important;
+  }
+}
+
+
+/* EMERGENCY FIX - CONTROL IMAGE SIZE */
+.folder-card img.folder-image {
+    display: block !important;
+    width: 64px !important;
+    height: 58px !important;
+    max-width: 64px !important;
+    max-height: 58px !important;
+    object-fit: contain !important;
+}
+
+.folder-card .folder-image-wrap {
+    display: grid !important;
+    place-items: center !important;
+    width: 78px !important;
+    height: 72px !important;
+    flex: 0 0 78px !important;
+    overflow: hidden !important;
+}
+
+.file-row img.pdf-image {
+    display: block !important;
+    width: 54px !important;
+    height: 58px !important;
+    max-width: 54px !important;
+    max-height: 58px !important;
+    object-fit: contain !important;
+}
+
+.pdf-image-wrap {
+    width: 66px !important;
+    height: 70px !important;
+    flex: 0 0 66px !important;
+    overflow: hidden !important;
+}
+
+
+  
+/* =========================================================
+   JAZRO CLASS NOTES — REFINED PARENT PORTAL UI
+   Visual-only overrides; original page behavior and IDs retained.
+========================================================= */
+body {
+  background:
+    radial-gradient(ellipse at 88% 8%, rgba(41,169,223,.10), transparent 28%),
+    linear-gradient(135deg, #f4f8ff 0%, #edf4ff 55%, #f8fbff 100%);
+}
+.app-main { background: transparent; }
+.class-notes-content {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 20px clamp(20px, 2.5vw, 38px) 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.class-notes-content .progress-intro {
+  position: relative;
+  min-height: 88px;
+  padding: 2px 4px;
+  align-items: center;
+  gap: 18px;
+}
+.class-notes-content .intro-text { position: relative; z-index: 1; }
+.class-notes-content .page-badge {
+  margin-bottom: 5px;
+  padding: 5px 11px;
+  border-color: #d5e8ff;
+  background: #eaf4ff;
+  color: #087dbd;
+  font-size: 9px;
+  letter-spacing: 1.15px;
+}
+.class-notes-content .progress-intro h2 {
+  color: #0800a4;
+  font-size: clamp(25px, 2.1vw, 32px);
+  letter-spacing: -.5px;
+}
+.class-notes-content .progress-intro p {
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 11px;
+}
+.notes-intro-art {
+  width: 125px;
+  height: 86px;
+  flex: 0 0 125px;
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  overflow: hidden;
+}
+.notes-intro-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 7px 10px rgba(21,65,130,.12));
+}
+.class-notes-content .back-button {
+  position: relative;
+  z-index: 1;
+  padding: 10px 14px;
+  border: 1px solid #c9ddf6;
+  border-radius: 12px;
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 5px 13px rgba(26,67,130,.06);
+  color: #102f87;
+  white-space: nowrap;
+}
+.class-notes-content .back-button:hover {
+  border-color: #83b8ed;
+  background: #f0f7ff;
+  box-shadow: 0 8px 18px rgba(26,67,130,.10);
+}
+.notes-student-card {
+  min-height: 132px;
+  grid-template-columns: 104px minmax(0,1fr) 130px;
+  gap: 19px;
+  padding: 15px 21px;
+  border: 1px solid rgba(8,0,164,.18);
+  border-radius: 19px;
+  background:
+    radial-gradient(circle at 83% 20%, rgba(75,201,246,.28), transparent 28%),
+    linear-gradient(115deg,#0800a4 0%,#1019ad 58%,#0879c9 100%);
+  box-shadow: 0 12px 25px rgba(8,0,164,.13);
+}
+.notes-student-card .student-photo-frame {
+  width: 104px;
+  height: 104px;
+  border: 3px solid rgba(255,255,255,.9);
+  border-radius: 17px;
+}
+.notes-student-card .student-eyebrow {
+  margin-bottom: 4px;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+.notes-student-card .student-name-line { gap: 9px; }
+.notes-student-card .student-name-line h3 {
+  font-size: clamp(17px,1.55vw,22px);
+}
+.notes-student-card .class-badge { padding: 6px 10px; font-size: 9px; }
+.notes-student-card .student-age {
+  margin: 5px 0 7px;
+  font-size: 10px;
+}
+.notes-student-card .student-detail { gap: 8px; margin-top: 6px; }
+.notes-student-card .student-detail-icon {
+  width: 27px; height: 27px; border-radius: 8px;
+}
+.notes-student-card .student-detail-icon img { width: 19px; height: 19px; }
+.notes-student-card .student-detail-text span { font-size: 9px; }
+.notes-student-card .student-detail-text strong { font-size: 10px; }
+.notes-robot-decoration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.notes-books-art {
+  display: block;
+  width: 120px;
+  height: 94px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 9px rgba(0,0,0,.13));
+}
+.notes-robot-decoration p {
+  margin-top: -2px;
+  color: #e7f3ff;
+  font-size: 9px;
+  letter-spacing: .6px;
+}
+.notes-library-section { gap: 10px; }
+.notes-library-section .learning-heading { align-items: center; }
+.notes-library-section .learning-heading h2 {
+  margin-bottom: 2px;
+  color: #0800a4;
+  font-size: 20px;
+}
+.notes-library-section .learning-heading p { font-size: 10px; }
+.notes-library-section .module-count {
+  padding: 7px 12px;
+  border-color: #cfe4fb;
+  background: linear-gradient(135deg,#f1f8ff,#e5f2ff);
+  color: #104a9b;
+  box-shadow: inset 0 1px 0 #fff;
+}
+.notes-library-card {
+  border: 1px solid #d8e5f4;
+  border-radius: 18px;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 10px 28px rgba(24,62,120,.07);
+}
+.notes-library-toolbar {
+  min-height: 51px;
+  padding: 9px 17px;
+  border-bottom-color: #e6eef8;
+  background: linear-gradient(100deg,#fff 0%,#f1f7ff 100%);
+}
+.notes-toolbar-icon {
+  width: 32px; height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(145deg,#32b8eb,#0800a4);
+  color: #fff;
+  box-shadow: 0 5px 11px rgba(8,0,164,.16);
+}
+.notes-toolbar-left strong { color: #102b6d; font-size: 12px; }
+.notes-library-label { color: #71829b; font-size: 9px; }
+.notes-library-label span { background: #8fc900; box-shadow: 0 0 0 3px rgba(167,220,0,.15); }
+.notes-library-body {
+  padding: 15px 17px 17px;
+  background:
+    radial-gradient(circle at 0% 0%,rgba(41,169,223,.045),transparent 25%),
+    #fff;
+}
+.folder-grid {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+}
+.folder-card.premium-folder-card {
+  min-height: 145px;
+  padding: 13px 15px 12px;
+  border: 1px solid #dce8f6;
+  border-radius: 15px;
+  background: linear-gradient(145deg,#fff 0%,#f7faff 100%);
+  box-shadow: 0 5px 13px rgba(20,55,105,.055),inset 0 1px 0 #fff;
+}
+.folder-card.premium-folder-card::before {
+  width: 115px; height: 115px;
+  top: -65px; right: -43px;
+  opacity: .75;
+}
+.folder-card.premium-folder-card::after { height: 3px; }
+.folder-card.premium-folder-card:hover {
+  transform: translateY(-3px);
+  border-color: #9dc5f0;
+  box-shadow: 0 11px 22px rgba(8,0,164,.11);
+}
+.folder-card-top.premium-folder-top { margin-bottom: 8px; }
+.folder-image-wrap {
+  width: 58px; height: 53px;
+  border-radius: 13px;
+  background: linear-gradient(145deg,#fff,#edf5ff);
+  box-shadow: 0 5px 12px rgba(20,55,105,.09);
+}
+.folder-image {
+  width: 50px; height: 46px;
+  object-fit: contain;
+}
+.folder-open-arrow {
+  width: 26px; height: 26px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.folder-card.premium-folder-card h3 {
+  font-size: 12px;
+  line-height: 1.25;
+  color: #101b55;
+}
+.folder-card.premium-folder-card p {
+  margin-top: 3px;
+  font-size: 9px;
+  line-height: 1.35;
+}
+.folder-card .folder-file-status {
+  margin-top: auto;
+  padding: 5px 8px;
+  font-size: 8px;
+}
+.notes-learning-tip {
+  padding: 10px 14px;
+  gap: 10px;
+  border: 1px solid #dce9f7;
+  border-radius: 12px;
+  background: linear-gradient(100deg,#f5faff,#f8fbff);
+}
+.notes-tip-icon {
+  width: 29px; height: 29px;
+  background: #e5f1ff;
+  color: #1479bd;
+  font-size: 16px;
+}
+.notes-learning-tip strong { color: #17458e; font-size: 10px; }
+.notes-learning-tip p { color: #6b7d96; font-size: 9px; margin-top: 2px; }
+.notes-learning-tip b { color: #17458e; }
+.notes-tip-decoration { color: #9fc8ed; font-size: 22px; }
+.app-footer {
+  padding: 10px clamp(20px,2.5vw,38px);
+  background: rgba(255,255,255,.55);
+  font-size: 9px;
+}
+.empty-folder-icon {
+  width: 76px; height: 68px;
+  margin-bottom: 10px;
+  background: #eef6ff;
+}
+.empty-folder-icon img {
+  width: 64px; height: 58px;
+  object-fit: contain;
+}
+.notes-back-folders {
+  border-color: #c8def5;
+  background: #eef6ff;
+  color: #104a9b;
+}
+.file-row.premium-file-row {
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: linear-gradient(100deg,#fff,#f9fbff);
+}
+.pdf-image-wrap {
+  width: 47px; height: 49px;
+  display: grid; place-items: center;
+  flex: 0 0 47px;
+  border-radius: 10px;
+  background: #fff2f2;
+}
+.pdf-image { width: 43px; height: 43px; object-fit: contain; }
+.file-button.premium-action-button {
+  min-height: 34px;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 10px;
+  box-shadow: 0 3px 8px rgba(8,0,164,.09);
+}
+.file-button.view-button {
+  border-color: #0800a4;
+  background: linear-gradient(110deg,#0800a4,#087ac7);
+}
+.file-button.download-button {
+  border-color: #cbdff5;
+  background: #eef6ff;
+  color: #104a9b;
+}
+.notes-loading { padding: 22px 15px; }
+.notes-error { padding: 18px 15px; }
+
+@media (min-width: 1001px) and (max-height: 820px) {
+  .class-notes-content { gap: 10px; padding-top: 12px; padding-bottom: 10px; }
+  .class-notes-content .progress-intro { min-height: 70px; }
+  .notes-student-card { min-height: 116px; padding: 11px 17px; }
+  .notes-student-card .student-photo-frame { width: 90px; height: 90px; }
+  .notes-books-art { width: 104px; height: 78px; }
+  .notes-library-body { padding: 12px 14px; }
+  .folder-grid { gap: 10px; }
+  .folder-card.premium-folder-card { min-height: 132px; padding: 10px 12px; }
+  .notes-learning-tip { padding: 8px 12px; }
+}
+@media (max-width: 1050px) {
+  .notes-intro-art { width: 90px; flex-basis: 90px; }
+  .notes-student-card { grid-template-columns: 94px minmax(0,1fr) 105px; }
+  .notes-student-card .student-photo-frame { width: 94px; height: 94px; }
+  .notes-books-art { width: 100px; }
+  .folder-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  .class-notes-content { padding: 16px; gap: 15px; }
+  .class-notes-content .progress-intro { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .notes-intro-art { display: none; }
+  .class-notes-content .back-button { grid-column: 1/-1; justify-self: start; }
+  .notes-student-card { grid-template-columns: 76px minmax(0,1fr); gap: 12px; padding: 13px; }
+  .notes-student-card .student-photo-frame { width: 76px; height: 76px; }
+  .notes-student-card .student-name-line h3 { font-size: 17px; }
+  .notes-robot-decoration { display: none; }
+  .notes-student-card .student-detail { margin-top: 5px; }
+  .notes-library-body { padding: 12px; }
+  .folder-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .folder-card.premium-folder-card { min-height: 132px; padding: 10px; }
+  .folder-image-wrap { width: 48px; height: 44px; }
+  .folder-image { width: 42px; height: 39px; }
+  .notes-library-toolbar { padding: 9px 12px; }
+}
+@media (max-width: 420px) {
+  .folder-grid { grid-template-columns: 1fr; }
+  .notes-library-section .learning-heading { align-items: flex-start; }
+  .notes-library-section .module-count { font-size: 9px; padding: 6px 8px; }
+  .notes-library-label { display: none; }
+}
+
+
+
+/* =========================================================
+   CLASS NOTES — COMPACT OPENED-FOLDER VIEW
+   Visual-only refinement. Existing data/API/JS behaviour
+   and View PDF / Download links remain unchanged.
+========================================================= */
+
+/* Give the opened folder more usable screen space */
+.notes-library-section:has(#folderDetail:not([hidden])) {
+  gap: 10px;
+}
+
+.notes-library-section:has(#folderDetail:not([hidden])) > .learning-heading {
+  display: none;
+}
+
+/* The selected folder becomes the main focus */
+.folder-detail {
+  width: 100%;
+}
+
+.notes-back-folders {
+  min-height: 36px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  font-size: 11px;
+  box-shadow: 0 2px 7px rgba(8, 0, 164, .05);
+}
+
+.opened-folder-heading {
+  margin: 13px 0 14px;
+  padding: 13px 16px;
+  gap: 12px;
+  border: 1px solid #e2ebf8;
+  border-radius: 15px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(41,169,223,.12), transparent 35%),
+    linear-gradient(110deg, #f7fbff, #ffffff);
+}
+
+.opened-folder-symbol {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  font-size: 22px;
+}
+
+.opened-folder-heading h3 {
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.opened-folder-heading p {
+  margin-top: 3px;
+  font-size: 10px;
+}
+
+/* Two-column file cards reduce the amount of vertical scrolling */
+.file-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 11px;
+}
+
+.file-row.premium-file-row {
+  min-width: 0;
+  min-height: 92px;
+  display: grid;
+  grid-template-columns: 43px minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  gap: 9px 12px;
+  padding: 12px 13px;
+  border: 1px solid #e0e9f5;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #ffffff, #f8fbff);
+  box-shadow: 0 3px 10px rgba(20, 55, 105, .035);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.file-row.premium-file-row:hover {
+  transform: translateY(-2px);
+  border-color: #b9d4f4;
+  box-shadow: 0 8px 18px rgba(20, 55, 105, .08);
+}
+
+.pdf-image-wrap {
+  width: 43px;
+  height: 45px;
+  grid-row: 1;
+  border: 1px solid #ffe1e1;
+  border-radius: 10px;
+}
+
+.pdf-image {
+  width: 39px;
+  height: 39px;
+}
+
+.file-info {
+  min-width: 0;
+  align-self: center;
+}
+
+.file-info strong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: #172b55;
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.file-info span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin-top: 4px;
+  color: #7c8ba2;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.file-actions {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+  padding-top: 9px;
+  border-top: 1px solid #edf1f7;
+}
+
+.file-button.premium-action-button {
+  min-width: 0;
+  min-height: 33px;
+  padding: 7px 9px;
+  font-size: 10px;
+  border-radius: 9px;
+  white-space: nowrap;
+}
+
+.file-button.view-button {
+  box-shadow: 0 4px 9px rgba(8, 0, 164, .13);
+}
+
+.file-button.download-button {
+  box-shadow: none;
+}
+
+.file-unavailable {
+  grid-column: 1 / -1;
+  padding: 5px 0;
+}
+
+/* Keep the opened-folder view compact on shorter laptop screens */
+@media (min-width: 1001px) and (max-height: 820px) {
+  .notes-library-body {
+    padding: 13px 16px;
+  }
+
+  .opened-folder-heading {
+    margin: 10px 0 11px;
+    padding: 10px 13px;
+  }
+
+  .file-list {
+    gap: 9px;
+  }
+
+  .file-row.premium-file-row {
+    min-height: 82px;
+    padding: 9px 11px;
+  }
+
+  .file-actions {
+    padding-top: 7px;
+  }
+}
+
+/* Tablet and mobile */
+@media (max-width: 850px) {
+  .file-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .opened-folder-heading {
+    margin: 12px 0;
+    padding: 11px 12px;
+  }
+
+  .file-row.premium-file-row {
+    grid-template-columns: 42px minmax(0, 1fr);
+    min-height: 0;
+    padding: 11px;
+  }
+
+  .file-actions {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .file-list {
+    grid-template-columns: 1fr;
+  }
+
+  .file-button.premium-action-button {
+    font-size: 9px;
+    padding: 7px 6px;
+  }
+}
+
+
+
+/* =========================================================
+   FINAL REFINEMENT — CLEAN, COMPACT & PREMIUM CLASS NOTES
+   The student banner is hidden visually; its existing IDs
+   remain in the DOM so the original JavaScript is preserved.
+========================================================= */
+
+/* Remove the repeated student profile banner to reclaim space */
+#studentProfileCard {
+  display: none !important;
+}
+
+/* Cleaner page spacing after removing the banner */
+.class-notes-content {
+  gap: 12px !important;
+  padding-top: 15px !important;
+  padding-bottom: 12px !important;
+}
+
+.class-notes-content .progress-intro {
+  min-height: 66px !important;
+  padding: 0 2px !important;
+}
+
+.class-notes-content .progress-intro h2 {
+  font-size: clamp(24px, 2vw, 30px) !important;
+}
+
+.notes-intro-art {
+  width: 92px !important;
+  height: 66px !important;
+  flex-basis: 92px !important;
+}
+
+/* Main library surface: subtle depth, no excessive decoration */
+.notes-library-card {
+  border: 1px solid #d8e5f5 !important;
+  border-radius: 18px !important;
+  background: #fff !important;
+  box-shadow:
+    0 12px 28px rgba(22, 55, 112, .075),
+    0 2px 5px rgba(22, 55, 112, .035),
+    inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+
+.notes-library-toolbar {
+  min-height: 49px !important;
+  padding: 8px 16px !important;
+}
+
+.notes-library-body {
+  padding: 14px 16px 16px !important;
+}
+
+/* Opened folder: compact heading and clear hierarchy */
+.opened-folder-heading {
+  margin: 10px 0 13px !important;
+  padding: 11px 14px !important;
+  border-radius: 13px !important;
+  background: linear-gradient(110deg, #f2f7ff 0%, #fbfdff 70%, #f1f8ff 100%) !important;
+  box-shadow: inset 0 1px 0 #fff, 0 3px 9px rgba(23, 60, 120, .035) !important;
+}
+
+.opened-folder-symbol {
+  width: 40px !important;
+  height: 40px !important;
+  font-size: 20px !important;
+  border-radius: 11px !important;
+}
+
+.opened-folder-heading h3 {
+  font-size: 14px !important;
+}
+
+.opened-folder-heading p {
+  font-size: 10px !important;
+}
+
+/* PDF collection: two balanced columns on desktop */
+.file-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+}
+
+/* Each PDF card uses a predictable flex layout to prevent text overlap */
+.file-row.premium-file-row {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-flow: row wrap !important;
+  align-items: center !important;
+  gap: 10px 12px !important;
+  padding: 12px !important;
+  border: 1px solid #e0e9f5 !important;
+  border-radius: 14px !important;
+  background: linear-gradient(145deg, #ffffff 0%, #f8fbff 100%) !important;
+  box-shadow:
+    0 4px 12px rgba(20, 55, 105, .045),
+    inset 0 1px 0 rgba(255,255,255,.95) !important;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease !important;
+}
+
+.file-row.premium-file-row:hover {
+  transform: translateY(-2px) !important;
+  border-color: #b8d2f1 !important;
+  box-shadow: 0 9px 19px rgba(20, 55, 105, .085) !important;
+}
+
+/* Fixed icon column; text always starts after the icon */
+.file-row.premium-file-row > .pdf-image-wrap {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 54px !important;
+  width: 54px !important;
+  height: 56px !important;
+  padding: 3px !important;
+  overflow: hidden !important;
+  border: 1px solid #ffe1e1 !important;
+  border-radius: 11px !important;
+  background: linear-gradient(145deg, #fff7f7, #ffeded) !important;
+  box-shadow: 0 3px 8px rgba(175, 54, 54, .07) !important;
+}
+
+.file-row.premium-file-row > .pdf-image-wrap .pdf-image {
+  display: block !important;
+  width: 48px !important;
+  height: 48px !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+}
+
+.file-row.premium-file-row > .file-info {
+  display: block !important;
+  flex: 1 1 0 !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+.file-row.premium-file-row > .file-info strong {
+  display: -webkit-box !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  color: #172b55 !important;
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+}
+
+.file-row.premium-file-row > .file-info span {
+  display: -webkit-box !important;
+  max-width: 100% !important;
+  margin-top: 4px !important;
+  overflow: hidden !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  overflow-wrap: anywhere !important;
+  color: #8190a5 !important;
+  font-size: 9px !important;
+  line-height: 1.4 !important;
+}
+
+/* Actions sit on a full-width bottom rail */
+.file-row.premium-file-row > .file-actions {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  flex: 1 0 100% !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  gap: 8px !important;
+  padding: 9px 0 0 !important;
+  margin: 0 !important;
+  border-top: 1px solid #edf1f7 !important;
+}
+
+.file-row.premium-file-row .file-button.premium-action-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 34px !important;
+  padding: 7px 9px !important;
+  border-radius: 9px !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+  text-decoration: none !important;
+}
+
+.file-row.premium-file-row .view-button {
+  border: 1px solid #0800a4 !important;
+  background: linear-gradient(110deg, #0800a4, #087ac7) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 9px rgba(8, 0, 164, .16) !important;
+}
+
+.file-row.premium-file-row .download-button {
+  border: 1px solid #d2e2f5 !important;
+  background: linear-gradient(145deg, #f5faff, #eaf3ff) !important;
+  color: #164b91 !important;
+  box-shadow: inset 0 1px 0 #fff !important;
+}
+
+.file-row.premium-file-row .file-unavailable {
+  grid-column: 1 / -1 !important;
+}
+
+/* Hide repetitive learning tip while a folder is open */
+.notes-library-section:has(#folderDetail:not([hidden])) + .notes-learning-tip {
+  display: none !important;
+}
+
+/* Keep the initial folder grid compact and polished */
+.folder-card.premium-folder-card {
+  min-height: 132px !important;
+  border-radius: 15px !important;
+  box-shadow: 0 5px 14px rgba(20, 55, 105, .055), inset 0 1px 0 #fff !important;
+}
+.folder-card.premium-folder-card:hover {
+  box-shadow: 0 12px 23px rgba(8, 0, 164, .11) !important;
+}
+
+/* Tablet and phone layouts */
+@media (max-width: 850px) {
+  .file-list {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .class-notes-content {
+    padding: 14px 15px !important;
+    gap: 12px !important;
+  }
+
+  .class-notes-content .progress-intro {
+    min-height: 0 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center !important;
+  }
+
+  .class-notes-content .back-button {
+    grid-column: 1 / -1 !important;
+    justify-self: start !important;
+  }
+
+  .notes-library-body {
+    padding: 11px !important;
+  }
+
+  .file-row.premium-file-row {
+    padding: 10px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .file-list {
+    grid-template-columns: 1fr !important;
+  }
+
+  .file-row.premium-file-row > .pdf-image-wrap {
+    flex-basis: 48px !important;
+    width: 48px !important;
+    height: 50px !important;
+  }
+
+  .file-row.premium-file-row > .pdf-image-wrap .pdf-image {
+    width: 43px !important;
+    height: 43px !important;
+  }
+}
+
+
+
+/* =========================================================
+   JAZRO CLASS NOTES — ROYAL BLUE HERO + PREMIUM LEVEL TILES
+   Uses ../assets/images/robottadi.png as requested.
+========================================================= */
+
+/* Wide royal-blue hero banner */
+.class-notes-content .progress-intro {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 260px) auto !important;
+  align-items: center !important;
+  gap: 22px !important;
+  min-height: 158px !important;
+  padding: 18px 24px 18px 27px !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  border: 1px solid rgba(95, 156, 255, .38) !important;
+  border-radius: 23px !important;
+  background:
+    radial-gradient(ellipse at 72% 10%, rgba(73, 189, 255, .35), transparent 31%),
+    radial-gradient(ellipse at 98% 100%, rgba(22, 151, 255, .28), transparent 36%),
+    linear-gradient(112deg, #080078 0%, #1016a8 48%, #087bc5 100%) !important;
+  box-shadow:
+    0 15px 30px rgba(8, 0, 120, .18),
+    0 3px 8px rgba(8, 0, 120, .08),
+    inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+
+.class-notes-content .progress-intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 250px;
+  height: 250px;
+  right: 190px;
+  top: -170px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px rgba(255,255,255,.035), 0 0 0 48px rgba(255,255,255,.025);
+}
+
+.class-notes-content .intro-text {
+  min-width: 0 !important;
+}
+
+.class-notes-content .page-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin-bottom: 8px !important;
+  padding: 5px 11px !important;
+  border: 1px solid rgba(199,251,0,.35) !important;
+  border-radius: 30px !important;
+  background: rgba(199,251,0,.13) !important;
+  color: #d5ff43 !important;
+  font-size: 9px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.15px !important;
+}
+
+.class-notes-content .progress-intro h2 {
+  color: #fff !important;
+  font-size: clamp(25px, 2.25vw, 34px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.55px !important;
+  text-shadow: 0 2px 8px rgba(0,0,0,.13) !important;
+}
+
+.class-notes-content .progress-intro p {
+  max-width: 560px !important;
+  margin-top: 7px !important;
+  color: rgba(239,247,255,.86) !important;
+  font-size: 11px !important;
+  line-height: 1.55 !important;
+}
+
+/* Robot centered in the middle of the banner */
+.notes-intro-art {
+  width: 100% !important;
+  height: 126px !important;
+  min-width: 0 !important;
+  flex: initial !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  overflow: visible !important;
+}
+
+.notes-intro-art img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 255px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 35, .22)) !important;
+}
+
+/* Back button anchored at the far right */
+.class-notes-content .back-button {
+  justify-self: end !important;
+  min-height: 43px !important;
+  padding: 11px 15px !important;
+  border: 1px solid rgba(255,255,255,.55) !important;
+  border-radius: 12px !important;
+  background: linear-gradient(145deg, #ffffff, #eaf4ff) !important;
+  color: #102d80 !important;
+  box-shadow:
+    0 7px 15px rgba(0,0,55,.18),
+    inset 0 1px 0 #fff !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  white-space: nowrap !important;
+}
+.class-notes-content .back-button:hover {
+  transform: translateY(-2px) !important;
+  background: #fff !important;
+  box-shadow: 0 10px 20px rgba(0,0,55,.22) !important;
+}
+
+/* More compact, horizontal folder tiles */
+.folder-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 13px !important;
+}
+
+.folder-card.premium-folder-card {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 72px minmax(0, 1fr) !important;
+  grid-template-rows: auto auto auto !important;
+  align-items: center !important;
+  column-gap: 13px !important;
+  row-gap: 3px !important;
+  min-width: 0 !important;
+  min-height: 104px !important;
+  padding: 13px 39px 13px 14px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(137, 185, 255, .55) !important;
+  border-radius: 16px !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(99, 190, 255, .24), transparent 42%),
+    linear-gradient(118deg, #10118f 0%, #153fc0 54%, #168ed0 100%) !important;
+  box-shadow:
+    0 8px 16px rgba(10, 35, 130, .16),
+    0 2px 4px rgba(10, 35, 130, .08),
+    inset 0 1px 0 rgba(255,255,255,.28),
+    inset 0 -3px 0 rgba(0, 20, 100, .13) !important;
+  text-align: left !important;
+  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease !important;
+}
+
+/* Override the old decorative gradient strip */
+.folder-card.premium-folder-card::after {
+  left: 12px !important;
+  right: 12px !important;
+  bottom: 0 !important;
+  height: 3px !important;
+  border-radius: 4px 4px 0 0 !important;
+  opacity: .95 !important;
+  background: linear-gradient(90deg, #c7fb00, #6de0ff, #ffffff) !important;
+}
+
+.folder-card.premium-folder-card::before {
+  width: 125px !important;
+  height: 125px !important;
+  top: -78px !important;
+  right: -58px !important;
+  opacity: .7 !important;
+  background: rgba(113, 213, 255, .24) !important;
+}
+
+.folder-card.premium-folder-card:hover {
+  transform: translateY(-4px) !important;
+  border-color: rgba(198, 232, 255, .9) !important;
+  filter: saturate(1.08) !important;
+  box-shadow:
+    0 14px 24px rgba(10, 35, 130, .22),
+    0 4px 8px rgba(10, 35, 130, .12),
+    inset 0 1px 0 rgba(255,255,255,.35) !important;
+}
+
+.folder-card-top.premium-folder-top {
+  position: static !important;
+  grid-column: 1 !important;
+  grid-row: 1 / 4 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 72px !important;
+  margin: 0 !important;
+}
+
+.folder-image-wrap {
+  display: grid !important;
+  place-items: center !important;
+  width: 66px !important;
+  height: 66px !important;
+  border: 1px solid rgba(255,255,255,.7) !important;
+  border-radius: 15px !important;
+  background: linear-gradient(145deg, #ffffff, #dceeff) !important;
+  box-shadow:
+    0 7px 13px rgba(0, 15, 75, .20),
+    inset 0 2px 4px rgba(255,255,255,.95) !important;
+}
+
+.folder-image {
+  width: 58px !important;
+  height: 54px !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 4px 4px rgba(0, 24, 90, .16)) !important;
+}
+
+.folder-card .folder-open-arrow {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 24px !important;
+  height: 24px !important;
+  border: 1px solid rgba(255,255,255,.25) !important;
+  border-radius: 8px !important;
+  background: rgba(255,255,255,.14) !important;
+  color: #fff !important;
+  font-size: 14px !important;
+}
+
+.folder-card.premium-folder-card h3 {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  align-self: end !important;
+  margin: 0 !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  line-height: 1.25 !important;
+  letter-spacing: .25px !important;
+}
+
+.folder-card.premium-folder-card p {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  align-self: center !important;
+  margin: 1px 0 2px !important;
+  color: rgba(235, 246, 255, .82) !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+
+.folder-card .folder-file-status,
+.folder-card .folder-file-status.has-files {
+  grid-column: 2 !important;
+  grid-row: 3 !important;
+  justify-self: start !important;
+  align-self: start !important;
+  margin: 2px 0 0 !important;
+  padding: 4px 8px !important;
+  border: 1px solid rgba(255,255,255,.24) !important;
+  border-radius: 20px !important;
+  background: rgba(255,255,255,.14) !important;
+  color: #efffbd !important;
+  font-size: 8px !important;
+  font-weight: 900 !important;
+  line-height: 1.25 !important;
+}
+
+/* Tablet */
+@media (max-width: 950px) {
+  .class-notes-content .progress-intro {
+    grid-template-columns: minmax(0, 1fr) 180px auto !important;
+    gap: 12px !important;
+    padding: 16px 18px !important;
+  }
+  .notes-intro-art { height: 108px !important; }
+  .folder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+/* Mobile: keep the hero readable and stack its visual elements */
+@media (max-width: 700px) {
+  .class-notes-content .progress-intro {
+    grid-template-columns: minmax(0, 1fr) 112px !important;
+    gap: 8px 10px !important;
+    min-height: 0 !important;
+    padding: 15px !important;
+  }
+  .class-notes-content .progress-intro .intro-text {
+    grid-column: 1 / -1 !important;
+  }
+  .notes-intro-art {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    justify-content: flex-start !important;
+    height: 90px !important;
+  }
+  .notes-intro-art img { max-width: 170px !important; }
+  .class-notes-content .back-button {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    justify-self: end !important;
+    align-self: center !important;
+    padding: 9px 10px !important;
+    font-size: 9px !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+  .folder-grid { grid-template-columns: 1fr !important; }
+  .folder-card.premium-folder-card { min-height: 98px !important; }
+}
+
+
+
+/* =========================================================
+   PDF NOTES — PREMIUM PASTEL BLUE 4-UP TILE GRID
+   Cards are compact square-ish tiles with actions inside.
+========================================================= */
+
+.notes-library-body:has(#folderDetail:not([hidden])) {
+  padding: 15px 17px 18px !important;
+}
+
+.file-list {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 14px !important;
+}
+
+/* Soft pastel blue glass-like card */
+.file-row.premium-file-row {
+  position: relative !important;
+  isolation: isolate !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  min-width: 0 !important;
+  min-height: 194px !important;
+  padding: 15px !important;
+  gap: 10px !important;
+  overflow: hidden !important;
+  border: 1px solid #cbdcf3 !important;
+  border-radius: 17px !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(116, 185, 255, .30), transparent 43%),
+    linear-gradient(145deg, #ffffff 0%, #f0f6ff 54%, #dceaff 100%) !important;
+  box-shadow:
+    0 10px 20px rgba(31, 76, 145, .11),
+    0 3px 6px rgba(31, 76, 145, .055),
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 -2px 0 rgba(139, 176, 226, .16) !important;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease !important;
+}
+
+.file-row.premium-file-row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -52px;
+  right: -42px;
+  width: 135px;
+  height: 135px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.48);
+  box-shadow: 0 0 0 18px rgba(255,255,255,.13);
+  pointer-events: none;
+}
+
+.file-row.premium-file-row::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(90deg, #8dbdff, #3e79dc, #a8d7ff);
+  opacity: .95;
+  pointer-events: none;
+}
+
+.file-row.premium-file-row:hover {
+  transform: translateY(-4px) !important;
+  border-color: #9dbce9 !important;
+  box-shadow:
+    0 16px 27px rgba(31, 76, 145, .16),
+    0 5px 10px rgba(31, 76, 145, .07),
+    inset 0 1px 0 rgba(255,255,255,1) !important;
+}
+
+/* PDF icon sits neatly in a small raised tile */
+.file-row.premium-file-row > .pdf-image-wrap {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 55px !important;
+  width: 55px !important;
+  height: 55px !important;
+  padding: 3px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255,255,255,.95) !important;
+  border-radius: 13px !important;
+  background: linear-gradient(145deg, #ffffff, #e8f1ff) !important;
+  box-shadow:
+    0 5px 11px rgba(39, 77, 137, .12),
+    inset 0 1px 0 #fff !important;
+}
+
+.file-row.premium-file-row > .pdf-image-wrap .pdf-image {
+  display: block !important;
+  width: 48px !important;
+  height: 48px !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+}
+
+/* Text area stays clear of the icon and never overlaps */
+.file-row.premium-file-row > .file-info {
+  display: block !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+.file-row.premium-file-row > .file-info strong {
+  display: -webkit-box !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  overflow-wrap: anywhere !important;
+  color: #142d63 !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  line-height: 1.4 !important;
+}
+
+.file-row.premium-file-row > .file-info span {
+  display: -webkit-box !important;
+  max-width: 100% !important;
+  margin-top: 4px !important;
+  overflow: hidden !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  overflow-wrap: anywhere !important;
+  color: #7185a6 !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+
+/* Buttons stay inside the tile, aligned as a compact pair */
+.file-row.premium-file-row > .file-actions {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  gap: 7px !important;
+  margin-top: auto !important;
+  padding: 10px 0 0 !important;
+  border-top: 1px solid rgba(126, 157, 202, .20) !important;
+}
+
+.file-row.premium-file-row .file-button.premium-action-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 34px !important;
+  padding: 7px 5px !important;
+  border-radius: 9px !important;
+  font-size: 9px !important;
+  font-weight: 900 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+  text-decoration: none !important;
+}
+
+.file-row.premium-file-row .view-button {
+  border: 1px solid #1b4fa8 !important;
+  background: linear-gradient(115deg, #1743a2, #3988d9) !important;
+  color: #fff !important;
+  box-shadow:
+    0 4px 8px rgba(25, 70, 151, .19),
+    inset 0 1px 0 rgba(255,255,255,.25) !important;
+}
+
+.file-row.premium-file-row .view-button:hover {
+  background: linear-gradient(115deg, #10388f, #2678ca) !important;
+}
+
+.file-row.premium-file-row .download-button {
+  border: 1px solid #c8d9ef !important;
+  background: linear-gradient(145deg, #ffffff, #e7f1ff) !important;
+  color: #244f8d !important;
+  box-shadow:
+    0 3px 7px rgba(43, 82, 139, .07),
+    inset 0 1px 0 #fff !important;
+}
+
+.file-row.premium-file-row .download-button:hover {
+  background: linear-gradient(145deg, #fff, #dceaff) !important;
+  border-color: #a9c4e8 !important;
+}
+
+.file-row.premium-file-row .file-unavailable {
+  display: block !important;
+  width: 100% !important;
+  padding: 7px 0 0 !important;
+  font-size: 10px !important;
+}
+
+/* Four across on wide screens, three across on regular laptops */
+@media (max-width: 1350px) {
+  .file-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 950px) {
+  .file-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .file-list {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .file-row.premium-file-row {
+    min-height: 174px !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+  <div class="app-layout">
+
+    <!-- ==================================
+         LEFT SIDEBAR
+         SAME STRUCTURE AS CHILD DASHBOARD
+         ================================== -->
+
+    <script>
+/* Load the exact shared Student sidebar before the page's own DOMContentLoaded scripts run. */
+(function () {
+  var request = new XMLHttpRequest();
+  request.open("GET", "sidebar.php?type=student", false);
+  request.setRequestHeader("X-Requested-With", "XMLHttpRequest");
+  request.send(null);
+
+  if (request.status >= 200 && request.status < 300) {
+    document.write(request.responseText);
+  } else {
+    console.error("Unable to load shared student sidebar:", request.status);
+    document.write('<aside class="sidebar" id="sidebar"><p style="color:#fff;padding:20px">Sidebar could not be loaded. Check sidebar.php.</p></aside>');
+  }
+})();
+</script>
+
+
+    <!-- ==================================
+         MAIN AREA
+         ================================== -->
+
+    <div class="app-main">
+
+      <!-- HEADER -->
+      <header class="top-header">
+
+        <div class="header-left">
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="menuToggle"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          >
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round">
+              <path d="M4 6h16"></path>
+              <path d="M4 12h16"></path>
+              <path d="M4 18h16"></path>
+            </svg>
+          </button>
+
+          <div class="header-page-title">
+            <h1>Class Notes</h1>
+            <span>Learning Materials Library</span>
+          </div>
+
+        </div>
+
+        <div class="header-right">
+
+          <!-- NOTIFICATIONS -->
+          <div class="notification-wrapper">
+
+            <button
+              type="button"
+              class="notification-btn"
+              id="notificationBtn"
+              aria-label="Notifications"
+              aria-expanded="false"
+              aria-controls="notificationPanel"
+            >
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.9"
+                   stroke-linecap="round"
+                   stroke-linejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                <path d="M10 21h4"></path>
+              </svg>
+            </button>
+
+            <div
+              class="notification-panel"
+              id="notificationPanel"
+              hidden
+            >
+              <div class="notification-heading">
+                <strong>Notifications</strong>
+              </div>
+
+              <div class="notification-empty">
+                <span>🔔</span>
+                <p>No notifications yet.</p>
+                <small>Your updates will appear here.</small>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- PARENT PROFILE -->
+          <div class="header-profile">
+
+            <div class="profile-avatar">
+              P
+            </div>
+
+            <div class="profile-info">
+              <span>Parent Account</span>
+              <strong>Parent</strong>
+            </div>
+
+          </div>
+
+        </div>
+
+      </header>
+
+
+      <!-- ==================================
+           CLASS NOTES CONTENT
+           ================================== -->
+
+      <main class="progress-content class-notes-content">
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="progress-intro">
+
+          <div class="intro-text">
+
+            <div class="page-badge">
+              ✦ STUDENT LEARNING RESOURCES
+            </div>
+
+            <h2>Class Notes Library</h2>
+
+            <p>
+              Browse class notes and learning materials
+              for your child's online learning journey.
+            </p>
+
+          </div>
+
+          <div class="notes-intro-art" aria-hidden="true">
+            <img src="../assets/images/robottadi.png" alt="">
+          </div>
+
+          <a href="child-dashboard.html" class="back-button">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+              <path d="M19 12H5"></path>
+              <path d="m11 18-6-6 6-6"></path>
+            </svg>
+
+            Back to Student Progress
+
+          </a>
+
+        </section>
+
+
+        <!-- ==================================
+             STUDENT PROFILE CARD
+             SAME VISUAL STYLE AS ORIGINAL
+             ================================== -->
+
+        <section class="student-profile-card notes-student-card" id="studentProfileCard">
+          <div class="student-photo-frame">
+            <img id="studentPhoto" src="../assets/images/pfp-boy.png" alt="Student profile" class="student-photo">
+          </div>
+
+          <div class="student-info">
+            <span class="student-eyebrow">CLASS NOTES FOR</span>
+            <div class="student-name-line">
+              <h3 id="studentName">Loading student...</h3>
+              <span class="class-badge" id="studentClassBadge">Loading</span>
+            </div>
+            <p class="student-age">
+              <span>Age:</span>
+              <strong id="studentAge">-</strong>
+            </p>
+            <div class="student-detail">
+              <div class="student-detail-icon"><img src="../assets/icons/class-icon.png" alt=""></div>
+              <div class="student-detail-text"><span>Class</span><strong id="studentClass">Loading class...</strong></div>
+            </div>
+            <div class="student-detail">
+              <div class="student-detail-icon"><img src="../assets/icons/location-icon.png" alt=""></div>
+              <div class="student-detail-text"><span>Learning Mode</span><strong id="studentLocation">-</strong></div>
+            </div>
+          </div>
+
+          <div class="student-decoration notes-robot-decoration" aria-hidden="true">
+            <img src="../assets/images/robottadi.png"
+                 alt=""
+                 class="notes-books-art">
+            <p>Keep Learning!</p>
+          </div>
+        </section>
+
+        <!-- ==================================
+             CLASS NOTES LIBRARY
+             ================================== -->
+
+        <section class="learning-section notes-library-section">
+          <div class="learning-heading">
+            <div>
+              <h2>Learning Materials</h2>
+              <p id="libraryDescription">Loading learning materials for your child...</p>
+            </div>
+            <span class="module-count" id="moduleCount">Loading...</span>
+          </div>
+
+          <div class="notes-library-card">
+            <div class="notes-library-toolbar">
+              <div class="notes-toolbar-left">
+                <span class="notes-toolbar-icon">▰</span>
+                <strong id="toolbarTitle">Class Notes Folders</strong>
+              </div>
+              <span class="notes-library-label"><span></span> Learning Library</span>
+            </div>
+
+            <div class="notes-library-body">
+              <div class="notes-loading" id="loadingState">Loading class notes from database...</div>
+              <div class="notes-error" id="errorState" hidden></div>
+              <div class="folder-grid" id="folderGrid" hidden></div>
+
+              <div class="folder-detail" id="folderDetail" hidden>
+                <button type="button" class="notes-back-folders" id="backButton"><span>←</span> Back to folders</button>
+                <div class="opened-folder-heading">
+                  <div class="opened-folder-symbol">📂</div>
+                  <div><h3 id="openedFolderTitle">Learning Materials</h3><p id="openedFolderSubtitle">Available class notes</p></div>
+                </div>
+                <div class="file-list" id="fileList"></div>
+              </div>
+
+              <div class="empty-state" id="emptyState" hidden>
+                <div class="empty-folder-icon"><img src="../assets/images/class-notes/empty-folder.png" alt=""></div>
+                <h3 id="emptyTitle">No notes available yet</h3>
+                <p id="emptyMessage">Learning materials will appear here when uploaded by the academy.</p>
+                <button type="button" class="notes-back-folders" id="emptyBackButton" hidden>← Back to folders</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="notes-learning-tip">
+            <div class="notes-tip-icon">✦</div>
+            <div><strong>Learning Tip</strong><p>Open a folder and select <b>View PDF</b> to read your child's class notes.</p></div>
+            <span class="notes-tip-decoration">✧</span>
+          </div>
+        </section>
+
+      </main>
+
+
+      <!-- FOOTER -->
+      <footer class="app-footer">
+
+        <p>
+          © <span id="currentYear"></span>
+          JAZRO Robotic Academy.
+        </p>
+
+        <span>
+          Learning &amp; Student Progress Portal
+        </span>
+
+      </footer>
+
+    </div>
+
+  </div>
+
+
+  <!-- MOBILE SIDEBAR BACKDROP -->
+  <button
+    type="button"
+    class="sidebar-backdrop"
+    id="sidebarBackdrop"
+    aria-label="Close navigation"
+    hidden
+  ></button>
+
+
+  <!-- EMBEDDED CLASS NOTES JAVASCRIPT: original logic preserved -->
+  <script>
+/* =========================================================
+   JAZRO PARENT PORTAL - CLASS NOTES
+   Premium visual version
+   Online: JTC only | Physical: all curriculum except JTC
+========================================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+  const studentId = sessionStorage.getItem("jazroSelectedStudentId");
+
+  const folderGrid = document.getElementById("folderGrid");
+  const folderDetail = document.getElementById("folderDetail");
+  const emptyState = document.getElementById("emptyState");
+  const loadingState = document.getElementById("loadingState");
+  const errorState = document.getElementById("errorState");
+  const fileList = document.getElementById("fileList");
+  const backButton = document.getElementById("backButton");
+  const emptyBackButton = document.getElementById("emptyBackButton");
+
+  const folders = [];
+  let isOnlineStudent = false;
+
+  const currentYear = document.getElementById("currentYear");
+  const sidebarYear = document.getElementById("sidebarYear");
+  const year = new Date().getFullYear();
+
+  if (currentYear) currentYear.textContent = year;
+  if (sidebarYear) sidebarYear.textContent = year;
+
+  const recordingSidebar = document.getElementById("recordingSidebar");
+  if (recordingSidebar) {
+    recordingSidebar.addEventListener("click", function () {
+      if (!recordingSidebar.hidden) {
+        window.location.href = "online-recordings.html";
+      }
+    });
+  }
+
+  function showOnly(view) {
+    if (folderGrid) folderGrid.hidden = view !== "folders";
+    if (folderDetail) folderDetail.hidden = view !== "detail";
+    if (emptyState) emptyState.hidden = view !== "empty";
+    if (loadingState) loadingState.hidden = view !== "loading";
+    if (errorState) errorState.hidden = view !== "error";
+  }
+
+  function showError(message) {
+    if (errorState) errorState.textContent = message;
+    showOnly("error");
+  }
+
+  function makeElement(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+
+  function updateStudentProfile(student, classType) {
+    const name = student.student_name || "Student";
+    const gender = String(student.gender || "").toLowerCase();
+    const isFemale = gender === "female" || gender === "girl";
+
+    const photo = document.getElementById("studentPhoto");
+    if (photo) {
+      photo.src = isFemale
+        ? "../assets/images/pfp-girl.png"
+        : "../assets/images/pfp-boy.png";
+      photo.alt = name;
+    }
+
+    const nameElement = document.getElementById("studentName");
+    const ageElement = document.getElementById("studentAge");
+    const classElement = document.getElementById("studentClass");
+    const locationElement = document.getElementById("studentLocation");
+    const badge = document.getElementById("studentClassBadge");
+
+    if (nameElement) nameElement.textContent = name;
+    if (ageElement) ageElement.textContent = student.age ? `${student.age} Years Old` : "Not available";
+    if (classElement) classElement.textContent = student.class_name || "Class not assigned";
+    if (locationElement) {
+      locationElement.textContent = classType === "online"
+        ? "Online / Virtual Class"
+        : (student.class_category || "Physical Class");
+    }
+
+    if (badge) {
+      badge.textContent = classType === "online" ? "Online Class" : "Physical Class";
+      badge.className = `class-badge ${classType === "online" ? "online" : "physical"}`;
+    }
+
+    document.title = `${name} - Class Notes | JAZRO Parent Portal`;
+  }
+
+  function getLevelNumber(value) {
+    const match = String(value || "").match(/\d+/);
+    return match ? Number(match[0]) : 9999;
+  }
+
+  function buildFolders(materials) {
+    const grouped = new Map();
+
+    if (isOnlineStudent) {
+      // Always show JTC Level 1-5, even if a folder has no uploaded PDF yet.
+      for (let level = 1; level <= 5; level++) {
+        grouped.set(`JTC-${level}`, {
+          key: `JTC-${level}`,
+          title: `JTC LEVEL ${level}`,
+          subtitle: `JTC Level ${level} class learning materials`,
+          files: []
+        });
+      }
+
+      materials.forEach(function (material) {
+        const curriculum = String(material.curriculum_module || "").trim().toUpperCase();
+        if (curriculum !== "JTC") return;
+
+        const level = getLevelNumber(material.stage_level);
+        if (level < 1 || level > 5) return;
+
+        grouped.get(`JTC-${level}`).files.push(material);
+      });
+    } else {
+      // Physical: group using curriculum_module + stage_level, excluding JTC.
+      materials.forEach(function (material) {
+        const curriculum = String(material.curriculum_module || "").trim();
+        if (!curriculum || curriculum.toUpperCase() === "JTC") return;
+
+        const stageLevel = String(material.stage_level || "Level not specified").trim();
+        const key = `${curriculum.toUpperCase()}::${stageLevel.toUpperCase()}`;
+
+        if (!grouped.has(key)) {
+          grouped.set(key, {
+            key,
+            title: `${curriculum} - ${stageLevel.toUpperCase()}`,
+            subtitle: material.stage_name
+              ? `${material.stage_name} • Physical class learning materials`
+              : "Physical class learning materials",
+            files: []
+          });
+        }
+
+        grouped.get(key).files.push(material);
+      });
+    }
+
+    const result = Array.from(grouped.values());
+
+    result.sort(function (a, b) {
+      if (isOnlineStudent) return getLevelNumber(a.title) - getLevelNumber(b.title);
+      return a.title.localeCompare(b.title, undefined, {
+        numeric: true,
+        sensitivity: "base"
+      });
+    });
+
+    result.forEach(function (folder) {
+      folder.files.sort(function (a, b) {
+        return String(a.material_title || "").localeCompare(
+          String(b.material_title || ""),
+          undefined,
+          { numeric: true, sensitivity: "base" }
+        );
+      });
+    });
+
+    return result;
+  }
+
+  function makeImage(src, className, alt) {
+    const image = document.createElement("img");
+    image.src = src;
+    image.className = className;
+    image.alt = alt || "";
+    image.loading = "lazy";
+    image.onerror = function () {
+      image.style.display = "none";
+    };
+    return image;
+  }
+
+  function renderFolders() {
+    if (!folderGrid) return;
+    folderGrid.innerHTML = "";
+
+    if (folders.length === 0) {
+      const emptyTitle = document.getElementById("emptyTitle");
+      const emptyMessage = document.getElementById("emptyMessage");
+      if (emptyTitle) emptyTitle.textContent = "No learning materials available yet";
+      if (emptyMessage) {
+        emptyMessage.textContent = "The academy has not uploaded learning materials for this curriculum module yet.";
+      }
+      if (emptyBackButton) emptyBackButton.hidden = true;
+      showOnly("empty");
+      return;
+    }
+
+    folders.forEach(function (folder, index) {
+      const card = makeElement("button", `folder-card premium-folder-card folder-tone-${(index % 5) + 1}`);
+      card.type = "button";
+      card.dataset.folderKey = folder.key;
+
+      const top = makeElement("div", "folder-card-top premium-folder-top");
+      const imageWrap = makeElement("span", "folder-image-wrap");
+      imageWrap.appendChild(makeImage("../assets/images/class-notes/folder-3d.png", "folder-image", "Folder"));
+      top.appendChild(imageWrap);
+      top.appendChild(makeElement("span", "folder-open-arrow", "↗"));
+
+      const title = makeElement("h3", "", folder.title);
+      const subtitle = makeElement("p", "", folder.subtitle);
+      const status = makeElement(
+        "span",
+        `folder-file-status${folder.files.length ? " has-files" : ""}`,
+        `${folder.files.length} ${folder.files.length === 1 ? "PDF file" : "PDF files"}`
+      );
+
+      card.append(top, title, subtitle, status);
+      card.addEventListener("click", function () {
+        openFolder(folder.key);
+      });
+
+      folderGrid.appendChild(card);
+    });
+
+    showOnly("folders");
+  }
+
+  function makeFileUrl(fileUrl) {
+    if (
+      !fileUrl ||
+      !fileUrl.startsWith("uploads/learning_materials/") ||
+      fileUrl.includes("..")
+    ) {
+      return null;
+    }
+
+    return "../" + fileUrl.split("/").map(encodeURIComponent).join("/");
+  }
+
+  function openFolder(folderKey) {
+    const folder = folders.find(item => item.key === folderKey);
+    if (!folder) return;
+
+    const openedTitle = document.getElementById("openedFolderTitle");
+    const openedSubtitle = document.getElementById("openedFolderSubtitle");
+
+    if (openedTitle) openedTitle.textContent = folder.title;
+    if (openedSubtitle) {
+      openedSubtitle.textContent = `${folder.files.length} ${folder.files.length === 1 ? "file" : "files"} available`;
+    }
+
+    if (fileList) fileList.innerHTML = "";
+
+    if (folder.files.length === 0) {
+      const emptyTitle = document.getElementById("emptyTitle");
+      const emptyMessage = document.getElementById("emptyMessage");
+
+      if (emptyTitle) emptyTitle.textContent = "No notes available yet";
+      if (emptyMessage) emptyMessage.textContent = "Learning materials for this folder will be added soon.";
+      if (emptyBackButton) emptyBackButton.hidden = false;
+
+      showOnly("empty");
+      return;
+    }
+
+    folder.files.forEach(function (file) {
+      const row = makeElement("article", "file-row premium-file-row");
+
+      const iconWrap = makeElement("div", "pdf-image-wrap");
+      iconWrap.appendChild(makeImage("../assets/images/class-notes/pdf-3d.png", "pdf-image", "PDF document"));
+      row.appendChild(iconWrap);
+
+      const info = makeElement("div", "file-info");
+      info.appendChild(makeElement(
+        "strong",
+        "",
+        file.material_title || "Learning Material.pdf"
+      ));
+
+      const description = file.description ||
+        [file.curriculum_module, file.stage_level, file.stage_name]
+          .filter(Boolean)
+          .join(" • ") ||
+        "PDF Document • Class Notes";
+
+      info.appendChild(makeElement("span", "", description));
+      row.appendChild(info);
+
+      const actions = makeElement("div", "file-actions");
+      const url = makeFileUrl(file.file_url);
+
+      if (url) {
+        const view = makeElement("a", "file-button premium-action-button view-button", "View PDF");
+        view.href = url;
+        view.target = "_blank";
+        view.rel = "noopener noreferrer";
+
+        const download = makeElement("a", "file-button premium-action-button download-button", "Download");
+        download.href = url;
+        download.download = file.material_title || "learning-material.pdf";
+
+        actions.append(view, download);
+      } else {
+        actions.appendChild(makeElement("span", "file-unavailable", "File unavailable"));
+      }
+
+      row.appendChild(actions);
+      fileList.appendChild(row);
+    });
+
+    showOnly("detail");
+  }
+
+  async function loadClassNotes() {
+    if (!studentId) {
+      showError("No student selected. Please return to My Children and select a child first.");
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        `get-class-notes.php?student_id=${encodeURIComponent(studentId)}`,
+        {
+          method: "GET",
+          credentials: "same-origin",
+          headers: { "Accept": "application/json" }
+        }
+      );
+
+      if (response.status === 401) {
+        window.location.replace("../index.html");
+        return;
+      }
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Unable to load class notes.");
+      }
+
+      if (!data.class_type) {
+        throw new Error(data.message || "This student does not have an active class assigned yet.");
+      }
+
+      updateStudentProfile(data.student, data.class_type);
+      isOnlineStudent = data.class_type === "online";
+
+      if (recordingSidebar) recordingSidebar.hidden = !isOnlineStudent;
+
+      const description = document.getElementById("libraryDescription");
+      const count = document.getElementById("moduleCount");
+      const toolbarTitle = document.getElementById("toolbarTitle");
+
+      if (isOnlineStudent) {
+        if (description) description.textContent = "Select a JTC level to view its available notes.";
+        if (count) count.textContent = "5 JTC Levels";
+        if (toolbarTitle) toolbarTitle.textContent = "JTC Class Notes Folders";
+      } else {
+        if (description) {
+          description.textContent = "Browse learning materials grouped by curriculum module and level for your child's physical class.";
+        }
+        if (count) count.textContent = "Curriculum Modules";
+        if (toolbarTitle) toolbarTitle.textContent = "Physical Class Notes Folders";
+      }
+
+      folders.splice(0, folders.length, ...buildFolders(data.materials || []));
+      renderFolders();
+    } catch (error) {
+      console.error("Class Notes Error:", error);
+      showError(error.message || "Unable to load class notes. Please refresh the page.");
+    }
+  }
+
+  if (backButton) backButton.addEventListener("click", renderFolders);
+  if (emptyBackButton) emptyBackButton.addEventListener("click", renderFolders);
+
+  // Notification panel
+  const notificationBtn = document.getElementById("notificationBtn");
+  const notificationPanel = document.getElementById("notificationPanel");
+
+  if (notificationBtn && notificationPanel) {
+    notificationBtn.addEventListener("click", function (event) {
+      event.stopPropagation();
+      notificationPanel.hidden = !notificationPanel.hidden;
+      notificationBtn.setAttribute("aria-expanded", String(!notificationPanel.hidden));
+    });
+
+    document.addEventListener("click", function (event) {
+      if (
+        !notificationPanel.hidden &&
+        !notificationPanel.contains(event.target) &&
+        !notificationBtn.contains(event.target)
+      ) {
+        notificationPanel.hidden = true;
+        notificationBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  // Mobile sidebar
+  const sidebar = document.getElementById("sidebar");
+  const menuToggle = document.getElementById("menuToggle");
+  const backdrop = document.getElementById("sidebarBackdrop");
+
+  if (sidebar && menuToggle && backdrop) {
+    menuToggle.addEventListener("click", function () {
+      const open = !sidebar.classList.contains("open");
+      sidebar.classList.toggle("open", open);
+      backdrop.hidden = !open;
+      menuToggle.setAttribute("aria-expanded", String(open));
+    });
+
+    backdrop.addEventListener("click", function () {
+      sidebar.classList.remove("open");
+      backdrop.hidden = true;
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  // Logout
+  const logoutButton = document.getElementById("logoutButton");
+
+  if (logoutButton) {
+    logoutButton.addEventListener("click", async function () {
+      try {
+        await fetch("../logout.php", {
+          method: "POST",
+          credentials: "same-origin"
+        });
+      } catch (error) {
+        console.error("Logout error:", error);
+      }
+
+      sessionStorage.removeItem("jazroSelectedStudentId");
+      sessionStorage.removeItem("jazroSelectedChild");
+      sessionStorage.removeItem("jazroDemoLoggedIn");
+      sessionStorage.removeItem("jazroDemoParent");
+      window.location.replace("../index.html");
+    });
+  }
+
+  loadClassNotes();
+});
+
+  </script>
+
+
+<script id="classNotesSharedSidebarSetup">
+document.addEventListener("DOMContentLoaded", function () {
+  const sidebar = document.getElementById("sidebar");
+  if (!sidebar) return;
+
+  sidebar.querySelectorAll("[data-sidebar-page]").forEach(function (item) {
+    item.classList.toggle("active", item.dataset.sidebarPage === "class-notes");
+    if (item.dataset.sidebarPage === "class-notes") {
+      item.setAttribute("aria-current", "page");
+    } else {
+      item.removeAttribute("aria-current");
+    }
+  });
+
+  const destinations = {
+    notes: "class-notes.html",
+    assessments: "assessments.html",
+    achievements: "achievements.html",
+    recordings: "online-recordings.html"
+  };
+
+  sidebar.querySelectorAll("[data-module]").forEach(function (item) {
+    item.addEventListener("click", function () {
+      const destination = destinations[item.dataset.module];
+      if (destination) window.location.href = destination;
+    });
+  });
+});
+</script>
+
+</body>
+</html> 
+

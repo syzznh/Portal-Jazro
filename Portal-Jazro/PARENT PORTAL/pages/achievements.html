@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Achievements | JAZRO Parent Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/achievements.css">
+  <link rel="stylesheet" href="../css/report-card-parent.css">
+  <script src="../js/achievements.js" defer></script><script>
+document.addEventListener("DOMContentLoaded", function () {
+  var currentPage = "achievements";
+  document.querySelectorAll("[data-sidebar-page]").forEach(function (item) {
+    var active = item.getAttribute("data-sidebar-page") === currentPage;
+    item.classList.toggle("active", active);
+    if (active) item.setAttribute("aria-current", "page");
+    else item.removeAttribute("aria-current");
+  });
+
+  var destinations = {
+    notes: "class-notes.html",
+    assessments: "assessments.html",
+    achievements: "achievements.html",
+    recordings: "online-recordings.html"
+  };
+  document.querySelectorAll("[data-module]").forEach(function (item) {
+    item.addEventListener("click", function () {
+      var target = destinations[item.getAttribute("data-module")];
+      if (target) window.location.href = target;
+    });
+  });
+
+  var year = document.getElementById("sidebarYear");
+  if (year) year.textContent = new Date().getFullYear();
+
+  var logout = document.getElementById("sidebarLogout");
+  if (logout && !logout.dataset.logoutBound) {
+    logout.dataset.logoutBound = "true";
+    logout.addEventListener("click", async function () {
+      try {
+        await fetch("../logout.php", { method: "POST", credentials: "same-origin" });
+      } catch (error) {}
+      try { sessionStorage.clear(); } catch (error) {}
+      window.location.replace("../index.html");
+    });
+  }
+});
+</script>
+</head>
+<body>
+<div class="app-layout">
+  <!-- Existing sidebar is intentionally retained; navigation refinement will be handled separately. -->
+  <script>
+/* Load the canonical JAZRO student sidebar from sidebar.php before page scripts initialise. */
+(function () {
+  var request = new XMLHttpRequest();
+  request.open("GET", "sidebar.php?type=student", false);
+  request.setRequestHeader("X-Requested-With", "XMLHttpRequest");
+  try {
+    request.send(null);
+    if (request.status >= 200 && request.status < 300) {
+      document.write(request.responseText);
+    } else {
+      console.error("Unable to load shared student sidebar:", request.status);
+      document.write('<aside class="sidebar" id="sidebar" aria-label="Student learning navigation"><p style="color:#fff;padding:20px">Sidebar could not be loaded. Check sidebar.php and the local server.</p></aside>');
+    }
+  } catch (error) {
+    console.error("Unable to load shared student sidebar:", error);
+    document.write('<aside class="sidebar" id="sidebar" aria-label="Student learning navigation"><p style="color:#fff;padding:20px">Sidebar could not be loaded. Check sidebar.php and the local server.</p></aside>');
+  }
+})();
+</script>
+
+  <div class="app-main">
+    <header class="top-header">
+      <div class="header-left">
+        <button type="button" class="mobile-menu-btn" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+        <div class="header-page-title">
+          <h1>Achievements</h1>
+          <span>Certificates, Awards & Learning Reports</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="notification-wrapper">
+          <button type="button" class="notification-btn" id="notificationBtn" aria-label="Notifications" aria-expanded="false" aria-controls="notificationPanel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+          </button>
+          <div class="notification-panel" id="notificationPanel" hidden>
+            <div class="notification-heading"><strong>Notifications</strong></div>
+            <div class="notification-empty"><span>🔔</span><p>No notifications yet.</p><small>Your updates will appear here.</small></div>
+          </div>
+        </div>
+        <div class="header-profile"><div class="profile-avatar">P</div><div class="profile-info"><span>Parent Account</span><strong>Parent</strong></div></div>
+      </div>
+    </header>
+
+    <main class="achievements-content">
+      <section class="achievement-hero">
+        <div class="hero-copy">
+          <span class="hero-kicker"><span class="kicker-star">✦</span> YOUR CHILD'S JAZRO JOURNEY</span>
+          <h2>Achievements</h2>
+          <p>Celebrate your child's learning journey. View official certificates, awards and report cards once they are reviewed and published by JAZRO Admin.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+  <img
+    src="../assets/images/robotachif.png"
+    alt=""
+    class="hero-family-art"
+  >
+</div>
+      </section>
+
+      <section class="overview-row">
+        <article class="student-card">
+          <div class="student-avatar"><img id="studentPhoto" src="../assets/images/pfp-boy.png" alt="Student profile"></div>
+          <div class="student-details">
+            <span class="student-eyebrow">ACHIEVEMENTS FOR</span>
+            <h3 id="studentName">Selected Student</h3>
+            <div class="student-meta">
+              <span><b class="meta-symbol">◆</b><span id="studentClass">Class details will appear here</span></span>
+              <span><b class="meta-symbol">▦</b><span id="studentYear">2026</span></span>
+              <span><b class="meta-symbol">▰</b><span id="studentClassType">JAZRO Student</span></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="highlights-card">
+          <div class="highlights-heading">
+            <div class="highlights-medal">★</div>
+            <div><h3>Achievement Highlights</h3><p>A quick summary of your child's published achievements.</p></div>
+          </div>
+          <div class="highlight-stats">
+            <div class="highlight-stat">
+              <span class="stat-icon certificate-stat-icon">▤</span>
+              <div><strong id="certificateCount">—</strong><small>Certificates</small></div>
+            </div>
+            <div class="highlight-stat">
+              <span class="stat-icon award-stat-icon">🏆</span>
+              <div><strong id="awardCount">—</strong><small>Awards</small></div>
+            </div>
+            <div class="highlight-stat">
+              <span class="stat-icon report-stat-icon">▥</span>
+              <div><strong id="reportCount">0</strong><small>Report Cards</small></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="achievement-section-grid" aria-label="Published achievements">
+        <section class="achievement-category-card certificate-category" id="certificatesPanel">
+          <div class="category-heading">
+            <div class="category-icon certificate-icon"><span>✦</span><b>▤</b></div>
+            <div class="category-heading-copy">
+              <span class="category-eyebrow">RECOGNITION & APPRECIATION</span>
+              <h3>Certificates & Awards</h3>
+              <p>Official certificates and awards recognising your child's participation, creativity and achievements in JAZRO programmes.</p>
+            </div>
+          </div>
+          <div class="category-content certificate-content">
+            <div id="certificateStatus" class="empty-state" role="status" aria-live="polite">
+              <div class="empty-illustration certificate-empty-art" aria-hidden="true"><span class="empty-paper">▤</span><span class="empty-medal">★</span></div>
+              <h4>No certificates or awards published yet</h4>
+              <p>Official certificates and awards will appear here once they have been reviewed and published by JAZRO Admin.</p>
+              <span class="empty-footnote"><i></i> This section updates when new records are published.</span>
+            </div>
+            <div id="certificateList" class="published-certificate-list" hidden></div>
+          </div>
+        </section>
+
+        <section class="achievement-category-card report-category" id="reportsPanel">
+          <div class="category-heading">
+            <div class="category-icon report-icon"><b>▤</b><i>✓</i></div>
+            <div class="category-heading-copy">
+              <span class="category-eyebrow">LEARNING PERFORMANCE</span>
+              <h3>Report Cards</h3>
+              <p>Official learning performance reports published by JAZRO Admin, showing your child's progress and results.</p>
+            </div>
+          </div>
+          <div class="category-content report-content">
+            <div id="reportCardStatus" class="empty-state report-empty-state" role="status" aria-live="polite">
+              <div class="empty-illustration report-empty-art" aria-hidden="true"><span>▥</span></div>
+              <h4>Checking report card records...</h4>
+              <p>Your child's published report cards will appear here.</p>
+            </div>
+            <div id="reportCardList" class="report-card-list"></div>
+
+            <section id="publishedReportView" class="published-report-view" hidden aria-live="polite">
+              <div class="published-report-toolbar">
+                <button type="button" class="outline-button" id="backToReportCards">← Back to Report Cards</button>
+                <button type="button" class="primary-button" id="printReport">Print / Save as PDF ↗</button>
+              </div>
+              <article class="jazro-report" id="reportTemplate">
+                <header class="report-banner">
+                  <div class="report-brand-mark"><img src="../assets/images/logojazroA.png" alt="JAZRO logo"></div>
+                  <div class="report-banner-title"><h2>REPORT CARD</h2><p id="reportClassType">—</p></div>
+                  <div class="report-banner-right"><img class="report-mdec-logo" src="../assets/images/mdeclogo.png" alt="MDEC logo"><div class="report-date" id="reportDate">—</div></div>
+                </header>
+                <div class="report-meta-grid">
+                  <div class="report-meta-box"><span>NAME</span><strong id="reportStudentName">—</strong></div>
+                  <div class="report-meta-box"><span>GROUP</span><strong id="reportGroup">—</strong></div>
+                  <div class="report-meta-box report-overall-box"><span>OVERALL SCORE</span><div class="overall-score-content"><strong id="reportGrade">—</strong><b id="reportOverallPercent">—</b></div></div>
+                </div>
+                <div class="report-attendance"><strong>CLASS ATTENDANCE</strong><span id="reportAttendance">—</span></div>
+                <div class="report-table-wrap"><table class="jazro-report-table"><thead><tr><th>NO.</th><th>CLASS TOPICS</th><th>ACHIEVEMENT</th></tr></thead><tbody id="reportTopicRows"></tbody></table></div>
+                <div class="report-average"><span>Average Achievement in Class</span><strong id="reportSkillsScore">★★★★★</strong></div>
+                <div class="report-soft-heading"><span class="report-soft-title">SOFT SKILLS</span></div>
+                <div class="report-table-wrap"><table class="jazro-report-table soft-table"><thead><tr><th>NO.</th><th>ASSESSMENT DESCRIPTIONS</th><th>SCORE</th></tr></thead><tbody id="reportSoftSkillRows"></tbody></table></div>
+                <div class="report-average report-soft-average"><span>Average Achievement in Class</span><strong id="reportSoftSkillsScore">★★★★★</strong></div>
+                <div class="report-bottom-grid">
+                  <div class="report-portal-score"><span>PORTAL ASSESSMENT</span><strong id="reportPortalScore">—</strong></div>
+                  <div class="report-teacher-comment"><span>TEACHERS COMMENT</span><p id="reportTeacherComment">—</p></div>
+                </div>
+                <footer class="report-thanks">THANK YOU FOR YOUR SUPPORT!</footer>
+              </article>
+            </section>
+          </div>
+        </section>
+      </section>
+    </main>
+    <footer class="app-footer"><p>© <span id="currentYear"></span> JAZRO Robotic Academy.</p><span>Learning & Student Progress Portal</span></footer>
+  </div>
+</div>
+
+<button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Close navigation" hidden></button>
+</body>
+</html>

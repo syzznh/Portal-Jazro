@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Assessment Details | JAZRO Parent Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/global.css"><style>
+
+/* =========================================
+   JAZRO PARENT PORTAL
+   STUDENT PROGRESS PAGE
+   ========================================= */
+
+/* PAGE CONTENT */
+
+.progress-content {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+
+  padding: 20px clamp(18px, 3vw, 40px);
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 19px;
+  min-width: 0;
+}
+
+/* =========================================
+   PAGE INTRODUCTION
+   ========================================= */
+
+.progress-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.intro-text {
+  min-width: 0;
+}
+
+.page-badge {
+  display: inline-block;
+
+  padding: 6px 13px;
+  margin-bottom: 8px;
+
+  background: #eaf6ff;
+  border: 1px solid #cfebff;
+  border-radius: 30px;
+
+  color: #087dbd;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.progress-intro h2 {
+  color: var(--royal-blue);
+  font-size: clamp(24px, 2.7vw, 35px);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.progress-intro p {
+  margin-top: 6px;
+
+  color: var(--muted-text);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* BACK BUTTON */
+
+.back-button {
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 11px 14px;
+
+  border: 1px solid #d1e5fc;
+  border-radius: 11px;
+
+  background: #eef7ff;
+  color: var(--royal-blue);
+
+  font-size: 11px;
+  font-weight: 900;
+
+  transition: 0.2s ease;
+}
+
+.back-button svg {
+  width: 17px;
+  height: 17px;
+}
+
+.back-button:hover {
+  background: #dcefff;
+  transform: translateX(-2px);
+}
+
+/* =========================================
+   ROYAL BLUE STUDENT PROFILE
+   ========================================= */
+
+.student-profile-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: grid;
+  grid-template-columns: 155px minmax(0, 1fr) 115px;
+  align-items: center;
+  gap: 25px;
+
+  padding: 22px 27px;
+  min-height: 205px;
+
+  border: 1px solid #1915ad;
+  border-radius: 21px;
+
+  background:
+    radial-gradient(
+      circle at 80% 25%,
+      rgba(41, 169, 223, 0.33),
+      transparent 37%
+    ),
+    linear-gradient(
+      115deg,
+      #0800a4 0%,
+      #1116ac 65%,
+      #0753bf 100%
+    );
+
+  box-shadow:
+    0 9px 25px rgba(8, 0, 164, 0.12);
+
+  color: #ffffff;
+}
+
+/* PHOTO */
+
+.student-photo-frame {
+  width: 155px;
+  height: 155px;
+
+  overflow: hidden;
+  border-radius: 18px;
+
+  background: white;
+  border: 4px solid rgba(255,255,255,0.85);
+
+  box-shadow:
+    0 6px 17px rgba(0,0,0,0.13);
+}
+
+.student-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+/* STUDENT INFO */
+
+.student-info {
+  min-width: 0;
+}
+
+.student-eyebrow {
+  display: block;
+  margin-bottom: 7px;
+
+  color: var(--lime);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.1px;
+}
+
+.student-name-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.student-name-line h3 {
+  color: #ffffff;
+
+  font-size: clamp(19px, 2.2vw, 27px);
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+/* CLASS BADGES */
+
+.class-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 12px;
+
+  border-radius: 30px;
+
+  font-size: 10px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.class-badge.physical {
+  color: #0800a4;
+  background: #eaf4ff;
+}
+
+.class-badge.online {
+  color: #17254b;
+  background: var(--lime);
+}
+
+/* AGE */
+
+.student-age {
+  display: flex;
+  gap: 7px;
+
+  margin: 7px 0 12px;
+
+  color: #e3eaff;
+  font-size: 12px;
+}
+
+.student-age span {
+  color: #b8d1ff;
+  font-weight: 700;
+}
+
+.student-age strong {
+  font-weight: 800;
+}
+
+/* CLASS & LOCATION */
+
+.student-detail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 9px;
+}
+
+.student-detail-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 9px;
+
+  background: rgba(255,255,255,0.13);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.student-detail-icon img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.student-detail-text {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.student-detail-text span {
+  color: #bfd0ff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.student-detail-text strong {
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* DECORATION */
+
+.student-decoration {
+  text-align: center;
+}
+
+.decoration-ring {
+  width: 92px;
+  height: 92px;
+
+  margin: 0 auto 9px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: rgba(255,255,255,0.12);
+  border: 2px solid rgba(255,255,255,0.20);
+}
+
+.decoration-ring span {
+  color: var(--lime);
+  font-size: 53px;
+}
+
+.student-decoration p {
+  color: #e2edff;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+/* =========================================
+   LEARNING MODULES SECTION
+   ========================================= */
+
+.learning-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.learning-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.learning-heading h2 {
+  color: var(--royal-blue);
+
+  font-size: 22px;
+  font-weight: 900;
+
+  margin-bottom: 4px;
+}
+
+.learning-heading p {
+  color: var(--muted-text);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.module-count {
+  flex-shrink: 0;
+
+  padding: 8px 14px;
+
+  border-radius: 30px;
+  border: 1px solid #d5e9ff;
+
+  background: #eaf5ff;
+  color: #0800a4;
+
+  font-size: 11px;
+  font-weight: 900;
+}
+
+/* =========================================
+   MODULE CARDS
+   ========================================= */
+
+.modules-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 15px;
+}
+
+.module-card {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 17px;
+
+  min-width: 0;
+  min-height: 127px;
+
+  padding: 17px 20px;
+
+  border: 1px solid #dfe7f1;
+  border-left: 4px solid var(--bright-blue);
+  border-radius: 17px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 5px 17px rgba(20, 55, 105, 0.05);
+
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+
+.module-card:nth-child(2) {
+  border-left-color: #0800a4;
+}
+
+.module-card:nth-child(3) {
+  border-left-color: #a7dc00;
+}
+
+.module-card:nth-child(4) {
+  border-left-color: #29a9df;
+}
+
+.module-card:hover {
+  transform: translateY(-3px);
+
+  border-color: #b8d7ff;
+
+  box-shadow:
+    0 11px 25px rgba(20, 55, 105, 0.11);
+}
+
+/* 3D ICONS */
+
+.module-image-box {
+  width: 83px;
+  height: 83px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  background: #f2f8ff;
+  border-radius: 15px;
+}
+
+.module-image-box img {
+  display: block;
+  width: 76px;
+  height: 76px;
+
+  object-fit: contain;
+  border-radius: 11px;
+}
+
+/* MODULE TEXT */
+
+.module-text {
+  flex: 1;
+  min-width: 0;
+  padding-right: 8px;
+}
+
+.module-text h3 {
+  color: #0800a4;
+
+  font-size: 16px;
+  font-weight: 900;
+
+  margin-bottom: 7px;
+}
+
+.module-text p {
+  color: #64748b;
+
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.module-arrow {
+  position: absolute;
+
+  right: 17px;
+  bottom: 12px;
+
+  color: #0800a4;
+  font-size: 21px;
+  font-weight: 900;
+
+  transition: transform 0.2s;
+}
+
+.module-card:hover .module-arrow {
+  transform: translateX(4px);
+}
+
+/* =========================================
+   SIDEBAR - EXTRA MODULES
+   ========================================= */
+
+.sidebar-nav .sidebar-divider {
+  margin: 8px 0;
+}
+
+.module-nav {
+  cursor: pointer;
+}
+
+.module-nav .nav-icon img {
+  border-radius: 5px;
+}
+
+/* =========================================
+   TEMPORARY MESSAGE
+   ========================================= */
+
+.module-toast {
+  position: fixed;
+  z-index: 100;
+
+  left: 50%;
+  bottom: 25px;
+
+  transform: translateX(-50%);
+
+  width: min(430px, calc(100% - 30px));
+
+  padding: 15px 20px;
+
+  border-radius: 13px;
+  background: #0800a4;
+  color: #ffffff;
+
+  box-shadow:
+    0 10px 30px rgba(8, 0, 164, 0.20);
+
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* =========================================
+   SHORT LAPTOP SCREENS
+   ========================================= */
+
+@media (min-width: 1001px)
+       and (max-height: 820px) {
+
+  .progress-content {
+    gap: 12px;
+
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .page-badge {
+    margin-bottom: 5px;
+    padding: 5px 11px;
+  }
+
+  .progress-intro h2 {
+    font-size: 27px;
+  }
+
+  .student-profile-card {
+    min-height: 175px;
+
+    grid-template-columns:
+      125px minmax(0, 1fr) 90px;
+
+    gap: 18px;
+    padding: 13px 20px;
+  }
+
+  .student-photo-frame {
+    width: 125px;
+    height: 125px;
+  }
+
+  .decoration-ring {
+    width: 70px;
+    height: 70px;
+  }
+
+  .decoration-ring span {
+    font-size: 38px;
+  }
+
+  .learning-section {
+    gap: 10px;
+  }
+
+  .modules-grid {
+    gap: 11px;
+  }
+
+  .module-card {
+    min-height: 107px;
+    padding: 11px 15px;
+  }
+
+  .module-image-box {
+    width: 69px;
+    height: 69px;
+  }
+
+  .module-image-box img {
+    width: 63px;
+    height: 63px;
+  }
+
+}
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 1050px) {
+
+  .student-profile-card {
+    grid-template-columns:
+      125px minmax(0, 1fr);
+
+    gap: 20px;
+  }
+
+  .student-photo-frame {
+    width: 125px;
+    height: 135px;
+  }
+
+  .student-decoration {
+    display: none;
+  }
+
+  .module-card {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .module-image-box {
+    width: 66px;
+    height: 66px;
+  }
+
+  .module-image-box img {
+    width: 61px;
+    height: 61px;
+  }
+
+}
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 700px) {
+
+  .progress-content {
+    padding: 18px 16px;
+    gap: 20px;
+  }
+
+  .progress-intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .progress-intro h2 {
+    font-size: 27px;
+  }
+
+  .back-button {
+    padding: 9px 12px;
+  }
+
+  .student-profile-card {
+    grid-template-columns: 1fr;
+    gap: 17px;
+
+    padding: 20px;
+  }
+
+  .student-photo-frame {
+    width: 132px;
+    height: 132px;
+  }
+
+  .student-name-line h3 {
+    font-size: 23px;
+  }
+
+  .learning-heading h2 {
+    font-size: 20px;
+  }
+
+  .learning-heading p {
+    font-size: 11px;
+  }
+
+  .modules-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .module-card {
+    min-height: 112px;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  .learning-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .module-text h3 {
+    font-size: 14px;
+  }
+
+  .module-image-box {
+    width: 59px;
+    height: 59px;
+  }
+
+  .module-image-box img {
+    width: 54px;
+    height: 54px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .module-card,
+  .module-arrow,
+  .back-button {
+    transition: none;
+  }
+
+}
+
+
+/* ==========================================================
+   JAZRO MASTER SIDEBAR — CONSISTENT WITH PARENT DASHBOARD
+   Child Dashboard page override. Main page styles are retained.
+   ========================================================== */
+:root {
+  --jazro-sidebar-blue-1: #1915ad;
+  --jazro-sidebar-blue-2: #0800a4;
+  --jazro-sidebar-blue-3: #1116ac;
+  --jazro-sidebar-blue-4: #0753bf;
+}
+
+.sidebar {
+  width: var(--sidebar-width, 245px);
+  flex: 0 0 var(--sidebar-width, 245px);
+  padding: 8px 16px 20px !important;
+  background: linear-gradient(165deg,#0800a4 0%,#1116ac 48%,#1915ad 100%) !important;
+  box-shadow: 8px 0 32px rgba(8,0,164,.22) !important;
+  color: #fff;
+}
+
+.sidebar-brand {
+  width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: 8px 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.sidebar-logo {
+  display: block !important;
+  width: 100% !important;
+  max-width: 270px !important;
+  height: 118px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 0 7px rgba(125,190,255,.34)) drop-shadow(0 5px 12px rgba(0,0,0,.20)) !important;
+}
+
+.sidebar-divider {
+  width: 100% !important;
+  height: 1px !important;
+  flex: 0 0 auto !important;
+  margin: 4px 0 10px !important;
+  background: rgba(255,255,255,.18) !important;
+}
+
+.sidebar-nav {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.sidebar-nav .nav-section-label {
+  display: block !important;
+  margin: 4px 0 12px !important;
+  padding: 7px 15px 9px !important;
+  color: #c9d8ff !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.8px !important;
+}
+
+.sidebar .nav-item {
+  position: relative;
+  width: calc(100% - 20px) !important;
+  min-height: 50px !important;
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 13px !important;
+  margin: 5px 10px !important;
+  padding: 12px 15px !important;
+  border: 1px solid transparent !important;
+  border-radius: 16px !important;
+  background: transparent !important;
+  color: #f4f7ff !important;
+  text-align: left !important;
+  font-family: inherit;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background .22s ease, box-shadow .22s ease, transform .22s ease !important;
+}
+
+.sidebar .nav-item.active {
+  color: #fff !important;
+  background: linear-gradient(105deg,#0753bf 0%,#1116ac 58%,#1915ad 100%) !important;
+  border: 1px solid rgba(184,218,255,.78) !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.12),0 8px 22px rgba(3,15,116,.36),inset 0 1px 0 rgba(255,255,255,.34) !important;
+}
+
+.sidebar .nav-item.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 4px;
+  height: 28px;
+  transform: translateY(-50%);
+  border-radius: 0 4px 4px 0;
+  background: #a8e65c !important;
+  box-shadow: 0 0 12px rgba(168,230,92,.65);
+}
+
+.sidebar .nav-item:not(.active):hover {
+  background: rgba(255,255,255,.12) !important;
+  border-color: rgba(184,213,255,.18) !important;
+}
+
+.sidebar .nav-icon {
+  width: 28px !important;
+  height: 28px !important;
+  flex: 0 0 28px !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 9px !important;
+  color: #dceeff !important;
+}
+
+.sidebar .nav-icon svg {
+  display: block !important;
+  width: 23px !important;
+  height: 23px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.9 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.18));
+}
+
+.sidebar .nav-item.active .nav-icon {
+  color: #fff !important;
+  background: rgba(255,255,255,.15) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25) !important;
+}
+
+.sidebar-nav > .sidebar-divider {
+  margin: 8px 0 !important;
+}
+
+.sidebar-bottom {
+  margin-top: auto !important;
+  flex: 0 0 auto !important;
+}
+
+.sidebar .logout-item { color: #f4f7ff !important; }
+
+.sidebar-footer {
+  margin-top: 16px !important;
+  padding-left: 15px !important;
+  color: #c9d8ff !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+}
+
+@media (max-width: 950px) {
+  .sidebar { padding: 8px 12px 18px !important; }
+  .sidebar-logo { max-width: 235px !important; height: 105px !important; }
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    z-index: 20 !important;
+    width: 245px !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    flex-basis: 245px !important;
+    padding: 5px 12px 18px !important;
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-logo { max-width: 195px !important; height: 92px !important; }
+  .sidebar .nav-item { min-height: 48px !important; }
+}
+
+
+/* CRITICAL VISIBILITY FIX:
+   Preserve the native HTML hidden attribute for conditional navigation.
+   This keeps Online Recordings hidden for Physical students until JS
+   explicitly removes the hidden attribute for Online students. */
+.sidebar .nav-item[hidden],
+.sidebar [hidden] {
+  display: none !important;
+}
+
+/* Keep the logout control fully visible and interactive. */
+.sidebar .logout-item {
+  opacity: 1 !important;
+  visibility: visible;
+  filter: none !important;
+}
+.sidebar .logout-item .nav-icon,
+.sidebar .logout-item span {
+  opacity: 1 !important;
+  visibility: visible;
+}
+
+/* A closed mobile backdrop must not wash out the page/sidebar. */
+.sidebar-backdrop[hidden] {
+  display: none !important;
+}
+
+
+/* Assessment page styling; shared portal CSS remains unchanged */
+.assessment-content{max-width:1250px;margin:0 auto;padding:28px 34px 38px;position:relative}
+.assessment-breadcrumb{display:flex;gap:9px;color:#718096;font-size:13px;font-weight:800;margin-bottom:20px}
+.assessment-breadcrumb a{color:#1765c1;text-decoration:none}
+.assessment-heading{display:flex;align-items:center;gap:15px;margin-bottom:22px}
+.assessment-heading-icon{width:58px;height:58px;border-radius:17px;background:#e9f3ff;color:#1765c1;display:grid;place-items:center;font-size:28px}
+.assessment-heading h2{margin:0 0 5px;color:#172f59;font-size:27px;font-weight:900}
+.assessment-heading p{margin:0;color:#718096;font-size:14px}
+.assessment-student-strip{display:flex;align-items:center;gap:11px;flex-wrap:wrap;padding:14px 18px;border-radius:15px;background:#eaf5ff;color:#23466f;font-size:14px;font-weight:800;margin-bottom:24px}
+.assessment-student-strip .dot{color:#9aabc0}.assessment-student-strip .type{padding:5px 11px;border-radius:20px;background:#dcf5dc;color:#28743a;font-size:12px}
+.assessment-card{display:flex;align-items:center;gap:19px;padding:22px;border:1px solid #d5e4f6;border-radius:19px;background:#fff;box-shadow:0 8px 24px rgba(31,85,145,.07);margin-bottom:22px;position:relative;overflow:hidden}
+.assessment-card-icon{width:82px;height:82px;border-radius:18px;background:#edf5ff;display:grid;place-items:center;font-size:39px;flex-shrink:0}
+.assessment-card-main{flex:1;min-width:0}.assessment-card-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:7px}
+.assessment-card h3{margin:0;color:#172f59;font-size:20px;font-weight:900}.status-available{background:#e2f7d8;color:#28743a;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:900}
+.assessment-card p{margin:0 0 14px;color:#718096;font-size:14px}.assessment-meta{display:flex;gap:9px;flex-wrap:wrap}
+.assessment-meta span{background:#f0f6ff;color:#315987;padding:8px 11px;border-radius:10px;font-size:12px;font-weight:800}
+.assessment-primary-btn,.assessment-secondary-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:11px;padding:13px 19px;font-size:14px;font-weight:900;text-decoration:none;cursor:pointer}
+.assessment-primary-btn{background:#1765d1;color:#fff;box-shadow:0 5px 12px rgba(23,101,209,.18)}.assessment-primary-btn:hover{background:#0e4fae}
+.assessment-primary-btn:disabled{background:#a8b8cc;box-shadow:none;cursor:not-allowed}.assessment-secondary-btn{background:#fff;color:#315174;border:1px solid #cbd5e1}
+.assessment-info-panel{display:flex;align-items:center;gap:15px;padding:18px 20px;border:1px solid #d9d6ff;background:#fbfaff;border-radius:16px;position:relative;overflow:hidden}
+.assessment-info-icon{width:52px;height:52px;border-radius:14px;background:#eeeaff;display:grid;place-items:center;font-size:25px;flex-shrink:0}
+.assessment-info-panel h3{margin:0 0 5px;color:#1c3158;font-size:16px}.assessment-info-panel p{margin:0;color:#68778d;font-size:13px;line-height:1.6}
+.assessment-decoration{position:absolute;right:12px;bottom:-13px;width:120px;opacity:.16;pointer-events:none}.assessment-decoration img{width:100%;height:auto;object-fit:contain}
+.assessment-instructions{display:grid;grid-template-columns:1fr 145px;gap:18px;align-items:center;padding:21px 23px;border-radius:17px;background:#eaf5ff;margin:20px 0}
+.assessment-instructions h3{margin:0 0 12px;color:#18345e;font-size:18px}.assessment-instructions ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;color:#40536d;font-size:13px}
+.assessment-instructions li:before{content:'✓';display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#d3e8ff;color:#1765c1;font-weight:900;margin-right:9px}
+.assessment-instruction-art{width:130px;max-height:130px;object-fit:contain;justify-self:center;filter:drop-shadow(0 7px 8px rgba(31,85,145,.1))}
+.question-placeholder{border:2px dashed #cbdcf1;border-radius:18px;background:#fbfdff;padding:36px 24px;text-align:center;margin:20px 0}
+.question-placeholder-icon{width:72px;height:72px;border-radius:22px;background:#edf5ff;display:grid;place-items:center;font-size:34px;margin:0 auto 15px}
+.question-placeholder h3{margin:0 0 8px;color:#1b365f;font-size:19px}.question-placeholder p{max-width:560px;margin:0 auto;color:#718096;font-size:14px;line-height:1.7}
+.question-placeholder small{display:inline-block;margin-top:15px;padding:7px 12px;border-radius:20px;background:#fff3d9;color:#916116;font-size:12px;font-weight:900}
+.assessment-actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}.assessment-note{margin-top:15px;padding:13px 16px;border-radius:12px;background:#eaf4ff;color:#345477;font-size:13px}
+.assessment-bottom-art{display:flex;justify-content:flex-end;height:65px;overflow:hidden;margin-top:5px}.assessment-bottom-art img{height:105px;width:auto;object-fit:contain;object-position:top}
+@media(max-width:760px){.assessment-content{padding:20px 15px 28px}.assessment-card{align-items:flex-start;flex-wrap:wrap}.assessment-card-icon{width:65px;height:65px;font-size:32px}.assessment-card-main{flex-basis:calc(100% - 90px)}.assessment-card .assessment-primary-btn{width:100%}.assessment-instructions{grid-template-columns:1fr}.assessment-instruction-art{display:none}.assessment-heading h2{font-size:23px}.assessment-decoration{display:none}}
+
+/* Add these rules at the END of your existing css/assessment.css */
+.assessment-quiz{padding:25px!important;text-align:left!important;border-style:solid!important;background:#fff!important}
+.quiz-progress{display:grid;gap:12px;margin-bottom:25px;color:#23466f}
+.quiz-progress-track{height:9px;background:#e5edf7;border-radius:20px;overflow:hidden}
+.quiz-progress-fill{height:100%;width:0;background:#1765d1;border-radius:20px;transition:width .2s}
+.quiz-question-area h3{color:#172f59;font-size:19px;line-height:1.55;margin:0 0 18px}
+.quiz-question-image{display:block;max-width:100%;max-height:330px;object-fit:contain;margin:0 auto 22px;border-radius:12px}
+.quiz-options{display:grid;gap:12px;margin-top:18px}
+.quiz-option{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid #d5e4f6;border-radius:13px;cursor:pointer;color:#294768;background:#fff;line-height:1.5}
+.quiz-option:has(input:checked){border-color:#1765d1;background:#edf5ff;box-shadow:0 0 0 2px rgba(23,101,209,.08)}
+.quiz-option input{accent-color:#1765d1;width:18px;height:18px;flex-shrink:0}
+.quiz-option-letter{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#eaf2ff;color:#1765c1;font-weight:900;flex-shrink:0}
+.quiz-controls{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:25px}
+.quiz-controls button:disabled{opacity:.5;cursor:not-allowed}
+.quiz-feedback{min-height:20px;margin:12px 0 0;color:#b45309;font-weight:700;font-size:13px}
+.quiz-result{text-align:center;padding:15px 5px}
+.quiz-result-icon{font-size:48px;margin-bottom:12px}
+.quiz-result h2{color:#172f59;margin:0 0 14px}
+.quiz-result-score{font-size:36px;font-weight:900;color:#1765c1;margin:12px 0 4px}
+.quiz-pass{display:inline-block;padding:7px 17px;border-radius:20px;background:#e2f7d8;color:#28743a}
+.quiz-fail{display:inline-block;padding:7px 17px;border-radius:20px;background:#fff0e8;color:#b45309}
+.quiz-result .assessment-primary-btn{margin-top:16px}
+@media(max-width:600px){.assessment-quiz{padding:18px!important}.quiz-controls button{flex:1}.quiz-question-area h3{font-size:17px}}
+
+/* DYNAMIC ASSESSMENT LIST */
+.assessment-list {
+    display: grid;
+    gap: 18px;
+}
+
+.assessment-list .assessment-card {
+    margin-bottom: 0;
+}
+
+.assessment-list .assessment-card button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.assessment-list .assessment-note {
+    margin: 0;
+}
+
+/* PASS result -> report card publication notice */
+.assessment-report-notice{margin:22px auto;padding:18px 22px;max-width:680px;border:1px solid #b7d6ff;border-left:5px solid #20a45b;border-radius:16px;background:linear-gradient(135deg,#eef6ff 0%,#f4fff7 100%);color:#14266f;text-align:left;box-shadow:0 10px 26px rgba(17,22,172,.08)}
+.assessment-report-notice strong{display:block;font-size:1rem;font-weight:800;margin-bottom:6px;color:#1116ac}
+.assessment-report-notice p{margin:0;line-height:1.6;color:#33436c}
+
+
+/* =========================================================
+   ASSESSMENT DETAILS — CENTERED, SINGLE-VIEWPORT QUIZ LAYOUT
+   Existing quiz/API/navigation behaviour is intentionally kept.
+   ========================================================= */
+.assessment-content{
+  width:100%;
+  max-width:1160px;
+  min-width:0;
+  margin:0 auto;
+  padding:18px clamp(18px,3vw,38px) 16px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:13px;
+}
+.assessment-breadcrumb{width:100%;max-width:900px;margin:0 auto 1px;text-align:center}
+.assessment-heading{
+  width:100%;max-width:900px;
+  display:flex;align-items:center;justify-content:center;
+  gap:14px;margin:0 auto 2px;text-align:left;
+}
+.assessment-heading-icon{
+  flex:0 0 58px;width:58px;height:58px;
+  display:grid;place-items:center;
+  border-radius:17px;
+  background:linear-gradient(145deg,#f0f8ff,#d9ebff);
+  color:#1765c1;font-size:27px;
+  box-shadow:0 5px 0 #c5def8,0 8px 14px rgba(32,91,157,.10),inset 0 1px 0 #fff;
+}
+.assessment-heading h2{font-size:clamp(23px,2.2vw,30px);line-height:1.15;color:#122e61}
+.assessment-heading p{margin-top:5px;font-size:12px}
+.assessment-student-strip{
+  width:100%;max-width:900px;
+  justify-content:center;text-align:center;
+  margin:0 auto 1px;padding:10px 15px;
+}
+.assessment-instructions{
+  width:100%;max-width:900px;
+  grid-template-columns:minmax(0,1fr) 120px;
+  gap:15px;padding:15px 20px;margin:0 auto;
+  border:1px solid #d6e9fc;
+  box-shadow:0 5px 14px rgba(33,91,151,.06),inset 0 1px 0 #fff;
+}
+.assessment-instructions h3{margin-bottom:7px}
+.assessment-instructions ul{margin:0;padding-left:20px}
+.assessment-instructions li{margin:4px 0;font-size:12px;line-height:1.4}
+.assessment-instruction-art{max-height:105px;max-width:115px;object-fit:contain}
+.question-placeholder{
+  width:100%;max-width:900px;
+  margin:0 auto;padding:25px 24px;
+  text-align:center;
+}
+.assessment-actions,.assessment-note{width:100%;max-width:900px;margin:0 auto}
+.assessment-bottom-art{display:none}
+
+/* Active quiz: keep the question and its answers in one centered panel. */
+body.quiz-active .assessment-content{
+  min-height:calc(100vh - 150px);
+  justify-content:center;
+  gap:10px;
+  padding-top:12px;padding-bottom:12px;
+}
+body.quiz-active .assessment-breadcrumb{margin-bottom:0;font-size:12px}
+body.quiz-active .assessment-heading{margin:0 auto 2px}
+body.quiz-active .assessment-heading-icon{width:48px;height:48px;flex-basis:48px;border-radius:14px;font-size:23px}
+body.quiz-active .assessment-heading h2{font-size:clamp(21px,2vw,27px)}
+body.quiz-active .assessment-heading p{font-size:11px;margin-top:3px}
+body.quiz-active .assessment-student-strip,
+body.quiz-active .assessment-instructions,
+body.quiz-active .assessment-actions,
+body.quiz-active .assessment-note,
+body.quiz-active .assessment-bottom-art{display:none!important}
+body.quiz-active .question-placeholder.assessment-quiz{
+  width:100%;max-width:900px;
+  margin:0 auto;padding:20px 28px 18px!important;
+  border:1px solid #c7dcf5!important;
+  border-radius:22px;
+  background:linear-gradient(145deg,#fff 0%,#f8fbff 100%)!important;
+  box-shadow:0 9px 0 #dceafa,0 15px 28px rgba(26,78,139,.10),inset 0 1px 0 #fff!important;
+  text-align:center!important;
+}
+body.quiz-active .quiz-progress{
+  width:100%;max-width:720px;
+  margin:0 auto 13px;gap:8px;
+  text-align:center;justify-items:center;
+  font-size:14px;
+}
+body.quiz-active .quiz-progress-track{width:100%;height:8px}
+body.quiz-active .quiz-question-area{
+  width:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+}
+body.quiz-active .quiz-question-area h3{
+  width:100%;max-width:760px;
+  margin:0 auto 12px;
+  color:#173765;font-size:clamp(17px,1.7vw,21px);
+  line-height:1.35;text-align:center;
+}
+body.quiz-active .quiz-question-image{
+  max-width:min(100%,520px);
+  max-height:clamp(100px,20vh,180px);
+  width:auto;height:auto;
+  object-fit:contain;
+  margin:0 auto 12px;
+}
+body.quiz-active .quiz-options{
+  width:100%;max-width:760px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;margin:8px auto 0;
+}
+body.quiz-active .quiz-option{
+  min-width:0;min-height:48px;
+  display:flex;align-items:center;justify-content:flex-start;
+  padding:10px 13px;gap:10px;
+  border:1px solid #d5e5f8;border-radius:13px;
+  background:linear-gradient(145deg,#fff,#f1f7ff);
+  box-shadow:0 3px 8px rgba(34,85,143,.05);
+  color:#294768;font-size:13px;line-height:1.35;
+  text-align:left;
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+body.quiz-active .quiz-option:hover{
+  transform:translateY(-1px);border-color:#8ab9ef;
+  box-shadow:0 5px 12px rgba(34,85,143,.10);
+}
+body.quiz-active .quiz-option:has(input:checked){
+  border-color:#1765d1;
+  background:linear-gradient(145deg,#eaf4ff,#dcecff);
+  box-shadow:0 0 0 2px rgba(23,101,209,.10),0 4px 10px rgba(34,85,143,.08);
+}
+body.quiz-active .quiz-option-letter{
+  width:27px;height:27px;flex:0 0 27px;
+  border-radius:8px;
+}
+body.quiz-active .quiz-feedback{
+  min-height:18px;margin:7px 0 0;
+  font-size:12px;text-align:center;
+}
+body.quiz-active .quiz-controls{
+  width:100%;max-width:760px;
+  display:flex;justify-content:center;gap:16px;
+  margin:12px auto 0;
+}
+body.quiz-active .quiz-controls button{
+  min-width:145px;min-height:44px;
+  justify-content:center;border-radius:12px;
+}
+body.quiz-active .quiz-controls .assessment-secondary-btn{
+  border:1px solid #c9ddf4;background:linear-gradient(180deg,#fff,#eaf3ff);
+  color:#24558e;font-weight:900;
+  box-shadow:0 4px 0 #c8dbf0,0 7px 12px rgba(32,80,135,.10);
+}
+body.quiz-active .quiz-controls .assessment-primary-btn{
+  box-shadow:0 4px 0 #0d438f,0 7px 13px rgba(10,69,157,.17),inset 0 1px 0 rgba(255,255,255,.4);
+}
+body.quiz-active .quiz-result{width:100%;max-width:720px;margin:0 auto;text-align:center}
+body.quiz-active .assessment-report-notice{text-align:left}
+
+/* Desktop/laptop: prevent page-level scrolling during the question view.
+   Small screens retain natural scrolling for accessibility and long content. */
+@media (min-width:900px) and (min-height:650px){
+  body.quiz-active{overflow:hidden}
+  body.quiz-active .app-main{height:100vh;min-height:0;overflow:hidden}
+  body.quiz-active .assessment-content{height:calc(100vh - 145px);min-height:0;overflow:hidden}
+}
+@media (max-height:760px) and (min-width:900px){
+  body.quiz-active .assessment-content{gap:7px;padding-top:7px;padding-bottom:7px}
+  body.quiz-active .question-placeholder.assessment-quiz{padding:13px 22px 12px!important}
+  body.quiz-active .quiz-progress{margin-bottom:8px}
+  body.quiz-active .quiz-question-area h3{font-size:17px;margin-bottom:8px}
+  body.quiz-active .quiz-question-image{max-height:115px;margin-bottom:7px}
+  body.quiz-active .quiz-options{gap:7px;margin-top:5px}
+  body.quiz-active .quiz-option{min-height:40px;padding:7px 10px;font-size:12px}
+  body.quiz-active .quiz-controls{margin-top:7px}
+  body.quiz-active .quiz-controls button{min-height:39px}
+}
+@media(max-width:899px){
+  .assessment-content{padding:18px 16px 26px}
+  .assessment-breadcrumb{text-align:left}
+  .assessment-heading{justify-content:flex-start}
+  .assessment-instructions{grid-template-columns:1fr}
+  .assessment-instruction-art{display:none}
+  body.quiz-active .assessment-content{min-height:0}
+  body.quiz-active .question-placeholder.assessment-quiz{padding:18px!important}
+  body.quiz-active .quiz-options{grid-template-columns:1fr}
+  body.quiz-active .quiz-question-image{max-height:220px}
+  body.quiz-active .quiz-controls{gap:10px}
+  body.quiz-active .quiz-controls button{min-width:0;flex:1}
+}
+@media(max-width:520px){
+  .assessment-heading h2{font-size:21px}
+  .assessment-heading-icon{width:46px;height:46px;flex-basis:46px}
+  body.quiz-active .assessment-heading{gap:9px}
+  body.quiz-active .assessment-heading h2{font-size:19px}
+  body.quiz-active .quiz-question-area h3{font-size:16px}
+}
+
+
+/* ===== Final quiz layout adjustments ===== */
+/* Remove the breadcrumb completely as requested. */
+.assessment-breadcrumb{display:none!important}
+
+/* Keep the page title tucked to the left edge of the content,
+   leaving the central question/answer area visually clear. */
+body.quiz-active .assessment-heading{
+  width:100%;
+  max-width:1120px;
+  justify-content:flex-start;
+  align-self:center;
+  margin:0 auto 2px;
+  padding-left:clamp(8px,2vw,28px);
+  gap:11px;
+}
+body.quiz-active .assessment-heading-icon{
+  width:43px;height:43px;flex:0 0 43px;
+  border-radius:13px;font-size:20px;
+}
+body.quiz-active .assessment-heading h2{
+  font-size:clamp(18px,1.7vw,23px);
+  line-height:1.1;
+}
+body.quiz-active .assessment-heading p{font-size:10px;margin-top:2px}
+
+/* Give the question visual a much larger, readable display area. */
+body.quiz-active .question-placeholder.assessment-quiz{
+  max-width:1000px;
+  padding:17px 30px 16px!important;
+}
+body.quiz-active .quiz-progress{
+  max-width:850px;
+  margin:0 auto 10px;
+}
+body.quiz-active .quiz-question-area{
+  width:100%;
+  max-width:900px;
+  margin:0 auto;
+}
+body.quiz-active .quiz-question-area h3{
+  max-width:850px;
+  margin:0 auto 10px;
+  font-size:clamp(17px,1.65vw,21px);
+}
+body.quiz-active .quiz-question-image{
+  display:block;
+  width:auto;
+  max-width:min(100%,760px);
+  max-height:clamp(190px,30vh,285px);
+  min-height:0;
+  height:auto;
+  object-fit:contain;
+  margin:0 auto 10px;
+  border-radius:12px;
+}
+body.quiz-active .quiz-options{
+  max-width:850px;
+  margin:8px auto 0;
+  gap:9px;
+}
+body.quiz-active .quiz-option{
+  min-height:47px;
+  padding:9px 13px;
+  font-size:13px;
+}
+body.quiz-active .quiz-controls{
+  max-width:850px;
+  margin:10px auto 0;
+}
+body.quiz-active .quiz-controls button{min-height:43px}
+
+/* Use more of the available vertical space on standard laptop screens. */
+@media (min-width:900px) and (min-height:760px){
+  body.quiz-active .assessment-content{
+    gap:8px;
+    padding-top:9px;
+    padding-bottom:9px;
+  }
+  body.quiz-active .question-placeholder.assessment-quiz{
+    padding-top:16px!important;
+    padding-bottom:15px!important;
+  }
+  body.quiz-active .quiz-question-image{
+    max-height:clamp(220px,32vh,300px);
+  }
+}
+@media (max-height:759px) and (min-width:900px){
+  body.quiz-active .assessment-content{gap:5px;padding-top:5px;padding-bottom:5px}
+  body.quiz-active .assessment-heading{margin-bottom:0}
+  body.quiz-active .question-placeholder.assessment-quiz{padding:10px 22px 10px!important}
+  body.quiz-active .quiz-progress{margin-bottom:5px}
+  body.quiz-active .quiz-question-area h3{font-size:16px;margin-bottom:5px}
+  body.quiz-active .quiz-question-image{max-height:clamp(145px,24vh,205px);margin-bottom:5px}
+  body.quiz-active .quiz-options{gap:6px;margin-top:5px}
+  body.quiz-active .quiz-option{min-height:37px;padding:6px 9px;font-size:12px}
+  body.quiz-active .quiz-controls{margin-top:5px}
+  body.quiz-active .quiz-controls button{min-height:36px}
+}
+@media(max-width:899px){
+  .assessment-breadcrumb{display:none!important}
+  body.quiz-active .assessment-heading{padding-left:0}
+  body.quiz-active .quiz-question-image{max-height:250px;max-width:100%}
+}
+
+
+/* ===== V3: larger question images on EVERY question =====
+   Applied to the shared .quiz-question-image class generated for
+   each question, not just the first question. */
+body.quiz-active .question-placeholder.assessment-quiz{
+  max-width:1080px;
+  padding:15px 28px 16px!important;
+}
+body.quiz-active .quiz-question-area{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:100%;
+}
+body.quiz-active .quiz-question-area h3{
+  width:100%;
+  max-width:920px;
+  margin:0 auto 12px;
+  text-align:center;
+}
+body.quiz-active .quiz-question-image{
+  display:block!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:min(100%,900px)!important;
+  max-height:40vh!important;
+  min-height:0!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  margin:0 auto 0!important;
+  border-radius:12px;
+}
+/* Move answer options lower to give the image a larger visual area. */
+body.quiz-active .quiz-options{
+  width:100%;
+  max-width:880px;
+  margin:22px auto 0!important;
+  gap:10px!important;
+}
+body.quiz-active .quiz-option{
+  min-height:48px;
+  padding:10px 14px;
+}
+body.quiz-active .quiz-controls{
+  margin:12px auto 0!important;
+}
+@media (min-width:900px) and (min-height:760px){
+  body.quiz-active .assessment-content{
+    gap:7px;
+    padding-top:7px;
+    padding-bottom:7px;
+  }
+  body.quiz-active .quiz-question-image{
+    max-height:42vh!important;
+  }
+  body.quiz-active .quiz-options{
+    margin-top:24px!important;
+  }
+}
+@media (max-height:759px) and (min-width:900px){
+  body.quiz-active .question-placeholder.assessment-quiz{
+    padding:9px 20px 10px!important;
+  }
+  body.quiz-active .quiz-progress{margin-bottom:5px}
+  body.quiz-active .quiz-question-area h3{margin-bottom:7px;font-size:16px}
+  body.quiz-active .quiz-question-image{
+    max-height:34vh!important;
+  }
+  body.quiz-active .quiz-options{
+    margin-top:15px!important;
+    gap:6px!important;
+  }
+  body.quiz-active .quiz-option{
+    min-height:37px;
+    padding:6px 9px;
+  }
+  body.quiz-active .quiz-controls{margin-top:7px!important}
+}
+@media(max-width:899px){
+  body.quiz-active .quiz-question-image{
+    max-width:100%!important;
+    max-height:38vh!important;
+  }
+  body.quiz-active .quiz-options{
+    margin-top:16px!important;
+  }
+}
+
+
+/* =========================================================
+   PREMIUM SUBMISSION RESULT — CENTERED SINGLE SCREEN
+   ========================================================= */
+body.result-active{
+  overflow:hidden;
+}
+body.result-active .assessment-content{
+  width:100%;
+  max-width:1200px;
+  height:calc(100vh - 170px);
+  min-height:0;
+  margin:0 auto;
+  padding:14px 28px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+body.result-active .assessment-heading{
+  display:none!important;
+}
+body.result-active .quiz-result{
+  position:relative;
+  width:min(100%,900px);
+  max-height:100%;
+  overflow:auto;
+  margin:0 auto;
+  padding:24px 34px 25px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border:1px solid #b9d7fb;
+  border-radius:26px;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(255,255,255,.98),transparent 43%),
+    linear-gradient(145deg,#f8fcff 0%,#eaf5ff 48%,#dceeff 100%);
+  box-shadow:
+    0 9px 0 #b9d4f3,
+    0 17px 32px rgba(24,83,153,.15),
+    inset 0 2px 0 rgba(255,255,255,.98),
+    inset 0 -4px 12px rgba(58,119,187,.08);
+}
+body.result-active .quiz-result-robot{
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:min(240px,32vw);
+  max-height:clamp(105px,19vh,175px);
+  object-fit:contain;
+  margin:0 auto 3px;
+  filter:drop-shadow(0 10px 10px rgba(25,76,139,.20));
+}
+body.result-active .quiz-result-icon{
+  display:none;
+}
+body.result-active .quiz-result h2{
+  margin:3px 0 8px;
+  color:#142f75;
+  font-size:clamp(22px,2.3vw,30px);
+  line-height:1.2;
+  font-weight:950;
+  letter-spacing:-.35px;
+}
+body.result-active .quiz-result-score{
+  margin:7px 0 1px;
+  color:#1765c1;
+  font-size:clamp(30px,3vw,39px);
+  line-height:1.1;
+  font-weight:950;
+  text-shadow:0 2px 0 rgba(255,255,255,.8);
+}
+body.result-active .quiz-result p{
+  color:#637792;
+  line-height:1.45;
+  margin:4px 0;
+  font-size:13px;
+}
+body.result-active .quiz-pass,
+body.result-active .quiz-fail{
+  margin:5px 0;
+  padding:8px 22px;
+  border-radius:30px;
+  font-size:14px;
+  font-weight:950;
+  box-shadow:0 4px 0 rgba(35,120,64,.12),0 7px 12px rgba(32,85,132,.08),inset 0 1px 0 rgba(255,255,255,.8);
+}
+body.result-active .quiz-pass{
+  border:1px solid #b7e8ad;
+  background:linear-gradient(180deg,#f0ffe9 0%,#c9f0bd 100%);
+  color:#28743a;
+}
+body.result-active .quiz-fail{
+  border:1px solid #f3c6ad;
+  background:linear-gradient(180deg,#fff4ec 0%,#ffdfca 100%);
+  color:#a94e1b;
+}
+body.result-active .assessment-report-notice{
+  width:min(100%,690px);
+  max-width:690px;
+  margin:14px auto 12px;
+  padding:14px 19px;
+  border:1px solid #b9d9f5;
+  border-left:6px solid #22a36a;
+  border-radius:17px;
+  background:linear-gradient(110deg,#eaf5ff 0%,#effff4 100%);
+  box-shadow:0 6px 0 #d5e9f8,0 10px 18px rgba(31,102,133,.09),inset 0 1px 0 #fff;
+}
+body.result-active .assessment-report-notice strong{
+  color:#174e9a;
+  font-size:15px;
+  margin-bottom:5px;
+}
+body.result-active .assessment-report-notice p{
+  color:#48617e;
+  font-size:12px;
+  line-height:1.5;
+  margin:0;
+}
+body.result-active .quiz-result .assessment-primary-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:51px;
+  margin:12px auto 4px;
+  padding:0 27px;
+  border:1px solid #76b5ff;
+  border-radius:14px;
+  background:linear-gradient(180deg,#4297fa 0%,#1768d5 55%,#104eae 100%);
+  color:#fff;
+  font-size:14px;
+  font-weight:950;
+  text-decoration:none;
+  text-shadow:0 1px 1px rgba(0,32,90,.2);
+  box-shadow:0 6px 0 #0d438f,0 11px 18px rgba(10,69,157,.22),inset 0 1px 0 rgba(255,255,255,.5);
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+}
+body.result-active .quiz-result .assessment-primary-btn:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.06);
+  box-shadow:0 8px 0 #0d438f,0 14px 20px rgba(10,69,157,.25),inset 0 1px 0 rgba(255,255,255,.55);
+}
+body.result-active .quiz-result .assessment-primary-btn:active{
+  transform:translateY(4px);
+  box-shadow:0 2px 0 #0d438f,0 5px 9px rgba(10,69,157,.2);
+}
+@media(max-height:760px) and (min-width:900px){
+  body.result-active .assessment-content{height:calc(100vh - 155px);padding-top:8px;padding-bottom:8px}
+  body.result-active .quiz-result{padding:15px 28px 16px}
+  body.result-active .quiz-result-robot{max-height:clamp(80px,15vh,125px);margin-bottom:0}
+  body.result-active .quiz-result h2{font-size:23px;margin:2px 0 5px}
+  body.result-active .quiz-result-score{font-size:30px;margin:4px 0 0}
+  body.result-active .quiz-result p{font-size:12px;margin:2px 0}
+  body.result-active .assessment-report-notice{margin:9px auto 7px;padding:10px 15px}
+  body.result-active .quiz-result .assessment-primary-btn{min-height:43px;margin-top:7px}
+}
+@media(max-width:899px){
+  body.result-active{overflow:auto}
+  body.result-active .assessment-content{height:auto;min-height:calc(100vh - 150px);padding:20px 14px;overflow:visible}
+  body.result-active .quiz-result{max-height:none;padding:22px 17px}
+  body.result-active .quiz-result-robot{max-width:190px;max-height:150px}
+  body.result-active .assessment-report-notice{padding:13px 14px}
+  body.result-active .quiz-result .assessment-primary-btn{width:100%}
+}
+
+
+/* Attempt history shown before a retake; hidden while answering. */
+.assessment-attempt-history{
+  width:100%;max-width:900px;margin:0 auto 12px;padding:13px 16px;
+  border:1px solid #d5e6f8;border-radius:15px;
+  background:linear-gradient(120deg,#f8fbff,#edf5ff);
+  box-shadow:0 4px 12px rgba(32,85,145,.06),inset 0 1px 0 #fff;
+}
+.assessment-attempt-history h3{margin:0 0 9px;color:#244b7b;font-size:14px;font-weight:900}
+.assessment-attempt-history-grid{display:flex;flex-wrap:wrap;gap:8px}
+.assessment-attempt-chip{
+  display:flex;align-items:center;gap:8px;padding:7px 10px;
+  border:1px solid #f0d2c8;border-radius:10px;
+  background:#fff8f4;color:#9e4e31;font-size:12px;font-weight:750
+}
+.assessment-attempt-chip.passed{border-color:#c8e8c4;background:#f3fff0;color:#28743a}
+body.quiz-active .assessment-attempt-history,
+body.result-active .assessment-attempt-history{display:none!important}
+.final-passed-label{
+  display:inline-flex;margin:5px auto;padding:8px 18px;border-radius:24px;
+  color:#28743a;background:linear-gradient(180deg,#efffe9,#d5f3ca);
+  border:1px solid #c5e8bd;font-weight:950;
+  box-shadow:0 4px 0 #c8e6c1,0 7px 12px rgba(32,100,45,.10)
+}
+
+
+/* ===== Result screen refinement: center result card and remove pre-quiz guide ===== */
+body.result-active .assessment-instructions,
+body.result-active .assessment-note,
+body.result-active .assessment-actions,
+body.result-active .assessment-bottom-art,
+body.result-active .assessment-student-strip,
+body.result-active .assessment-breadcrumb{
+  display:none!important;
+}
+body.result-active .assessment-content{
+  height:calc(100vh - 145px)!important;
+  min-height:0!important;
+  padding:16px 28px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:0!important;
+  overflow:hidden!important;
+}
+body.result-active .question-placeholder{
+  width:100%!important;
+  max-width:1080px!important;
+  height:100%!important;
+  max-height:100%!important;
+  min-height:0!important;
+  margin:0 auto!important;
+  padding:18px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+body.result-active .quiz-result{
+  width:min(100%,900px)!important;
+  max-height:100%!important;
+  min-height:0!important;
+  margin:0 auto!important;
+  padding:22px 34px 24px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  overflow:visible!important;
+}
+body.result-active .quiz-result-robot{
+  max-height:clamp(95px,17vh,150px)!important;
+  margin:0 auto 3px!important;
+}
+body.result-active .quiz-result h2,
+body.result-active .quiz-result-score,
+body.result-active .quiz-result p,
+body.result-active .quiz-result strong{
+  text-align:center!important;
+  align-self:center!important;
+}
+body.result-active .assessment-report-notice{
+  width:min(100%,690px)!important;
+  margin:12px auto 10px!important;
+  text-align:left!important;
+}
+body.result-active .quiz-result .assessment-primary-btn{
+  align-self:center!important;
+  margin:10px auto 3px!important;
+}
+@media(max-height:760px) and (min-width:900px){
+  body.result-active .assessment-content{
+    height:calc(100vh - 125px)!important;
+    padding:8px 22px!important;
+  }
+  body.result-active .question-placeholder{padding:8px!important}
+  body.result-active .quiz-result{padding:13px 26px 15px!important}
+  body.result-active .quiz-result-robot{max-height:clamp(70px,13vh,105px)!important}
+  body.result-active .quiz-result h2{font-size:22px!important;margin:2px 0 5px!important}
+  body.result-active .quiz-result-score{font-size:29px!important;margin:4px 0 1px!important}
+  body.result-active .quiz-result p{font-size:12px!important;margin:3px 0!important}
+  body.result-active .assessment-report-notice{margin:8px auto 6px!important;padding:9px 14px!important}
+  body.result-active .quiz-result .assessment-primary-btn{min-height:42px!important;margin-top:6px!important}
+}
+@media(max-width:899px){
+  body.result-active .assessment-content{
+    height:auto!important;
+    min-height:calc(100vh - 145px)!important;
+    padding:18px 14px!important;
+    overflow:visible!important;
+  }
+  body.result-active .question-placeholder{
+    height:auto!important;
+    padding:0!important;
+  }
+  body.result-active .quiz-result{
+    max-height:none!important;
+    padding:20px 16px!important;
+  }
+}
+
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', async function () {
+  const studentId = sessionStorage.getItem('jazroSelectedStudentId');
+  const assessmentId = sessionStorage.getItem('jazroAssessmentId');
+  const placeholder = document.querySelector('.question-placeholder');
+  const oldStartButton = document.querySelector('.assessment-actions button[disabled]');
+  const nameEl = document.getElementById('detailStudentName');
+  const classEl = document.getElementById('detailStudentClass');
+  const titleEl = document.getElementById('detailTitle');
+  const actions = document.querySelector('.assessment-actions');
+
+  if (oldStartButton) oldStartButton.style.display = 'none';
+  if (!studentId) { showError(placeholder, 'Please return to My Children and select a child first.'); setupNavigation(); return; }
+  if (!assessmentId) { showError(placeholder, 'Please select an assessment first.'); setupNavigation(); return; }
+
+  try {
+    const response = await fetch(
+      `../get-assessment.php?assessment_id=${encodeURIComponent(assessmentId)}&student_id=${encodeURIComponent(studentId)}`,
+      { credentials: 'same-origin' }
+    );
+    const data = await response.json();
+    if (!response.ok || !data.success) throw new Error(data.message || 'Unable to load assessment.');
+
+    titleEl.textContent = data.assessment.title;
+    if (nameEl) nameEl.textContent = data.student.student_name;
+    if (classEl) classEl.textContent = data.assessment.title.replace(/ Assessment$/i, '');
+
+    if (data.latest_attempt && data.latest_attempt.passed) {
+      renderResult(placeholder, {
+        ...data.latest_attempt,
+        total_marks: data.assessment.total_marks,
+        passing_marks: data.assessment.passing_marks,
+        passed: true
+      }, data.assessment, true);
+      setupNavigation();
+      return;
+    }
+
+    if (data.attempt_history && data.attempt_history.length) {
+      renderAttemptHistory(placeholder, data.attempt_history, data.assessment.total_marks);
+    }
+
+    renderQuiz(placeholder, actions, data);
+  } catch (error) {
+    showError(placeholder, error.message);
+  }
+  setupNavigation();
+});
+
+function showError(container, message) {
+  if (!container) return;
+  container.innerHTML = '';
+  const heading = document.createElement('h3'); heading.textContent = 'Assessment unavailable';
+  const p = document.createElement('p'); p.textContent = message;
+  container.append(heading, p);
+}
+
+function renderAttemptHistory(placeholder, attempts, totalMarks) {
+  const panel = document.createElement('section');
+  panel.className = 'assessment-attempt-history';
+
+  const heading = document.createElement('h3');
+  heading.textContent = 'Previous Assessment Attempts';
+  const grid = document.createElement('div');
+  grid.className = 'assessment-attempt-history-grid';
+
+  attempts.forEach(function (attempt) {
+    const chip = document.createElement('div');
+    chip.className = 'assessment-attempt-chip' + (attempt.passed ? ' passed' : '');
+    const label = document.createElement('strong');
+    label.textContent = `Attempt ${attempt.attempt_number}`;
+    const score = document.createElement('span');
+    score.textContent = `${attempt.score}/${totalMarks} (${attempt.percentage}%)`;
+    const status = document.createElement('span');
+    status.textContent = attempt.passed ? '✓ PASSED' : '✕ FAILED';
+    chip.append(label, score, status);
+    grid.appendChild(chip);
+  });
+
+  panel.append(heading, grid);
+  placeholder.insertAdjacentElement('beforebegin', panel);
+}
+
+function renderQuiz(container, oldActions, data) {
+  document.body.classList.add('quiz-active');
+  container.innerHTML = '';
+  container.classList.add('assessment-quiz');
+  const questions = data.questions;
+  const answers = {};
+  let current = 0;
+  const progress = document.createElement('div'); progress.className = 'quiz-progress';
+  const progressText = document.createElement('strong');
+  const progressTrack = document.createElement('div'); progressTrack.className = 'quiz-progress-track';
+  const progressFill = document.createElement('div'); progressFill.className = 'quiz-progress-fill'; progressTrack.append(progressFill);
+  const questionArea = document.createElement('div'); questionArea.className = 'quiz-question-area';
+  const controls = document.createElement('div'); controls.className = 'quiz-controls';
+  const previous = document.createElement('button'); previous.type = 'button'; previous.className = 'assessment-secondary-btn'; previous.textContent = '← Previous';
+  const next = document.createElement('button'); next.type = 'button'; next.className = 'assessment-primary-btn'; next.textContent = 'Next →';
+  const submit = document.createElement('button'); submit.type = 'button'; submit.className = 'assessment-primary-btn'; submit.textContent = 'Submit Assessment'; submit.style.display = 'none';
+  const feedback = document.createElement('p'); feedback.className = 'quiz-feedback'; feedback.setAttribute('aria-live', 'polite');
+  progress.append(progressText, progressTrack);
+  controls.append(previous, next, submit);
+  container.append(progress, questionArea, feedback, controls);
+  if (oldActions) oldActions.style.display = 'none';
+
+  function draw() {
+    const q = questions[current];
+    progressText.textContent = `Question ${current + 1} of ${questions.length} · ${q.marks} marks`;
+    progressFill.style.width = `${((current + 1) / questions.length) * 100}%`;
+    questionArea.innerHTML = '';
+    const heading = document.createElement('h3'); heading.textContent = q.question_text; questionArea.append(heading);
+    if (q.image_path) {
+      const img = document.createElement('img'); img.className = 'quiz-question-image'; img.src = `../${q.image_path}`; img.alt = q.image_alt || 'Question image';
+      img.onerror = () => { img.alt = 'Question image could not be loaded'; img.style.display = 'none'; };
+      questionArea.append(img);
+    }
+    const options = document.createElement('div'); options.className = 'quiz-options';
+    q.options.forEach(option => {
+      const label = document.createElement('label'); label.className = 'quiz-option';
+      const radio = document.createElement('input'); radio.type = 'radio'; radio.name = `question_${q.question_id}`; radio.value = option.option_id; radio.checked = String(answers[q.question_id] || '') === String(option.option_id);
+      radio.addEventListener('change', () => { answers[q.question_id] = option.option_id; feedback.textContent = ''; });
+      const letter = document.createElement('span'); letter.className = 'quiz-option-letter'; letter.textContent = option.option_label;
+      const text = document.createElement('span'); text.textContent = option.option_text;
+      label.append(radio, letter, text); options.append(label);
+    });
+    questionArea.append(options);
+    previous.disabled = current === 0;
+    next.style.display = current === questions.length - 1 ? 'none' : 'inline-flex';
+    submit.style.display = current === questions.length - 1 ? 'inline-flex' : 'none';
+  }
+  previous.addEventListener('click', () => { if (current > 0) { current--; draw(); } });
+  next.addEventListener('click', () => {
+    if (!answers[questions[current].question_id]) { feedback.textContent = 'Please select an answer before continuing.'; return; }
+    current++; draw();
+  });
+  submit.addEventListener('click', async () => {
+    const unanswered = questions.find(q => !answers[q.question_id]);
+    if (unanswered) { current = questions.indexOf(unanswered); draw(); feedback.textContent = 'Please answer every question before submitting.'; return; }
+    if (!confirm('Are you sure you want to submit your assessment? You cannot change your answers afterwards.')) return;
+    submit.disabled = true; submit.textContent = 'Submitting...'; previous.disabled = true; next.disabled = true;
+    try {
+      const response = await fetch('../submit-assessment.php', {
+        method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ student_id: Number(sessionStorage.getItem('jazroSelectedStudentId')), assessment_id: Number(data.assessment.assessment_id), answers })
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || 'Unable to submit assessment.');
+      renderResult(container, result.result, data.assessment);
+    } catch (error) {
+      feedback.textContent = error.message; submit.disabled = false; submit.textContent = 'Submit Assessment'; previous.disabled = current === 0; next.disabled = false;
+    }
+  });
+  draw();
+}
+
+function renderResult(container, result, assessment, isFinalView = false) {
+  document.body.classList.add('result-active');
+  document.body.classList.remove('quiz-active');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  container.innerHTML = '';
+  container.classList.remove('assessment-quiz');
+
+  const panel = document.createElement('div');
+  panel.className = 'quiz-result';
+
+  const robot = document.createElement('img');
+  robot.className = 'quiz-result-robot';
+  // Use the achievement robot for a passed result, and the empty-achievements
+  // robot when the student has not passed yet.
+  robot.src = result.passed
+    ? '../assets/images/branding/robot-achievement.png'
+    : '../assets/images/achievements/empty-achievements.png';
+  robot.alt = result.passed
+    ? 'JAZRO achievement robot'
+    : 'JAZRO keep practising robot';
+  robot.onerror = () => { robot.style.display = 'none'; };
+
+  const title = document.createElement('h2');
+  title.textContent = result.passed ? 'Congratulations! You Passed!' : 'Keep Practising!';
+
+  const score = document.createElement('p');
+  score.className = 'quiz-result-score';
+  score.textContent = `${result.score} / ${result.total_marks}`;
+
+  const percent = document.createElement('p');
+  percent.textContent = `Your result: ${result.percentage}%`;
+
+  const status = document.createElement('strong');
+  status.className = result.passed ? 'quiz-pass' : 'quiz-fail';
+  status.textContent = result.passed ? 'PASSED' : 'NOT YET PASSED';
+
+  const attempt = document.createElement('p');
+  attempt.textContent = `Attempt ${result.attempt_number} · Passing mark: ${result.passing_marks || 50}%`;
+
+  const message = document.createElement('p');
+  message.textContent = result.passed
+    ? 'This assessment is completed. Further attempts are locked.'
+    : 'You did not reach the passing mark yet. You can retake this assessment as many times as needed until you pass.';
+
+  const reportNotice = document.createElement('div');
+  reportNotice.className = 'assessment-report-notice';
+
+  if (result.passed) {
+    const noticeTitle = document.createElement('strong');
+    noticeTitle.textContent = 'Your Report Card is on its way!';
+    const noticeText = document.createElement('p');
+    noticeText.textContent = 'Your assessment result has been recorded. Your report card will be available in Achievements → Report Cards after JAZRO Admin reviews and publishes it.';
+    reportNotice.append(noticeTitle, noticeText);
+  }
+
+  let action;
+  if (result.passed) {
+    action = document.createElement('a');
+    action.href = 'assessments.html';
+    action.className = 'assessment-primary-btn';
+    action.textContent = 'Back to Assessments';
+  } else {
+    action = document.createElement('button');
+    action.type = 'button';
+    action.className = 'assessment-primary-btn';
+    action.textContent = 'Retake Assessment ↻';
+    action.addEventListener('click', function () {
+      window.location.reload();
+    });
+  }
+
+  panel.append(robot, title, score, percent, status, attempt, message);
+  if (result.passed) panel.append(reportNotice);
+  panel.append(action);
+  container.append(panel);
+}
+function setupNavigation() {
+  const sidebar = document.getElementById('sidebar'), toggle = document.getElementById('menuToggle'), backdrop = document.getElementById('sidebarBackdrop');
+  if (toggle && sidebar && backdrop) {
+    toggle.addEventListener('click', () => { const open = sidebar.classList.toggle('open'); backdrop.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); });
+    backdrop.addEventListener('click', () => { sidebar.classList.remove('open'); backdrop.hidden = true; toggle.setAttribute('aria-expanded', 'false'); });
+  }
+  const logout = document.getElementById('sidebarLogout');
+  if (logout) logout.addEventListener('click', async () => { try { await fetch('../logout.php', { method: 'POST', credentials: 'same-origin' }); } catch (e) {} sessionStorage.clear(); window.location.replace('../index.html'); });
+  const y = new Date().getFullYear(); const a = document.getElementById('currentYear'); const b = document.getElementById('sidebarYear'); if (a) a.textContent = y; if (b) b.textContent = y;
+}
+
+</script><script>
+document.addEventListener("DOMContentLoaded", function () {
+  var currentPage = "assessments";
+  document.querySelectorAll("[data-sidebar-page]").forEach(function (item) {
+    var active = item.getAttribute("data-sidebar-page") === currentPage;
+    item.classList.toggle("active", active);
+    if (active) item.setAttribute("aria-current", "page");
+    else item.removeAttribute("aria-current");
+  });
+
+  var destinations = {
+    notes: "class-notes.html",
+    assessments: "assessments.html",
+    achievements: "achievements.html",
+    recordings: "online-recordings.html"
+  };
+  document.querySelectorAll("[data-module]").forEach(function (item) {
+    item.addEventListener("click", function () {
+      var target = destinations[item.getAttribute("data-module")];
+      if (target) window.location.href = target;
+    });
+  });
+
+  var year = document.getElementById("sidebarYear");
+  if (year) year.textContent = new Date().getFullYear();
+
+  var logout = document.getElementById("sidebarLogout");
+  if (logout && !logout.dataset.logoutBound) {
+    logout.dataset.logoutBound = "true";
+    logout.addEventListener("click", async function () {
+      try {
+        await fetch("../logout.php", { method: "POST", credentials: "same-origin" });
+      } catch (error) {}
+      try { sessionStorage.clear(); } catch (error) {}
+      window.location.replace("../index.html");
+    });
+  }
+});
+</script></head><body><div class="app-layout">
+<script>
+/* Load the canonical JAZRO student sidebar from sidebar.php before page scripts initialise. */
+(function () {
+  var request = new XMLHttpRequest();
+  request.open("GET", "sidebar.php?type=student", false);
+  request.setRequestHeader("X-Requested-With", "XMLHttpRequest");
+  try {
+    request.send(null);
+    if (request.status >= 200 && request.status < 300) {
+      document.write(request.responseText);
+    } else {
+      console.error("Unable to load shared student sidebar:", request.status);
+      document.write('<aside class="sidebar" id="sidebar" aria-label="Student learning navigation"><p style="color:#fff;padding:20px">Sidebar could not be loaded. Check sidebar.php and the local server.</p></aside>');
+    }
+  } catch (error) {
+    console.error("Unable to load shared student sidebar:", error);
+    document.write('<aside class="sidebar" id="sidebar" aria-label="Student learning navigation"><p style="color:#fff;padding:20px">Sidebar could not be loaded. Check sidebar.php and the local server.</p></aside>');
+  }
+})();
+</script>
+<div class="app-main"><header class="top-header"><div class="header-left"><button type="button" class="mobile-menu-btn" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+<div class="header-page-title"><h1>Assessment Details</h1><span>Assessment Overview</span></div></div><div class="header-right"><div class="header-profile"><div class="profile-avatar">P</div><div class="profile-info"><span>Parent Account</span><strong>Parent</strong></div></div></div></header>
+<main class="assessment-content"><div class="assessment-breadcrumb"><a href="assessments.html">Assessments</a><span>›</span><strong>Assessment Details</strong></div>
+<section class="assessment-heading"><div class="assessment-heading-icon">▤</div><div><h2 id="detailTitle">JTC Level 2 Assessment</h2><p>Get ready to test your knowledge!</p></div></section>
+<div class="assessment-student-strip"><span>👤</span><strong id="detailStudentName">Selected Student</strong><span class="dot">•</span><span id="detailStudentClass">JTC Level 2</span><span class="dot">•</span><span class="type">Assessment</span></div>
+<section class="assessment-instructions"><div><h3>📝 Before you begin</h3><ul>
+<li>Read each question carefully before selecting an answer.</li><li>Use Next and Previous to move between questions.</li>
+<li>You can review your answers before submitting.</li><li>Your result will be available after submission.</li></ul></div>
+<img class="assessment-instruction-art" src="../assets/images/robotblur.png" alt="JAZRO robot illustration"></section>
+<section class="question-placeholder"><div class="question-placeholder-icon">📚</div><h3>Assessment Questions Coming Soon!</h3>
+<p>The assessment questions are currently being prepared by the JAZRO team. Once they are added by the administrator, your child will be able to answer each question here, one at a time.</p><small>Questions have not been published yet</small></section>
+<div class="assessment-actions"><a href="assessments.html" class="assessment-secondary-btn">← Back to Assessments</a>
+<button type="button" class="assessment-primary-btn" disabled title="Questions have not been published yet">Start Answering (Coming Soon)</button></div>
+<div class="assessment-note">ⓘ This is an expected UI preview. No questions or answers are connected yet.</div>
+<div class="assessment-bottom-art"><img src="../assets/images/robotblur.png" alt=""></div></main><footer class="app-footer"><p>© <span id="currentYear"></span> JAZRO Robotic Academy.</p><span>Learning &amp; Student Progress Portal</span></footer></div></div>
+<button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Close navigation" hidden></button></body></html>
