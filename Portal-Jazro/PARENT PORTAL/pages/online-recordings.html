@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Class Recordings | JAZRO Parent Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/child-dashboard.css">
+  <style>
+/* JAZRO PARENT PORTAL - ONLINE RECORDINGS */
+.recordings-content { padding-bottom: 34px; }
+.recordings-student-card { margin-bottom: 30px; }
+.recordings-section { margin-top: 8px; }
+.recordings-heading { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:20px; }
+.recordings-heading h2 { margin:0 0 5px; color:#172554; font-size:1.45rem; font-weight:900; }
+.recordings-heading p { margin:0; color:#64748b; font-size:.94rem; }
+.recordings-state { padding:34px 22px; border:1px solid #e5eaf4; border-radius:18px; background:#fff; color:#64748b; text-align:center; font-weight:700; }
+.recordings-error { color:#b42318; background:#fff8f7; border-color:#f4c7c3; }
+.recordings-empty { padding:48px 22px; }
+.recordings-empty h3 { margin:14px 0 6px; color:#172554; font-size:1.2rem; }
+.recordings-empty p { margin:0 auto; max-width:520px; color:#64748b; font-weight:500; }
+.recordings-empty-icon { display:grid; place-items:center; width:62px; height:62px; margin:0 auto; border-radius:18px; background:#eaf3ff; color:#0800a4; font-size:1.55rem; }
+.recordings-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+.recording-card { overflow:hidden; min-width:0; border:1px solid #e5eaf4; border-radius:18px; background:#fff; box-shadow:0 8px 24px rgba(15,35,95,.06); transition:transform .2s ease,box-shadow .2s ease; }
+.recording-card:hover { transform:translateY(-3px); box-shadow:0 14px 30px rgba(15,35,95,.10); }
+.recording-media { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; background:#101827; }
+.recording-media iframe { display:block; width:100%; height:100%; border:0; }
+.recording-media-unavailable { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; color:#fff; }
+.recording-play-icon { display:grid; place-items:center; width:54px; height:54px; border:1px solid rgba(255,255,255,.5); border-radius:50%; font-size:1.35rem; }
+.recording-media-note { color:#dbeafe; font-size:.85rem; }
+.recording-card-body { padding:18px 19px 20px; }
+.recording-title { margin:0 0 11px; color:#172554; font-size:1.08rem; font-weight:900; line-height:1.35; }
+.recording-meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px 13px; color:#64748b; font-size:.84rem; }
+.recording-date { font-weight:800; }
+.recording-topic { padding:4px 9px; border-radius:999px; background:#eff6ff; color:#1d4ed8; font-size:.76rem; font-weight:800; }
+.recording-open-link { display:inline-flex; margin-top:15px; color:#0800a4; font-size:.88rem; font-weight:900; text-decoration:none; }
+.recording-open-link:hover { text-decoration:underline; }
+.recording-unavailable { display:inline-block; margin-top:15px; color:#b45309; font-size:.84rem; font-weight:800; }
+@media (max-width:850px) { .recordings-grid { grid-template-columns:1fr; } }
+@media (max-width:600px) { .recordings-heading { align-items:flex-start; flex-direction:column; } .recording-card-body { padding:15px; } }
+  
+
+/* =========================================================
+   ONLINE RECORDINGS — PREMIUM UI REFINEMENT
+   - Remove duplicate header title and student profile banner
+   - Royal-blue landscape hero with centered illustration
+   - Compact premium 4-up recording tiles
+========================================================= */
+
+.recordings-content {
+  padding: 18px 24px 24px !important;
+  max-width: none !important;
+}
+
+.top-header .header-page-title {
+  display: none !important;
+}
+
+/* Royal-blue landscape hero */
+.recordings-content .recordings-hero {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 250px) auto !important;
+  align-items: center !important;
+  gap: 18px !important;
+  min-height: 164px !important;
+  margin: 0 0 22px !important;
+  padding: 18px 22px 18px 26px !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  border: 1px solid rgba(91, 160, 255, .42) !important;
+  border-radius: 22px !important;
+  background:
+    radial-gradient(ellipse at 68% 5%, rgba(84, 192, 255, .30), transparent 32%),
+    radial-gradient(ellipse at 100% 100%, rgba(20, 156, 255, .24), transparent 34%),
+    linear-gradient(112deg, #080078 0%, #1016a8 48%, #087bc5 100%) !important;
+  box-shadow:
+    0 14px 28px rgba(8, 0, 120, .17),
+    0 3px 8px rgba(8, 0, 120, .07),
+    inset 0 1px 0 rgba(255,255,255,.24) !important;
+}
+
+.recordings-content .recordings-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 250px;
+  height: 250px;
+  top: -170px;
+  right: 210px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 50%;
+  box-shadow: 0 0 0 25px rgba(255,255,255,.035), 0 0 0 50px rgba(255,255,255,.025);
+  pointer-events: none;
+}
+
+.recordings-hero .intro-text {
+  min-width: 0 !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.recordings-hero .page-badge {
+  display: inline-flex !important;
+  margin-bottom: 8px !important;
+  padding: 5px 10px !important;
+  border: 1px solid rgba(213,255,67,.34) !important;
+  border-radius: 30px !important;
+  background: rgba(213,255,67,.13) !important;
+  color: #d5ff43 !important;
+  font-size: 9px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.05px !important;
+}
+
+.recordings-hero .intro-text h2 {
+  margin: 0 !important;
+  color: #fff !important;
+  font-size: clamp(25px, 2.2vw, 33px) !important;
+  font-weight: 900 !important;
+  line-height: 1.14 !important;
+  letter-spacing: -.45px !important;
+  text-shadow: 0 2px 8px rgba(0,0,0,.13) !important;
+}
+
+.recordings-hero .intro-text p {
+  margin: 7px 0 0 !important;
+  max-width: 520px !important;
+  color: rgba(239,247,255,.88) !important;
+  font-size: 11px !important;
+  line-height: 1.55 !important;
+}
+
+.recordings-hero-art {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 132px !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+}
+
+.recordings-hero-art img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 245px !important;
+  max-height: 132px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  filter: drop-shadow(0 9px 12px rgba(0,0,40,.22)) !important;
+}
+
+.recordings-hero .back-button {
+  justify-self: end !important;
+  align-self: center !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-height: 43px !important;
+  padding: 11px 15px !important;
+  border: 1px solid rgba(255,255,255,.62) !important;
+  border-radius: 12px !important;
+  background: linear-gradient(145deg, #fff, #eaf4ff) !important;
+  color: #102d80 !important;
+  box-shadow: 0 7px 15px rgba(0,0,55,.18), inset 0 1px 0 #fff !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  white-space: nowrap !important;
+  text-decoration: none !important;
+  transition: transform .2s ease, box-shadow .2s ease !important;
+}
+
+.recordings-hero .back-button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 19px rgba(0,0,55,.22), inset 0 1px 0 #fff !important;
+}
+
+/* Recordings heading */
+.recordings-section {
+  margin-top: 0 !important;
+}
+
+.recordings-heading {
+  align-items: center !important;
+  margin-bottom: 14px !important;
+  padding: 0 2px !important;
+}
+
+.recordings-heading h2 {
+  color: #172554 !important;
+  font-size: 1.35rem !important;
+  font-weight: 900 !important;
+}
+
+.recordings-heading p {
+  font-size: .86rem !important;
+}
+
+/* 4 compact premium video tiles across on wide desktop */
+.recordings-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 15px !important;
+}
+
+.recording-card {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid #d7e4f5 !important;
+  border-radius: 17px !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(133,190,255,.22), transparent 42%),
+    linear-gradient(145deg, #fff 0%, #f3f7ff 58%, #e5efff 100%) !important;
+  box-shadow:
+    0 9px 19px rgba(31,76,145,.10),
+    0 2px 5px rgba(31,76,145,.05),
+    inset 0 1px 0 rgba(255,255,255,.98) !important;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease !important;
+}
+
+.recording-card:hover {
+  transform: translateY(-4px) !important;
+  border-color: #a9c4e8 !important;
+  box-shadow:
+    0 15px 25px rgba(31,76,145,.15),
+    0 4px 8px rgba(31,76,145,.07),
+    inset 0 1px 0 #fff !important;
+}
+
+/* Square video preview */
+.recording-media {
+  width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  flex: 0 0 auto !important;
+  overflow: hidden !important;
+  background: linear-gradient(145deg, #dceaff, #172d68) !important;
+  border-bottom: 1px solid rgba(139,170,214,.25) !important;
+}
+
+.recording-media iframe {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  border: 0 !important;
+}
+
+.recording-card-body {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  padding: 13px 14px 15px !important;
+}
+
+.recording-title {
+  display: -webkit-box !important;
+  width: 100% !important;
+  min-height: 2.7em !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  color: #142d63 !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  line-height: 1.35 !important;
+  overflow-wrap: anywhere !important;
+}
+
+.recording-meta {
+  display: flex !important;
+  align-items: flex-start !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  width: 100% !important;
+  color: #647b9e !important;
+  font-size: 9px !important;
+  line-height: 1.4 !important;
+}
+
+.recording-date {
+  font-weight: 800 !important;
+}
+
+.recording-topic {
+  max-width: 100% !important;
+  padding: 4px 8px !important;
+  border: 1px solid #d6e5fb !important;
+  border-radius: 20px !important;
+  background: linear-gradient(145deg, #fff, #eaf3ff) !important;
+  color: #24549a !important;
+  font-size: 8px !important;
+  font-weight: 900 !important;
+  overflow-wrap: anywhere !important;
+}
+
+.recording-open-link {
+  display: inline-flex !important;
+  margin-top: auto !important;
+  padding-top: 7px !important;
+  color: #1747a0 !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  text-decoration: none !important;
+}
+
+.recording-open-link:hover {
+  text-decoration: underline !important;
+}
+
+.recording-unavailable {
+  margin-top: auto !important;
+  padding-top: 7px !important;
+  color: #a45b08 !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+}
+
+/* Responsive card columns */
+@media (max-width: 1400px) {
+  .recordings-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 1000px) {
+  .recordings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .recordings-content .recordings-hero {
+    grid-template-columns: minmax(0, 1fr) 175px auto !important;
+    gap: 12px !important;
+    padding: 16px 17px !important;
+  }
+
+  .recordings-hero-art {
+    height: 112px !important;
+  }
+
+  .recordings-hero-art img {
+    max-width: 175px !important;
+    max-height: 112px !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .recordings-content {
+    padding: 14px 14px 20px !important;
+  }
+
+  .recordings-content .recordings-hero {
+    grid-template-columns: minmax(0, 1fr) 100px !important;
+    gap: 8px 10px !important;
+    min-height: 0 !important;
+    padding: 15px !important;
+  }
+
+  .recordings-hero .intro-text {
+    grid-column: 1 / -1 !important;
+  }
+
+  .recordings-hero-art {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    height: 82px !important;
+    justify-content: flex-start !important;
+  }
+
+  .recordings-hero-art img {
+    max-width: 125px !important;
+    max-height: 82px !important;
+  }
+
+  .recordings-hero .back-button {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    justify-self: end !important;
+    max-width: 120px !important;
+    padding: 9px 10px !important;
+    font-size: 9px !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  .recordings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .recording-card-body {
+    padding: 10px !important;
+  }
+
+  .recording-title {
+    font-size: 10px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .recordings-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+  
+
+/* Top header title — match the Class Notes page header */
+.top-header .header-page-title {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 2px !important;
+}
+
+.top-header .header-page-title h1 {
+  margin: 0 !important;
+  color: #080078 !important;
+  font-size: 1.55rem !important;
+  font-weight: 900 !important;
+  line-height: 1.2 !important;
+}
+
+.top-header .header-page-title span {
+  display: block !important;
+  margin: 0 !important;
+  color: #64748b !important;
+  font-size: .82rem !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+}
+
+  </style>
+</head>
+<body>
+<div class="app-layout">
+  <script>
+/* Load the canonical JAZRO student sidebar from sidebar.php before page scripts initialise. */
+(function () {
+  var request = new XMLHttpRequest();
+  request.open("GET", "sidebar.php?type=student", false);
+  request.setRequestHeader("X-Requested-With", "XMLHttpRequest");
+  try {
+    request.send(null);
+    if (request.status >= 200 && request.status < 300) {
+      document.write(request.responseText);
+    } else {
+      console.error("Unable to load shared student sidebar:", request.status);
+      document.write('<aside class="sidebar" id="sidebar" aria-label="Student learning navigation"><p style="color:#fff;padding:20px">Sidebar could not be loaded. Check sidebar.php and the local server.</p></aside>');
+    }
+  } catch (error) {
+    console.error("Unable to load shared student sidebar:", error);
+    document.write('<aside class="sidebar" id="sidebar" aria-label="Student learning navigation"><p style="color:#fff;padding:20px">Sidebar could not be loaded. Check sidebar.php and the local server.</p></aside>');
+  }
+})();
+</script><script>
+document.addEventListener("DOMContentLoaded", function () {
+  var currentPage = "online-recordings";
+  // This page is only accessible to Online students, so keep its own
+  // Online Recordings navigation item visible even though sidebar.php
+  // hides that item by default on other pages.
+  var recordingItem = document.getElementById("recordingSidebar");
+  if (recordingItem) recordingItem.hidden = false;
+
+  document.querySelectorAll("[data-sidebar-page]").forEach(function (item) {
+    var active = item.getAttribute("data-sidebar-page") === currentPage;
+    item.classList.toggle("active", active);
+    if (active) item.setAttribute("aria-current", "page");
+    else item.removeAttribute("aria-current");
+  });
+
+  var destinations = {
+    notes: "class-notes.html",
+    assessments: "assessments.html",
+    achievements: "achievements.html",
+    recordings: "online-recordings.html"
+  };
+  document.querySelectorAll("[data-module]").forEach(function (item) {
+    item.addEventListener("click", function () {
+      var target = destinations[item.getAttribute("data-module")];
+      if (target) window.location.href = target;
+    });
+  });
+
+  var year = document.getElementById("sidebarYear");
+  if (year) year.textContent = new Date().getFullYear();
+
+  var logout = document.getElementById("sidebarLogout");
+  if (logout && !logout.dataset.logoutBound) {
+    logout.dataset.logoutBound = "true";
+    logout.addEventListener("click", async function () {
+      try {
+        await fetch("../logout.php", { method: "POST", credentials: "same-origin" });
+      } catch (error) {}
+      try { sessionStorage.clear(); } catch (error) {}
+      window.location.replace("../index.html");
+    });
+  }
+});
+</script>
+
+  <div class="app-main">
+    <header class="top-header">
+      <div class="header-left">
+        <button type="button" class="mobile-menu-btn" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+        <div class="header-page-title"><h1 id="headerStudentTitle">Online Recordings</h1><span>Recorded Learning Sessions</span></div>
+      </div>
+      <div class="header-right">
+        <div class="notification-wrapper">
+          <button type="button" class="notification-btn" id="notificationBtn" aria-label="Notifications" aria-expanded="false" aria-controls="notificationPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg></button>
+          <div class="notification-panel" id="notificationPanel" hidden><div class="notification-heading"><strong>Notifications</strong></div><div class="notification-empty"><span>🔔</span><p>No notifications yet.</p><small>Your updates will appear here.</small></div></div>
+        </div>
+        <div class="header-profile"><div class="profile-avatar">P</div><div class="profile-info"><span>Parent Account</span><strong>Parent</strong></div></div>
+      </div>
+    </header>
+
+    <main class="progress-content recordings-content">
+      <section class="progress-intro recordings-hero">
+        <div class="intro-text">
+          <div class="page-badge">✦ ONLINE LEARNING LIBRARY</div>
+          <h2>Online Class Recordings</h2>
+          <p>Revisit your child's previous online learning sessions anytime.</p>
+        </div>
+        <div class="recordings-hero-art" aria-hidden="true">
+          <img src="../assets/images/recordings/recording-illustration.png" alt="">
+        </div>
+        <a href="child-dashboard.html" class="back-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6 6-6-6 6-6"></path></svg>Back to Student Progress</a>
+      </section>
+
+      <section class="recordings-section">
+        <div class="recordings-heading">
+          <div><h2>Previous Class Sessions</h2><p id="recordingsDescription">Loading recordings for your child...</p></div>
+          <span class="module-count" id="recordingsCount">Loading...</span>
+        </div>
+        <div id="recordingsLoading" class="recordings-state">Loading online class recordings...</div>
+        <div id="recordingsError" class="recordings-state recordings-error" hidden></div>
+        <div id="recordingsEmpty" class="recordings-state recordings-empty" hidden>
+          <div class="recordings-empty-icon">▶</div>
+          <h3>No recordings available yet</h3>
+          <p>Recordings will appear here once they are uploaded for your child's class sessions.</p>
+        </div>
+        <div class="recordings-grid" id="recordingsGrid" hidden></div>
+      </section>
+    </main>
+
+    <footer class="app-footer"><p>© <span id="currentYear"></span> JAZRO Robotic Academy.</p><span>Learning &amp; Student Progress Portal</span></footer>
+  </div>
+</div>
+<button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Close navigation" hidden></button>
+
+<script>
+/* JAZRO PARENT PORTAL - ONLINE CLASS RECORDINGS */
+document.addEventListener("DOMContentLoaded", function () {
+  const studentId = sessionStorage.getItem("jazroSelectedStudentId");
+  const loading = document.getElementById("recordingsLoading");
+  const error = document.getElementById("recordingsError");
+  const empty = document.getElementById("recordingsEmpty");
+  const grid = document.getElementById("recordingsGrid");
+
+  const year = new Date().getFullYear();
+  const currentYear = document.getElementById("currentYear");
+  const sidebarYear = document.getElementById("sidebarYear");
+  if (currentYear) currentYear.textContent = year;
+  if (sidebarYear) sidebarYear.textContent = year;
+
+  function showState(state, message) {
+    loading.hidden = state !== "loading";
+    error.hidden = state !== "error";
+    empty.hidden = state !== "empty";
+    grid.hidden = state !== "grid";
+    if (message && state === "error") error.textContent = message;
+  }
+
+  function makeElement(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+
+  function formatDate(value) {
+    if (!value) return "Date not available";
+    const date = new Date(value + "T00:00:00");
+    if (Number.isNaN(date.getTime())) return value;
+    return new Intl.DateTimeFormat("en-MY", { day: "numeric", month: "long", year: "numeric" }).format(date);
+  }
+
+  function getYouTubeVideoId(rawUrl) {
+    try {
+      const url = new URL(rawUrl);
+      const host = url.hostname.toLowerCase().replace(/^www\./, "");
+      let id = "";
+      if (host === "youtu.be") {
+        id = url.pathname.split("/").filter(Boolean)[0] || "";
+      } else if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
+        if (url.pathname === "/watch") id = url.searchParams.get("v") || "";
+        else if (/^\/(embed|shorts|live)\//.test(url.pathname)) id = url.pathname.split("/").filter(Boolean)[1] || "";
+      }
+      return /^[A-Za-z0-9_-]{6,}$/.test(id) ? id : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function renderRecordings(recordings) {
+    grid.innerHTML = "";
+    if (!recordings.length) {
+      document.getElementById("recordingsCount").textContent = "0 Recordings";
+      document.getElementById("recordingsDescription").textContent = "No previous class recordings are available yet.";
+      showState("empty");
+      return;
+    }
+
+    // Sort again in the browser as a safeguard: newest recording date first.
+    recordings.sort((a, b) => String(b.display_date || b.recording_date || b.session_date || "").localeCompare(String(a.display_date || a.recording_date || a.session_date || "")));
+    document.getElementById("recordingsCount").textContent = `${recordings.length} ${recordings.length === 1 ? "Recording" : "Recordings"}`;
+    document.getElementById("recordingsDescription").textContent = "All available recordings for your child's active online class, newest first.";
+
+    recordings.forEach(function (recording) {
+      const card = makeElement("article", "recording-card");
+      const videoId = getYouTubeVideoId(recording.recording_url || "");
+      const media = makeElement("div", "recording-media");
+
+      if (videoId) {
+        const frame = document.createElement("iframe");
+        frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}`;
+        frame.title = recording.title ? `Class recording: ${recording.title}` : "Online class recording";
+        frame.loading = "lazy";
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        frame.allowFullscreen = true;
+        media.appendChild(frame);
+      } else {
+        media.classList.add("recording-media-unavailable");
+        media.appendChild(makeElement("span", "recording-play-icon", "▶"));
+        media.appendChild(makeElement("span", "recording-media-note", "Video preview unavailable"));
+      }
+
+      const body = makeElement("div", "recording-card-body");
+      const title = makeElement("h3", "recording-title", recording.title || recording.topic || "Online Class Recording");
+      const meta = makeElement("div", "recording-meta");
+      meta.appendChild(makeElement("span", "recording-date", `📅 ${formatDate(recording.display_date || recording.recording_date || recording.session_date)}`));
+      if (recording.topic && recording.topic !== recording.title) {
+        meta.appendChild(makeElement("span", "recording-topic", recording.topic));
+      }
+      body.append(title, meta);
+
+      if (recording.recording_url && videoId) {
+        const openLink = makeElement("a", "recording-open-link", "Open on YouTube ↗");
+        openLink.href = recording.recording_url;
+        openLink.target = "_blank";
+        openLink.rel = "noopener noreferrer";
+        body.appendChild(openLink);
+      } else {
+        body.appendChild(makeElement("span", "recording-unavailable", "Recording link unavailable"));
+      }
+
+      card.append(media, body);
+      grid.appendChild(card);
+    });
+    showState("grid");
+  }
+
+  async function loadRecordings() {
+    if (!studentId) {
+      showState("error", "No student selected. Please return to My Children and select a child first.");
+      return;
+    }
+
+    showState("loading");
+    try {
+      const response = await fetch(`get-online-recordings.php?student_id=${encodeURIComponent(studentId)}`, {
+        method: "GET",
+        credentials: "same-origin",
+        headers: { "Accept": "application/json" }
+      });
+      if (response.status === 401) {
+        window.location.replace("../index.html");
+        return;
+      }
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Unable to load online class recordings.");
+      }
+      if (data.class_type !== "online") {
+        throw new Error("Online class recordings are only available for Online students.");
+      }
+
+      const student = data.student || {};
+      const name = student.student_name || "Student";
+      const gender = String(student.gender || "").toLowerCase();
+      const photo = document.getElementById("studentPhoto");
+      if (photo) {
+        photo.src = (gender === "female" || gender === "girl") ? "../assets/images/pfp-girl.png" : "../assets/images/pfp-boy.png";
+        photo.alt = name;
+      }
+      const studentName = document.getElementById("studentName");
+      const studentClass = document.getElementById("studentClass");
+      const headerStudentTitle = document.getElementById("headerStudentTitle");
+      if (studentName) studentName.textContent = name;
+      if (studentClass) studentClass.textContent = student.class_name || "Class not assigned";
+      if (headerStudentTitle) headerStudentTitle.textContent = "Online Recordings";
+      document.title = `${name} Online Recordings | JAZRO Parent Portal`;
+      renderRecordings(Array.isArray(data.recordings) ? data.recordings : []);
+    } catch (error) {
+      console.error("Online Recordings Error:", error);
+      showState("error", error.message || "Unable to load recordings. Please refresh the page.");
+    }
+  }
+
+  // Notifications
+  const notificationBtn = document.getElementById("notificationBtn");
+  const notificationPanel = document.getElementById("notificationPanel");
+  if (notificationBtn && notificationPanel) {
+    notificationBtn.addEventListener("click", function (event) {
+      event.stopPropagation();
+      const opening = notificationPanel.hidden;
+      notificationPanel.hidden = !opening;
+      notificationBtn.setAttribute("aria-expanded", String(opening));
+    });
+    document.addEventListener("click", function (event) {
+      if (!notificationPanel.hidden && !notificationPanel.contains(event.target) && !notificationBtn.contains(event.target)) {
+        notificationPanel.hidden = true;
+        notificationBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  // Mobile sidebar
+  const sidebar = document.getElementById("sidebar");
+  const menuToggle = document.getElementById("menuToggle");
+  const backdrop = document.getElementById("sidebarBackdrop");
+  if (sidebar && menuToggle && backdrop) {
+    menuToggle.addEventListener("click", function () {
+      const opening = !sidebar.classList.contains("open");
+      sidebar.classList.toggle("open", opening);
+      backdrop.hidden = !opening;
+      menuToggle.setAttribute("aria-expanded", String(opening));
+    });
+    backdrop.addEventListener("click", function () {
+      sidebar.classList.remove("open");
+      backdrop.hidden = true;
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  // Logout
+  const logoutButton = document.getElementById("sidebarLogout");
+  if (logoutButton) {
+    logoutButton.addEventListener("click", async function () {
+      try {
+        await fetch("../logout.php", { method: "POST", credentials: "same-origin" });
+      } catch (error) {
+        console.error("Logout error:", error);
+      }
+      ["jazroSelectedStudentId", "jazroSelectedChild", "jazroDemoLoggedIn", "jazroDemoParent"].forEach(key => sessionStorage.removeItem(key));
+      window.location.replace("../index.html");
+    });
+  }
+
+  loadRecordings();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1534 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>My Children | JAZRO Parent Portal</title>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- SHARED STYLING -->
+  <link rel="stylesheet" href="../css/global.css">
+
+  <!-- PAGE STYLING (embedded) -->
+  <style>
+
+/* =========================================
+   JAZRO PARENT PORTAL - MY CHILDREN
+   ========================================= */
+
+/* PAGE CONTENT */
+
+.children-content {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 22px clamp(20px, 3vw, 42px);
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* PAGE INTRODUCTION */
+
+.page-intro {
+  flex-shrink: 0;
+}
+
+.page-badge {
+  display: inline-block;
+  padding: 7px 13px;
+  margin-bottom: 9px;
+
+  background: #edf6ff;
+  color: #0878bf;
+  border: 1px solid #d7ecff;
+  border-radius: 30px;
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.1px;
+}
+
+.page-intro h2 {
+  color: #0800a4;
+  font-size: clamp(26px, 2.8vw, 38px);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.page-intro h2 span {
+  color: #29a9df;
+}
+
+.page-intro p {
+  margin-top: 6px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* CHILDREN SUMMARY */
+
+.children-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding: 13px 20px;
+
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+}
+
+.summary-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.summary-icon {
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  background: #e8f2ff;
+  color: #0800a4;
+  border-radius: 12px;
+}
+
+.summary-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.summary-left h3 {
+  font-size: 14px;
+  color: #1e293b;
+  font-weight: 900;
+}
+
+.summary-left p {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.summary-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  background: #e8f2ff;
+  padding: 8px 15px;
+  border-radius: 30px;
+}
+
+.summary-count strong {
+  font-size: 19px;
+  color: #0800a4;
+}
+
+.summary-count span {
+  font-size: 11px;
+  font-weight: 800;
+  color: #315c96;
+}
+
+/* CHILDREN LIST */
+
+.children-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* ROYAL BLUE STUDENT CARD */
+
+.child-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 23px;
+
+  padding: 21px 25px;
+  min-height: 220px;
+
+  background:
+    radial-gradient(
+      circle at 90% 15%,
+      rgba(41, 169, 223, 0.32),
+      transparent 37%
+    ),
+    linear-gradient(
+      120deg,
+      #0800a4 0%,
+      #1116ac 65%,
+      #0647bd 100%
+    );
+
+  border: 1px solid #1611ae;
+  border-radius: 21px;
+
+  box-shadow: 0 8px 20px rgba(8, 0, 164, 0.11);
+
+  color: #ffffff;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.child-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  width: 180px;
+  height: 180px;
+  right: -80px;
+  top: -110px;
+
+  border: 35px solid rgba(255, 255, 255, 0.06);
+  border-radius: 50%;
+}
+
+.child-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 13px 25px rgba(8, 0, 164, 0.17);
+}
+
+/* PROFILE PHOTO - LEFT */
+
+.child-photo-frame {
+  width: 145px;
+  height: 155px;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  background: #ffffff;
+  border: 4px solid rgba(255,255,255,0.8);
+  border-radius: 17px;
+
+  box-shadow: 0 6px 18px rgba(0,0,0,0.14);
+}
+
+.child-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 23%;
+}
+
+/* STUDENT INFORMATION */
+
+.child-information {
+  min-width: 0;
+}
+
+.child-name-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-bottom: 13px;
+}
+
+.student-number {
+  display: block;
+  margin-bottom: 5px;
+
+  color: #c7fb00;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
+
+.child-name-row h3 {
+  color: #ffffff;
+  font-size: clamp(19px, 2vw, 25px);
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.student-age {
+  margin-top: 5px;
+  color: #e0e8ff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.detail-key {
+  color: #b9ceff;
+}
+
+/* CLASS LABEL - NOT CLICKABLE */
+
+.class-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 12px;
+  border-radius: 25px;
+  font-size: 10px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.class-badge.physical {
+  background: #eaf4ff;
+  color: #0800a4;
+}
+
+.class-badge.online {
+  background: #c7fb00;
+  color: #14254b;
+}
+
+/* CLASS & LOCATION */
+
+.student-detail {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  margin-top: 10px;
+}
+
+.student-detail-icon {
+  width: 33px;
+  height: 33px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.13);
+  border-radius: 10px;
+}
+
+.student-detail-icon img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.student-detail > div:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.detail-label {
+  color: #bbceff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.student-detail strong {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* VIEW PROGRESS BUTTON - RIGHT */
+
+.child-action {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.view-progress-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 13px 17px;
+  min-height: 47px;
+
+  background: #ffffff;
+  color: #0800a4;
+
+  border: none;
+  border-radius: 11px;
+
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.view-progress-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.view-progress-btn:hover {
+  background: #c7fb00;
+  transform: translateY(-2px);
+}
+
+.view-progress-btn:active {
+  transform: translateY(0);
+}
+
+/* COMPACT LAPTOP LAYOUT */
+
+@media (min-width: 1051px) and (max-height: 820px) {
+  .children-content {
+    gap: 11px;
+    padding-top: 13px;
+    padding-bottom: 12px;
+  }
+
+  .page-badge {
+    margin-bottom: 6px;
+    padding: 5px 11px;
+  }
+
+  .page-intro h2 {
+    font-size: 28px;
+  }
+
+  .children-summary {
+    padding: 9px 15px;
+  }
+
+  .children-list {
+    gap: 12px;
+  }
+
+  .child-card {
+    min-height: 189px;
+    padding: 14px 20px;
+    grid-template-columns: 120px minmax(0, 1fr) auto;
+    gap: 19px;
+  }
+
+  .child-photo-frame {
+    width: 120px;
+    height: 135px;
+  }
+
+  .child-name-row {
+    margin-bottom: 7px;
+  }
+
+  .student-detail {
+    margin-top: 7px;
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+  .child-card {
+    grid-template-columns: 125px minmax(0, 1fr);
+    gap: 17px;
+  }
+
+  .child-photo-frame {
+    width: 125px;
+    height: 140px;
+  }
+
+  .child-action {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .children-content {
+    padding: 20px 16px;
+    gap: 17px;
+  }
+
+  .child-card {
+    grid-template-columns: 95px minmax(0, 1fr);
+    padding: 17px;
+    gap: 14px;
+  }
+
+  .child-photo-frame {
+    width: 95px;
+    height: 105px;
+    align-self: start;
+  }
+
+  .child-name-row h3 {
+    font-size: 19px;
+  }
+
+  .student-detail strong {
+    font-size: 11px;
+  }
+
+  .student-detail-icon {
+    width: 29px;
+    height: 29px;
+  }
+
+  .student-detail-icon img {
+    width: 21px;
+    height: 21px;
+  }
+
+  .child-action {
+    grid-column: 1 / -1;
+  }
+
+  .view-progress-btn {
+    width: 100%;
+  }
+
+  .summary-left h3 {
+    font-size: 12px;
+  }
+
+  .summary-left p {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 390px) {
+  .child-card {
+    grid-template-columns: 1fr;
+  }
+
+  .child-photo-frame {
+    width: 125px;
+    height: 125px;
+  }
+
+  .child-action {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .child-card,
+  .view-progress-btn {
+    transition: none;
+  }
+}
+ 
+
+/* ==========================================================
+   JAZRO MASTER SIDEBAR — MATCHES THE LATEST DASHBOARD
+   This block intentionally overrides older shared/page rules.
+   ========================================================== */
+
+:root {
+  --jazro-sidebar-blue-1: #1915ad;
+  --jazro-sidebar-blue-2: #0800a4;
+  --jazro-sidebar-blue-3: #1116ac;
+  --jazro-sidebar-blue-4: #0753bf;
+}
+
+.sidebar {
+  width: var(--sidebar-width, 245px);
+  flex: 0 0 var(--sidebar-width, 245px);
+  padding: 8px 16px 20px !important;
+  background: linear-gradient(
+    165deg,
+    var(--jazro-sidebar-blue-2) 0%,
+    var(--jazro-sidebar-blue-3) 48%,
+    var(--jazro-sidebar-blue-1) 100%
+  ) !important;
+  box-shadow: 8px 0 32px rgba(8, 0, 164, .22) !important;
+  color: #fff;
+}
+
+.sidebar-brand {
+  width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: 8px 12px 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.sidebar-logo {
+  display: block !important;
+  width: 100% !important;
+  max-width: 270px !important;
+  height: 118px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter:
+    drop-shadow(0 0 7px rgba(125, 190, 255, .34))
+    drop-shadow(0 5px 12px rgba(0, 0, 0, .20)) !important;
+}
+
+.sidebar-divider {
+  width: 100% !important;
+  height: 1px !important;
+  flex: 0 0 auto !important;
+  margin: 4px 0 10px !important;
+  background: rgba(255,255,255,.18) !important;
+}
+
+.sidebar-nav {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.sidebar-nav .nav-section-label {
+  display: block !important;
+  margin: 4px 0 12px !important;
+  padding: 7px 15px 9px !important;
+  color: #c9d8ff !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.8px !important;
+}
+
+.sidebar .nav-item {
+  position: relative;
+  width: calc(100% - 20px) !important;
+  min-height: 50px !important;
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 13px !important;
+  margin: 5px 10px !important;
+  padding: 12px 15px !important;
+  border: 1px solid transparent !important;
+  border-radius: 16px !important;
+  background: transparent !important;
+  color: #f4f7ff !important;
+  text-align: left !important;
+  font-family: inherit;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+  transition: background .22s ease, box-shadow .22s ease, transform .22s ease !important;
+}
+
+.sidebar .nav-item.active {
+  color: #fff !important;
+  background: linear-gradient(
+    105deg,
+    #0753bf 0%,
+    #1116ac 58%,
+    #1915ad 100%
+  ) !important;
+  border: 1px solid rgba(184, 218, 255, .78) !important;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.12),
+    0 8px 22px rgba(3, 15, 116, .36),
+    inset 0 1px 0 rgba(255,255,255,.34) !important;
+}
+
+.sidebar .nav-item.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 4px;
+  height: 28px;
+  transform: translateY(-50%);
+  border-radius: 0 4px 4px 0;
+  background: #a8e65c !important;
+  box-shadow: 0 0 12px rgba(168,230,92,.65);
+}
+
+.sidebar .nav-item:not(.active):hover {
+  background: rgba(255,255,255,.12) !important;
+  border-color: rgba(184, 213, 255, .18) !important;
+}
+
+.sidebar .nav-icon {
+  width: 28px !important;
+  height: 28px !important;
+  flex: 0 0 28px !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 9px !important;
+  color: #dceeff !important;
+}
+
+.sidebar .nav-icon svg {
+  display: block !important;
+  width: 23px !important;
+  height: 23px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.9 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.18));
+}
+
+.sidebar .nav-item.active .nav-icon {
+  color: #fff !important;
+  background: rgba(255,255,255,.15) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25) !important;
+}
+
+.sidebar-bottom {
+  margin-top: auto !important;
+  flex: 0 0 auto !important;
+}
+
+.sidebar .logout-item {
+  color: #f4f7ff !important;
+}
+
+.sidebar-footer {
+  margin-top: 16px !important;
+  padding-left: 15px !important;
+  color: #c9d8ff !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+}
+
+@media (max-width: 950px) {
+  .sidebar {
+    padding: 8px 12px 18px !important;
+  }
+  .sidebar-logo {
+    max-width: 235px !important;
+    height: 105px !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    z-index: 20 !important;
+    width: 245px !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    flex-basis: 245px !important;
+    padding: 5px 12px 18px !important;
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .sidebar-logo {
+    max-width: 195px !important;
+    height: 92px !important;
+  }
+  .sidebar .nav-item {
+    min-height: 48px !important;
+  }
+}
+
+
+
+/* ==========================================================
+   MY CHILDREN — PREMIUM COMPACT OVERVIEW + STUDENT PROFILE
+   ========================================================== */
+.children-content {
+  max-width: 1440px;
+  gap: 18px;
+  padding-top: 20px;
+  padding-bottom: 24px;
+}
+.children-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, .92fr);
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+}
+.page-intro { min-width: 0; }
+.page-intro .page-badge { margin-bottom: 7px; }
+.page-intro h2 { margin: 0; font-size: clamp(27px, 2.5vw, 36px); letter-spacing: -.7px; }
+.page-intro p { margin-top: 5px; line-height: 1.45; }
+
+.children-summary {
+  min-width: 0;
+  min-height: 88px;
+  padding: 13px 17px;
+  gap: 14px;
+  border: 1px solid #dbeafe;
+  border-radius: 21px;
+  background: radial-gradient(circle at 100% 0%, rgba(74,167,255,.13), transparent 42%),
+              linear-gradient(115deg, #f7fbff 0%, #edf6ff 58%, #f9fcff 100%);
+  box-shadow: 0 10px 24px rgba(31,91,170,.07), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.summary-left { gap: 13px; min-width: 0; }
+.summary-icon {
+  width: 48px; height: 48px; flex: 0 0 48px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #fff, #dceeff);
+  border: 1px solid #d4e8ff;
+  box-shadow: 0 5px 12px rgba(18,82,165,.10), inset 0 1px 0 #fff;
+}
+.summary-left h3 { font-size: 14px; line-height: 1.2; }
+.summary-left p { font-size: 11px; line-height: 1.35; }
+.summary-count {
+  flex: 0 0 auto; min-width: 92px; justify-content: center; gap: 7px;
+  padding: 9px 13px;
+  border: 1px solid rgba(191,219,254,.8);
+  background: linear-gradient(145deg, #e7f3ff, #dcecff);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+}
+.summary-count strong { font-size: 21px; }
+.summary-count span { font-size: 11px; }
+
+.children-list { gap: 15px; }
+.child-card {
+  grid-template-columns: 190px minmax(0,1fr) 164px;
+  align-items: center;
+  gap: 24px;
+  min-height: 238px;
+  padding: 22px 24px;
+  border-radius: 25px;
+  background: radial-gradient(ellipse at 96% 8%, rgba(77,178,255,.34), transparent 34%),
+              linear-gradient(112deg, #1008ad 0%, #1728c4 47%, #0874d1 100%);
+  border: 1px solid rgba(63,132,255,.72);
+  box-shadow: 0 16px 30px rgba(20,48,177,.16), inset 0 1px 0 rgba(255,255,255,.28);
+}
+.child-card::after {
+  width: 220px; height: 220px; right: -105px; top: -140px;
+  border-width: 38px; border-color: rgba(255,255,255,.075);
+}
+.child-profile-column {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 11px; min-width: 0;
+}
+.child-photo-frame {
+  width: 148px; height: 158px; border: 5px solid rgba(255,255,255,.96);
+  border-radius: 22px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.18), 0 0 0 4px rgba(153,205,255,.24);
+}
+.child-photo { object-position: center 22%; }
+
+.student-age-pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  max-width: 100%; padding: 8px 13px; color: #19336d;
+  background: linear-gradient(145deg, #fff, #e6f2ff);
+  border: 1px solid rgba(255,255,255,.9); border-radius: 999px;
+  box-shadow: 0 5px 13px rgba(0,0,0,.13), inset 0 1px 0 #fff;
+  font-size: 11px; font-weight: 700; white-space: nowrap;
+}
+.student-age-pill strong { color: #0b1b91; font-weight: 900; }
+
+.child-information {
+  display: flex; flex-direction: column; justify-content: center;
+  min-width: 0; gap: 20px;
+}
+.child-heading { min-width: 0; }
+.student-number { margin-bottom: 7px; font-size: 10px; letter-spacing: 1.5px; }
+.child-heading h3 {
+  margin: 0; color: #fff; font-size: clamp(22px,2.15vw,30px);
+  font-weight: 900; line-height: 1.15; letter-spacing: -.45px;
+  overflow-wrap: normal; word-break: normal;
+}
+.student-info-grid {
+  display: grid; grid-template-columns: 1.12fr .92fr .92fr;
+  gap: 12px; min-width: 0;
+}
+.student-info-tile {
+  display: flex; align-items: center; gap: 11px; min-width: 0; min-height: 76px;
+  padding: 12px 13px; border: 1px solid rgba(205,226,255,.28);
+  border-radius: 17px;
+  background: linear-gradient(135deg, rgba(255,255,255,.17), rgba(220,239,255,.10));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.20), 0 6px 14px rgba(0,0,0,.08);
+  backdrop-filter: blur(8px);
+}
+.student-detail-icon {
+  width: 40px; height: 40px; flex: 0 0 40px; margin: 0;
+  border-radius: 13px;
+  background: linear-gradient(145deg, rgba(255,255,255,.25), rgba(179,215,255,.13));
+  border: 1px solid rgba(255,255,255,.16);
+}
+.student-detail-icon img { width: 25px; height: 25px; }
+.student-detail-icon > span { font-size: 19px; line-height: 1; }
+.student-info-copy {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  gap: 4px; min-width: 0;
+}
+.student-info-copy .detail-label { color: rgba(231,241,255,.84); font-size: 10px; line-height: 1.1; }
+.student-info-copy strong {
+  display: block; color: #fff; font-size: 12px; line-height: 1.3;
+  font-weight: 900; overflow-wrap: anywhere;
+}
+.student-info-copy .class-badge {
+  padding: 6px 10px; font-size: 10px; box-shadow: 0 3px 8px rgba(0,0,0,.10);
+}
+.child-action { position: relative; z-index: 1; justify-content: flex-end; align-self: center; }
+.view-progress-btn {
+  width: 100%; min-height: 54px; padding: 13px 15px; gap: 10px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #fff 0%, #edf6ff 100%);
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: 0 9px 18px rgba(0,0,0,.15), inset 0 1px 0 #fff;
+  font-size: 12px;
+}
+.view-progress-btn svg { flex: 0 0 18px; width: 18px; height: 18px; }
+.view-progress-btn:hover {
+  color: #0800a4; background: linear-gradient(145deg, #d9ff62, #c7fb00);
+  box-shadow: 0 11px 20px rgba(0,0,0,.18);
+}
+
+@media (min-width:1051px) and (max-height:820px) {
+  .children-content { gap: 14px; padding-top: 14px; padding-bottom: 14px; }
+  .children-overview { gap: 20px; }
+  .children-summary { min-height: 76px; }
+  .child-card { min-height: 205px; padding: 16px 20px; grid-template-columns: 165px minmax(0,1fr) 150px; gap: 19px; }
+  .child-photo-frame { width: 126px; height: 135px; }
+  .child-information { gap: 14px; }
+  .student-info-tile { min-height: 66px; padding: 9px 10px; }
+}
+@media (max-width:1050px) {
+  .children-overview { grid-template-columns: minmax(0,1fr); gap: 13px; }
+  .children-summary { min-height: 74px; }
+  .child-card { grid-template-columns: 150px minmax(0,1fr); gap: 18px; }
+  .child-profile-column { grid-row: span 2; }
+  .child-photo-frame { width: 125px; height: 135px; }
+  .child-information { gap: 14px; }
+  .student-info-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .child-action { grid-column: 2; justify-content: flex-start; }
+  .view-progress-btn { width: auto; min-width: 165px; }
+}
+@media (max-width:700px) {
+  .children-content { padding: 18px 15px; gap: 15px; }
+  .children-overview { gap: 12px; }
+  .children-summary { padding: 10px 12px; border-radius: 17px; }
+  .summary-icon { width: 40px; height: 40px; flex-basis: 40px; }
+  .child-card { grid-template-columns: 1fr; gap: 15px; min-height: 0; padding: 18px; border-radius: 21px; }
+  .child-profile-column { grid-row: auto; flex-direction: row; justify-content: flex-start; gap: 13px; }
+  .child-photo-frame { width: 88px; height: 94px; border-width: 4px; border-radius: 15px; }
+  .student-age-pill { font-size: 10px; padding: 8px 10px; }
+  .child-information { gap: 13px; }
+  .child-heading h3 { font-size: 21px; }
+  .student-info-grid { grid-template-columns: 1fr; gap: 8px; }
+  .student-info-tile { min-height: 62px; padding: 9px 11px; }
+  .child-action { grid-column: 1; }
+  .view-progress-btn { width: 100%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .child-card, .view-progress-btn { transition: none; }
+}
+
+  </style>
+</head>
+
+<body>
+
+  <div class="app-layout">
+
+    <!-- MASTER SIDEBAR: MATCHES THE LATEST DASHBOARD -->
+    <div id="sidebarMount" data-sidebar-component="parent"></div>
+
+
+    <!-- MAIN AREA -->
+    <div class="app-main">
+
+      <!-- CONSISTENT HEADER -->
+      <header class="top-header">
+
+        <div class="header-left">
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="menuToggle"
+            aria-label="Open navigation"
+            aria-expanded="false"
+          >
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round">
+              <path d="M4 6h16"></path>
+              <path d="M4 12h16"></path>
+              <path d="M4 18h16"></path>
+            </svg>
+
+          </button>
+
+          <div class="header-page-title">
+            <h1>My Children</h1>
+            <span>Student Profiles</span>
+          </div>
+
+        </div>
+
+
+        <!-- HEADER RIGHT -->
+        <div class="header-right">
+
+          <!-- NOTIFICATIONS -->
+          <div class="notification-wrapper">
+
+            <button
+              type="button"
+              class="notification-btn"
+              id="notificationBtn"
+              aria-label="Notifications"
+              aria-controls="notificationPanel"
+              aria-expanded="false"
+            >
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                <path d="M10 21h4"></path>
+              </svg>
+
+            </button>
+
+            <div class="notification-panel"
+                 id="notificationPanel"
+                 hidden>
+
+              <div class="notification-heading">
+                <strong>Notifications</strong>
+              </div>
+
+              <div class="notification-empty">
+                <span>🔔</span>
+                <p>No notifications yet.</p>
+                <small>Your updates will appear here.</small>
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- PARENT PROFILE -->
+          <div class="header-profile">
+
+            <div class="profile-avatar">P</div>
+
+            <div class="profile-info">
+              <span>Parent Account</span>
+              <strong>Parent</strong>
+            </div>
+
+          </div>
+
+        </div>
+
+      </header>
+
+
+      <!-- MAIN CONTENT -->
+      <main class="children-content">
+
+        <!-- PAGE INTRO + COMPACT CHILDREN SUMMARY -->
+        <section class="children-overview">
+
+          <div class="page-intro">
+            <div class="page-badge">✦ STUDENT MANAGEMENT</div>
+            <h2>My <span>Children</span></h2>
+            <p>Select a child to view their learning progress.</p>
+          </div>
+
+          <div class="children-summary">
+
+          <div class="summary-left">
+
+            <div class="summary-icon">
+
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.8"
+                   stroke-linecap="round"
+                   stroke-linejoin="round">
+                <circle cx="9" cy="8" r="3"></circle>
+                <path d="M3 20v-2a6 6 0 0 1 12 0v2"></path>
+                <circle cx="17" cy="9" r="2"></circle>
+                <path d="M16 15a5 5 0 0 1 5 5"></path>
+              </svg>
+
+            </div>
+
+            <div>
+              <h3>Registered Children</h3>
+              <p>Your children's learning profiles</p>
+            </div>
+
+          </div>
+
+          <div class="summary-count">
+  <strong id="childrenCount">0</strong>
+  <span>Children</span>
+</div>
+
+          </div>
+
+        </section>
+
+
+        <!-- CHILDREN LIST -->
+<section class="children-list"
+         id="childrenList"
+         aria-label="Registered children">
+
+  <p>Loading children...</p>
+
+</section>
+
+      </main>
+
+
+      <!-- FOOTER -->
+      <footer class="app-footer">
+
+        <p>
+          © <span id="currentYear"></span>
+          JAZRO Robotic Academy.
+        </p>
+
+        <span>
+          Learning & Student Progress Portal
+        </span>
+
+      </footer>
+
+    </div>
+
+  </div>
+
+
+  <!-- MOBILE OVERLAY -->
+  <button
+    type="button"
+    class="sidebar-backdrop"
+    id="sidebarBackdrop"
+    aria-label="Close navigation"
+    hidden
+  ></button>
+
+  <!-- PAGE JAVASCRIPT (embedded) -->
+  <script>
+(function () {
+  var mount = document.getElementById("sidebarMount");
+  var type = mount && mount.dataset.sidebarComponent === "student" ? "student" : "parent";
+  window.jazroSidebarReady = fetch("sidebar.php?type=" + type, { credentials: "same-origin" })
+    .then(function (response) {
+      if (!response.ok) throw new Error("Could not load JAZRO sidebar.");
+      return response.text();
+    })
+    .then(function (markup) {
+      if (!mount) return;
+      mount.outerHTML = markup;
+      var year = document.getElementById("sidebarYear");
+      if (year) year.textContent = new Date().getFullYear();
+      var path = window.location.pathname.toLowerCase();
+      var page = "";
+      if (path.includes("attendance")) page = "attendance";
+      else if (path.includes("my-children")) page = "my-children";
+      else if (path.includes("class-notes")) page = "class-notes";
+      else if (path.includes("assessment")) page = "assessments";
+      else if (path.includes("achievement")) page = "achievements";
+      else if (path.includes("online-recordings")) page = "online-recordings";
+      else if (path.includes("child-dashboard")) page = "student-progress";
+      else if (path.includes("dashboard")) page = "dashboard";
+      var active = document.querySelector('.sidebar [data-sidebar-page="' + page + '"]');
+      if (active) { active.classList.add("active"); active.setAttribute("aria-current", "page"); }
+    })
+    .catch(function (error) {
+      console.error("JAZRO sidebar error:", error);
+      if (mount) mount.innerHTML = '<div style="padding:16px;color:#b42318">Sidebar failed to load. Please refresh.</div>';
+    });
+})();
+</script>
+  <script>
+
+/* =========================================
+   JAZRO PARENT PORTAL - MY CHILDREN
+   DATABASE VERSION
+   ========================================= */
+
+document.addEventListener("DOMContentLoaded", async function () {
+  await window.jazroSidebarReady;
+
+  // COPYRIGHT YEAR
+  const year = new Date().getFullYear();
+
+  const currentYearElement = document.getElementById("currentYear");
+  const sidebarYearElement = document.getElementById("sidebarYear");
+  if (currentYearElement) currentYearElement.textContent = year;
+  if (sidebarYearElement) sidebarYearElement.textContent = year;
+
+  const childrenList = document.getElementById("childrenList");
+  const childrenCount = document.getElementById("childrenCount");
+
+  // ESCAPE DATABASE TEXT BEFORE DISPLAYING IT
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function (character) {
+      const entities = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      };
+
+      return entities[character];
+    });
+  }
+
+  // DISPLAY CHILDREN FROM DATABASE
+  function renderChildren(children) {
+
+    childrenCount.textContent = children.length;
+
+    if (children.length === 0) {
+      childrenList.innerHTML = `
+        <p>No children are registered under this account yet.</p>
+      `;
+      return;
+    }
+
+    childrenList.innerHTML = children.map(function (child, index) {
+
+      const name = escapeHtml(child.student_name || "Unnamed Student");
+      const age = child.age !== null && child.age !== ""
+        ? escapeHtml(child.age)
+        : "Not available";
+
+      const className = child.class_name
+        ? escapeHtml(child.class_name)
+        : "Class not assigned";
+
+      const classType = String(child.class_type || "").toLowerCase();
+
+      let badgeClass = "";
+      let badgeText = "Class not assigned";
+
+      if (classType === "physical") {
+        badgeClass = "physical";
+        badgeText = "Physical Class";
+      } else if (classType === "online") {
+        badgeClass = "online";
+        badgeText = "Online Class";
+      }
+
+      const location = escapeHtml(
+        child.location || "Location not available"
+      );
+
+      const gender = String(child.gender || "").toLowerCase();
+
+      const image = (
+        gender === "female" || gender === "girl"
+      )
+        ? "../assets/images/pfp-girl.png"
+        : "../assets/images/pfp-boy.png";
+
+      const studentNumber = String(index + 1).padStart(2, "0");
+
+      return `
+        <article class="child-card">
+
+          <div class="child-profile-column">
+            <div class="child-photo-frame">
+              <img src="${image}" alt="${name}" class="child-photo">
+            </div>
+            <div class="student-age-pill">
+              <span aria-hidden="true">🎂</span>
+              <span>Age: <strong>${age} years old</strong></span>
+            </div>
+          </div>
+
+          <div class="child-information">
+            <div class="child-heading">
+              <span class="student-number">STUDENT ${studentNumber}</span>
+              <h3>${name}</h3>
+            </div>
+
+            <div class="student-info-grid">
+              <div class="student-info-tile">
+                <div class="student-detail-icon">
+                  <img src="../assets/icons/class-icon.png" alt="">
+                </div>
+                <div class="student-info-copy">
+                  <span class="detail-label">Class</span>
+                  <strong>${className}</strong>
+                </div>
+              </div>
+
+              <div class="student-info-tile">
+                <div class="student-detail-icon"><span aria-hidden="true">💻</span></div>
+                <div class="student-info-copy">
+                  <span class="detail-label">Class Type</span>
+                  <span class="class-badge ${badgeClass}">${badgeText}</span>
+                </div>
+              </div>
+
+              <div class="student-info-tile">
+                <div class="student-detail-icon">
+                  <img src="../assets/icons/location-icon.png" alt="">
+                </div>
+                <div class="student-info-copy">
+                  <span class="detail-label">Location</span>
+                  <strong>${location}</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="child-action">
+            <button type="button" class="view-progress-btn"
+                    data-student-id="${escapeHtml(child.student_id)}">
+              <span>View Progress</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m13 6 6 6-6 6"></path>
+              </svg>
+            </button>
+          </div>
+
+        </article>
+      `;
+
+    }).join("");
+
+    // VIEW PROGRESS BUTTONS
+    document.querySelectorAll(".view-progress-btn").forEach(function (button) {
+
+      button.addEventListener("click", function () {
+
+        const studentId = button.dataset.studentId;
+
+        sessionStorage.setItem(
+          "jazroSelectedStudentId",
+          studentId
+        );
+
+        window.location.href = "child-dashboard.html";
+
+      });
+
+    });
+
+  }
+
+  // FETCH CHILDREN FROM PHP DATABASE ENDPOINT
+  async function loadChildren() {
+
+    try {
+
+      const response = await fetch("../get-children.php", {
+        method: "GET",
+        credentials: "same-origin"
+      });
+
+      if (response.status === 401) {
+        window.location.replace("../index.html");
+        return;
+      }
+
+      const responseText = await response.text();
+      let data;
+      try {
+        data = JSON.parse(responseText);
+      } catch (parseError) {
+        console.error("get-children.php returned non-JSON:", responseText);
+        throw new Error("get-children.php did not return JSON. Check the endpoint path and PHP error.");
+      }
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || ("Unable to load children (HTTP " + response.status + ")."));
+      }
+
+      renderChildren(Array.isArray(data.children) ? data.children : []);
+
+    } catch (error) {
+
+      console.error("My Children Error:", error);
+
+      childrenList.innerHTML = `
+        <div class="children-load-error" role="alert" style="padding:16px 18px;border:1px solid #f3c4c4;background:#fff5f5;color:#8f2525;border-radius:14px;">
+          <strong>Unable to load children</strong>
+          <p style="margin:6px 0 0;">${escapeHtml(error.message || "Please refresh the page and try again.")}</p>
+        </div>
+      `;
+
+    }
+
+  }
+
+  loadChildren();
+
+
+  // NOTIFICATION PANEL
+  const notificationBtn = document.getElementById("notificationBtn");
+  const notificationPanel = document.getElementById("notificationPanel");
+
+  function closeNotifications() {
+    if (notificationPanel) notificationPanel.hidden = true;
+    if (notificationBtn) notificationBtn.setAttribute("aria-expanded", "false");
+  }
+
+  if (notificationBtn && notificationPanel) notificationBtn.addEventListener("click", function (event) {
+
+    event.stopPropagation();
+
+    const shouldOpen = notificationPanel.hidden;
+    notificationPanel.hidden = !shouldOpen;
+
+    notificationBtn.setAttribute(
+      "aria-expanded",
+      String(shouldOpen)
+    );
+
+  });
+
+  document.addEventListener("click", function (event) {
+    if (
+      notificationPanel && notificationBtn &&
+      !notificationPanel.hidden &&
+      !notificationPanel.contains(event.target) &&
+      !notificationBtn.contains(event.target)
+    ) {
+      closeNotifications();
+    }
+  });
+
+
+  // MOBILE SIDEBAR
+  const sidebar = document.getElementById("sidebar");
+  const menuToggle = document.getElementById("menuToggle");
+  const backdrop = document.getElementById("sidebarBackdrop");
+
+  function closeSidebar() {
+    if (sidebar) sidebar.classList.remove("open");
+    if (backdrop) backdrop.hidden = true;
+    if (menuToggle) {
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+    }
+  }
+
+  if (menuToggle && sidebar && backdrop) menuToggle.addEventListener("click", function () {
+
+    const open = !sidebar.classList.contains("open");
+
+    sidebar.classList.toggle("open", open);
+    backdrop.hidden = !open;
+
+    menuToggle.setAttribute("aria-expanded", String(open));
+
+    menuToggle.setAttribute(
+      "aria-label",
+      open ? "Close navigation" : "Open navigation"
+    );
+
+  });
+
+  if (backdrop) backdrop.addEventListener("click", closeSidebar);
+
+  document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape") {
+      closeNotifications();
+      closeSidebar();
+    }
+
+  });
+
+
+  // LOGOUT — delegated because sidebar.php is injected asynchronously.
+  document.addEventListener("click", async function (event) {
+    const logoutButton = event.target.closest("#sidebarLogout");
+    if (!logoutButton || logoutButton.dataset.loggingOut === "true") return;
+
+    event.preventDefault();
+    logoutButton.dataset.loggingOut = "true";
+    logoutButton.disabled = true;
+
+    try {
+      await fetch("../logout.php", {
+        method: "POST",
+        credentials: "same-origin"
+      });
+    } catch (error) {
+      console.error("Logout request failed:", error);
+    } finally {
+      sessionStorage.clear();
+      window.location.replace("../index.html");
+    }
+  });
+
+});
+
+  </script>
+
+</body>
+</html>
