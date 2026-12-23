@@ -1,0 +1,303 @@
+/* =========================================================
+   JAZRO ACHIEVEMENTS — premium one-page parent dashboard
+   Sidebar and global header styling remain in global.css.
+   ========================================================= */
+:root{
+  --ach-navy:#071b63;
+  --ach-blue:#0925ad;
+  --ach-royal:#124bd2;
+  --ach-sky:#43b8f4;
+  --ach-ink:#10245c;
+  --ach-muted:#6d7b98;
+  --ach-line:#dce7f7;
+  --ach-soft:#f3f7ff;
+  --ach-shadow:0 12px 30px rgba(28,65,135,.09);
+}
+*{box-sizing:border-box}
+.achievements-content{
+  width:100%;max-width:1600px;margin:0 auto;padding:17px clamp(20px,2.1vw,34px) 14px;
+  display:flex;flex:1;flex-direction:column;gap:16px;min-width:0;
+  background:linear-gradient(180deg,#f8fbff 0%,#eef4ff 100%);
+}
+.achievement-hero{
+  position:relative;isolation:isolate;min-height:174px;display:flex;align-items:center;overflow:hidden;
+  padding:25px 34px;border-radius:23px;color:#fff;
+  background:linear-gradient(112deg,#071b91 0%,#0836bd 48%,#0875d1 100%);
+  box-shadow:0 12px 26px rgba(11,49,164,.16);
+}
+.achievement-hero:before{content:"";position:absolute;z-index:-1;width:430px;height:430px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:12%;top:-245px}
+.achievement-hero:after{content:"";position:absolute;z-index:-1;width:520px;height:230px;border-radius:50%;right:17%;bottom:-195px;background:rgba(44,168,255,.18);transform:rotate(-12deg)}
+.hero-copy{position:relative;z-index:2;max-width:690px}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:8px;color:#d9ecff;font-size:10px;font-weight:900;letter-spacing:2px}
+.kicker-star{display:grid;place-items:center;width:23px;height:23px;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:rgba(255,255,255,.12);font-size:14px}
+.hero-copy h2{font-size:clamp(32px,3vw,43px);font-weight:900;letter-spacing:-1.2px;line-height:1.05;color:#fff}
+.hero-copy p{max-width:650px;margin-top:9px;color:#e8f2ff;font-size:13px;font-weight:700;line-height:1.55}
+.hero-art{
+  position:absolute;
+  top:50%;
+  right:20px;
+  bottom:auto;
+  width:230px;
+  height:145px;
+  max-width:230px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transform:translateY(-50%);
+  overflow:hidden;
+  pointer-events:none;
+  z-index:1;
+}
+.hero-family-art{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:230px;
+  max-height:145px;
+  object-fit:contain;
+  object-position:center;
+  filter:drop-shadow(0 8px 12px rgba(0,15,75,.18));
+}
+
+
+.hero-trophy:before{left:-16px}.hero-trophy:after{right:-16px}
+
+
+
+
+.orbit-one{width:300px;height:150px;right:37px;top:8px}.orbit-two{width:230px;height:115px;right:75px;top:30px}
+.overview-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:16px;min-width:0}
+.student-card,.highlights-card,.achievement-category-card{
+  min-width:0;background:rgba(255,255,255,.96);border:1px solid var(--ach-line);border-radius:20px;box-shadow:var(--ach-shadow)
+}
+.student-card{display:flex;align-items:center;gap:17px;padding:18px 21px;min-height:132px}
+.student-avatar{width:88px;height:88px;flex:0 0 88px;overflow:hidden;border-radius:50%;background:linear-gradient(145deg,#e5f3ff,#b9d9ff);border:4px solid #e8f3ff;box-shadow:0 3px 9px #1e5dc51c}
+.student-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.student-details{min-width:0}
+.student-eyebrow,.category-eyebrow{display:block;color:#8794aa;font-size:9px;font-weight:900;letter-spacing:1.55px}
+.student-details h3{margin:4px 0 9px;color:var(--ach-ink);font-size:clamp(16px,1.45vw,21px);font-weight:900;line-height:1.2}
+.student-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.student-meta>span{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:20px;background:#edf4ff;color:#243c78;font-size:10px;font-weight:900}
+.meta-symbol{color:#2864c9;font-size:13px}
+.highlights-card{padding:15px 19px;background:linear-gradient(115deg,#fff 0%,#f4f8ff 100%)}
+.highlights-heading{display:flex;align-items:center;gap:12px;padding:0 0 11px;border-bottom:1px solid #e7eef9}
+.highlights-medal{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#fff2bd,#ffcf4b);color:#b56b00;font-size:25px;box-shadow:inset 0 0 0 1px #f4d77e}
+.highlights-heading h3{color:var(--ach-ink);font-size:17px;font-weight:900;line-height:1.2}
+.highlights-heading p{margin-top:3px;color:var(--ach-muted);font-size:10px;font-weight:700}
+.highlight-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-top:12px}
+.highlight-stat{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0}
+.highlight-stat+.highlight-stat{border-left:1px solid #d5e1f2}
+.stat-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;background:#eaf2ff;color:#2461cb;font-size:27px;font-weight:900}
+.award-stat-icon{background:#fff5d9;color:#d99a08;font-size:23px}
+.report-stat-icon{background:#edf0ff;color:#3656d4}
+.highlight-stat>div{display:flex;flex-direction:column;gap:0}
+.highlight-stat strong{color:#0c246d;font-size:25px;font-weight:900;line-height:1}
+.highlight-stat small{margin-top:3px;color:#647493;font-size:9px;font-weight:900;white-space:nowrap}
+.achievement-section-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:16px;min-width:0}
+.achievement-category-card{display:flex;flex-direction:column;padding:18px 18px 16px;min-height:355px}
+.category-heading{display:flex;align-items:center;gap:13px;min-height:65px}
+.category-icon{position:relative;width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#315ef0,#1029b8);color:white;box-shadow:0 6px 13px #2048c52b}
+.certificate-icon span{position:absolute;top:5px;right:8px;color:#ffe08a;font-size:13px}.certificate-icon b{font-size:27px}
+.report-icon{background:linear-gradient(145deg,#4a7df4,#1737bd)}.report-icon b{font-size:27px}.report-icon i{position:absolute;right:5px;bottom:4px;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:#b9f0d2;color:#087e4c;font-size:12px;font-style:normal;font-weight:900}
+.category-heading-copy{min-width:0}
+.category-heading-copy h3{margin-top:3px;color:var(--ach-ink);font-size:20px;font-weight:900;line-height:1.15}
+.category-heading-copy p{max-width:510px;margin-top:5px;color:#697895;font-size:10.5px;font-weight:700;line-height:1.45}
+.category-content{display:flex;flex:1;flex-direction:column;margin-top:15px;min-height:0}
+.empty-state{display:flex;flex:1;min-height:225px;flex-direction:column;align-items:center;justify-content:center;padding:17px 20px;text-align:center;border:1px solid #edf2fa;border-radius:17px;background:linear-gradient(145deg,#fff 0%,#f9fbff 100%)}
+.empty-illustration{position:relative;width:118px;height:96px;display:grid;place-items:center;margin-bottom:9px;border-radius:50%;background:radial-gradient(ellipse,#e5efff 0%,#f4f8ff 66%,transparent 68%)}
+.empty-paper{width:64px;height:70px;display:grid;place-items:center;border:5px solid #7097ed;border-radius:12px;background:linear-gradient(145deg,#fff,#edf4ff);box-shadow:0 7px 10px #2c5fc52b;color:#5481dc;font-size:37px}
+.empty-medal{position:absolute;right:18px;bottom:7px;width:34px;height:34px;display:grid;place-items:center;border:3px solid #ffda69;border-radius:50%;background:linear-gradient(145deg,#ffed9c,#f0a900);color:#fff;font-size:18px;box-shadow:0 3px 6px #9b6c2240}
+.report-empty-art span{width:69px;height:76px;display:grid;place-items:center;border:5px solid #7199ee;border-radius:13px;background:linear-gradient(145deg,#fff,#edf4ff);box-shadow:0 7px 10px #2c5fc52b;color:#4e7fe1;font-size:42px}
+.empty-state h4{color:var(--ach-ink);font-size:15px;font-weight:900;line-height:1.3}
+.empty-state p{max-width:360px;margin-top:6px;color:#74819a;font-size:11px;font-weight:700;line-height:1.55}
+.empty-footnote{display:inline-flex;align-items:center;gap:7px;margin-top:13px;padding:7px 10px;border-radius:20px;background:#f0f6ff;color:#71819e;font-size:9px;font-weight:800}
+.empty-footnote i{width:6px;height:6px;border-radius:50%;background:#5c8fe7}
+.report-empty-state{min-height:225px}
+.report-card-list{display:flex;flex-direction:column;gap:10px}
+.report-card-list-item{display:flex;align-items:center;gap:13px;padding:12px;border:1px solid #e2eaf6;border-radius:14px;background:#fff;box-shadow:0 4px 12px rgba(24,61,128,.045)}
+.report-card-list-icon{width:82px;height:100px;flex:0 0 82px;display:grid;place-items:center;overflow:hidden;border:1px solid #dce7f6;border-radius:9px;background:linear-gradient(145deg,#f7fbff,#e9f2ff)}
+.report-card-list-icon img{width:100%;height:100%;object-fit:contain}
+.report-card-list-icon .report-placeholder{font-size:37px;color:#4f7fe1}
+.report-card-list-info{flex:1;min-width:0}
+.report-record-eyebrow{color:#8794aa;font-size:8px;font-weight:900;letter-spacing:1.1px}
+.report-card-list-info h4{margin:4px 0;color:var(--ach-ink);font-size:15px;font-weight:900}
+.report-card-list-info p{color:#78869d;font-size:10px;font-weight:700}
+.report-record-meta{display:flex;align-items:center;gap:8px;margin-top:8px}
+.report-record-meta span{padding:5px 8px;border-radius:20px;background:#eef4ff;color:#365caa;font-size:9px;font-weight:900}
+.report-record-meta b{color:#17804d;font-size:10px;font-weight:900}
+.published-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:20px;background:#e8f8ef;color:#16804b;font-size:9px;font-weight:900;white-space:nowrap}
+.view-published-report{flex:0 0 auto;padding:10px 13px;border:0;border-radius:22px;background:linear-gradient(110deg,#1024b8,#1760dc);color:#fff;font:900 10px Nunito,sans-serif;cursor:pointer;box-shadow:0 5px 12px #153bb52b}
+.view-published-report:hover,.primary-button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.report-card-status{display:flex;align-items:center;gap:10px;padding:11px 13px;margin-bottom:10px;border-radius:12px;background:#f1f8ff;color:#49638d;font-size:10px;font-weight:800}
+.report-status-ready{background:#effbf5;color:#216c4b}
+.ready-status-icon{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#d9f4e5;color:#14834c;font-size:15px;font-weight:900}
+.report-card-status strong{display:block;font-size:11px}.report-card-status small{display:block;margin-top:2px;font-size:9px;font-weight:700}
+.report-status-loading{color:#54709a}.report-status-error{background:#fff2f1;color:#a43b35}
+.published-report-view{margin-top:12px}
+.published-report-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.outline-button,.primary-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;border-radius:10px;font:900 10px Nunito,sans-serif;cursor:pointer}
+.outline-button{border:1px solid #cbdcf4;background:#f6f9ff;color:#153ba9}
+.primary-button{border:0;background:linear-gradient(110deg,#1024b8,#1760dc);color:#fff;box-shadow:0 5px 13px #153bb52b}
+.app-footer{margin-top:auto}
+[hidden]{display:none!important}
+
+/* Existing official report-card template is retained for the view/print flow. */
+.jazro-report{background:#fff;border:1px solid #d5deeb;padding:16px;max-width:900px;margin:0 auto;color:#17213c;font-family:Arial,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.report-banner{display:grid;grid-template-columns:90px 1fr 120px;align-items:center;gap:12px;background:#09275f;color:white;padding:12px;border-radius:2px}
+.report-brand-mark{display:flex;flex-direction:column;align-items:center;font-size:24px;color:#8ee4ff}.report-brand-mark img{max-width:72px;max-height:55px;object-fit:contain}
+.report-banner-title{text-align:center}.report-banner-title h2{font-size:22px;margin:0;font-weight:900}.report-banner-title p{font-size:14px;font-weight:800;margin:4px 0}.report-banner-right{display:flex;flex-direction:column;align-items:center;gap:5px}.report-mdec-logo{max-width:75px;max-height:35px;object-fit:contain}.report-date{align-self:stretch;display:grid;place-items:center;text-align:center;background:#e9edf3;color:#25334f;font-size:10px;font-weight:800;padding:8px}
+.report-meta-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin:14px 0 9px}
+.report-meta-box{border:1px solid #9db4d5;min-height:54px;display:flex;flex-direction:column}
+.report-meta-box span,.report-portal-score span,.report-teacher-comment span{background:#0879bf;color:#fff;padding:5px 8px;font-size:9px;font-weight:900}
+.report-meta-box strong{padding:9px;text-align:center;font-size:13px;min-height:32px}
+.overall-score-content{display:flex;align-items:center;justify-content:space-around;padding:7px}.overall-score-content strong{font-size:16px}.overall-score-content b{font-size:14px}
+.report-attendance{display:flex;justify-content:space-between;align-items:center;width:38%;border:1px solid #a7bfdc;margin-bottom:9px;font-size:10px}.report-attendance strong{background:#0879bf;color:white;padding:7px}.report-attendance span{padding:7px;font-weight:900}
+.report-table-wrap{overflow-x:auto}.jazro-report-table{width:100%;border-collapse:collapse;font-size:10px}
+.jazro-report-table th{background:#f07832;color:white;text-align:left;padding:7px 8px;font-size:9px}
+.jazro-report-table th:first-child,.jazro-report-table td:first-child{width:9%;text-align:center}.jazro-report-table th:last-child,.jazro-report-table td:last-child{width:24%;text-align:center}
+.jazro-report-table td{border:1px solid #e8a16e;padding:7px 8px;min-height:25px}
+.report-average{text-align:right;font-size:10px;font-weight:800;padding:8px 5px}.report-average strong{display:inline-block;margin-left:8px;color:#d39b20;letter-spacing:2px}
+.report-soft-heading{margin-top:9px;padding:7px 9px;background:#eaf3fc;color:#17366b;font-size:10px;font-weight:900}
+.report-bottom-grid{display:grid;grid-template-columns:.8fr 2fr;gap:10px;margin-top:12px}
+.report-portal-score,.report-teacher-comment{border:1px solid #a7bfdc;display:flex;flex-direction:column}
+.report-portal-score strong{padding:12px;font-size:18px;text-align:center}.report-teacher-comment p{padding:10px;font-size:10px;line-height:1.5}
+.report-thanks{padding:12px;text-align:center;color:#15366e;font-size:11px;font-weight:900;letter-spacing:1px}
+.report-empty-row{text-align:center;color:#78869d;font-style:italic}
+
+/* Fit the approved dashboard composition on common laptop/desktop screens. */
+@media(min-width:1100px) and (min-height:760px){
+  .achievements-content{gap:14px;padding-top:15px;padding-bottom:10px}
+  .achievement-hero{min-height:166px}
+  .student-card,.highlights-card{min-height:126px}
+  .achievement-category-card{min-height:340px}
+  .empty-state,.report-empty-state{min-height:215px}
+}
+@media(max-width:1100px){
+  .overview-row{grid-template-columns:1fr}.achievement-section-grid{grid-template-columns:1fr}
+  .achievement-category-card{min-height:320px}
+  .hero-art{right:14px;width:190px;height:125px;max-width:190px;opacity:.9}
+  .hero-family-art{max-width:190px;max-height:125px}
+}
+@media(max-width:700px){
+  .achievements-content{padding:14px 13px;gap:12px}
+  .achievement-hero{min-height:190px;padding:22px 20px}
+  .hero-copy{max-width:100%;padding-right:92px}
+  .hero-copy p{max-width:440px;padding-right:0;font-size:11px}
+  .hero-art{top:auto;right:0;bottom:0;width:112px;height:94px;max-width:112px;transform:none;opacity:.52}
+  .hero-family-art{max-width:112px;max-height:94px;object-position:right bottom}
+  .student-card{align-items:flex-start;padding:15px;gap:12px}.student-avatar{width:66px;height:66px;flex-basis:66px}
+  .student-details h3{font-size:15px}.student-meta{gap:5px}.student-meta>span{font-size:9px;padding:6px 8px}
+  .highlights-card{padding:14px}.highlights-heading h3{font-size:15px}.highlight-stat{gap:6px}.stat-icon{width:30px;height:30px;font-size:20px}.highlight-stat strong{font-size:21px}.highlight-stat small{font-size:8px}
+  .achievement-category-card{padding:14px;min-height:300px}.category-icon{width:45px;height:45px;flex-basis:45px}.category-heading-copy h3{font-size:17px}.category-heading-copy p{font-size:9.5px}
+  .empty-state{min-height:210px;padding:14px}.empty-state h4{font-size:13px}.empty-state p{font-size:10px}
+  .report-card-list-item{flex-wrap:wrap}.view-published-report{margin-left:auto}
+  .published-report-toolbar{align-items:stretch;flex-direction:column}.report-meta-grid{grid-template-columns:1fr}.report-banner{grid-template-columns:55px 1fr 75px}.report-banner-title h2{font-size:16px}.report-attendance{width:100%}
+}
+@media(max-width:420px){
+  .highlight-stats{gap:4px}.highlight-stat{flex-direction:column;text-align:center}.highlight-stat+.highlight-stat{padding-left:4px}.student-meta>span{font-size:8px}
+  .report-card-list-icon{width:65px;height:82px;flex-basis:65px}.report-card-list-info h4{font-size:13px}
+}
+@media print{
+  body.print-report *{visibility:hidden!important}
+  body.print-report #reportTemplate,body.print-report #reportTemplate *{visibility:visible!important}
+  body.print-report #reportTemplate{position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;border:0}
+  body.print-report .published-report-toolbar{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* =========================================================
+   Achievements image sizing safeguards
+   Only the hero artwork and the empty-report illustration
+   are constrained here. Student avatars and report assets
+   retain their original styling.
+========================================================= */
+.achievement-hero > .hero-art {
+  width: 230px;
+  height: 145px;
+  max-width: 230px;
+  overflow: hidden;
+}
+.achievement-hero > .hero-art > .hero-family-art {
+  width: 100%;
+  height: 100%;
+  max-width: 230px;
+  max-height: 145px;
+  object-fit: contain;
+}
+
+#reportCardStatus.report-status-pending {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 145px;
+  padding: 16px 20px;
+  overflow: hidden;
+}
+#reportCardStatus.report-status-pending .pending-status-icon {
+  flex: 0 0 104px;
+  width: 104px;
+  height: 104px;
+  min-width: 104px;
+  max-width: 104px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+#reportCardStatus.report-status-pending .pending-status-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 104px;
+  max-height: 104px;
+  object-fit: contain;
+  margin: 0;
+}
+#reportCardStatus.report-status-pending .pending-status-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (max-width:1100px) {
+  .achievement-hero > .hero-art {
+    width:190px;
+    height:125px;
+    max-width:190px;
+  }
+  .achievement-hero > .hero-art > .hero-family-art {
+    max-width:190px;
+    max-height:125px;
+  }
+}
+@media (max-width:700px) {
+  .achievement-hero > .hero-art {
+    top:auto;
+    right:0;
+    bottom:0;
+    width:112px;
+    height:94px;
+    max-width:112px;
+    transform:none;
+  }
+  .achievement-hero > .hero-art > .hero-family-art {
+    max-width:112px;
+    max-height:94px;
+    object-position:right bottom;
+  }
+  #reportCardStatus.report-status-pending {
+    gap:10px;
+    min-height:112px;
+    padding:12px;
+  }
+  #reportCardStatus.report-status-pending .pending-status-icon {
+    flex-basis:72px;
+    width:72px;
+    height:72px;
+    min-width:72px;
+    max-width:72px;
+  }
+  #reportCardStatus.report-status-pending .pending-status-icon img {
+    max-width:72px;
+    max-height:72px;
+  }
+}
